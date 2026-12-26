@@ -56,7 +56,7 @@ def run_c(code, command, stdin=""):
             capture_output=True, text=True,
         )
         if build.returncode != 0:
-            return "compile", ""
+            return "compile", build.stderr.strip()[:300]
         # Çıktı dosyaya gider ve boyutu sınırlıdır, sonsuz döngüler diski doldurmasın.
         result_file = Path(folder, "out.txt")
         with open(result_file, "wb") as handle:
@@ -168,6 +168,10 @@ def main():
         data = json.loads((ROOT / name).read_text(encoding="utf-8"))
         for level in data["questions"].values():
             questions += level
+
+    for name in dict.fromkeys(command[0] for command in COMPILERS):
+        version = subprocess.run([name, "--version"], capture_output=True, text=True).stdout
+        print(version.splitlines()[0])
 
     problems = [] if sys.argv[1:] else check_style(questions)
     if sys.argv[1:]:

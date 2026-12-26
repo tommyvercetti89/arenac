@@ -2350,19 +2350,23 @@ const QUESTIONS = {
   {
    "id": "i-op-range",
    "topic": "operators",
-   "kind": "output",
-   "code": "#include <stdio.h>\n\nint main() {\n    int x = 10;\n    if (1 < x < 5) {\n        printf(\"IN\");\n    } else {\n        printf(\"OUT\");\n    }\n    return 0;\n}",
+   "kind": "fill",
+   "code": "#include <stdio.h>\n\nint main() {\n    int x = 10;\n    if (___) {\n        printf(\"IN\");\n    } else {\n        printf(\"OUT\");\n    }\n    return 0;\n}",
+   "question": {
+    "tr": "x, 1 ile 5 arasındaysa IN yazmalı. x 10 olduğuna göre ekrana OUT gelmesi için boşluğa ne yazılmalı?",
+    "en": "It should print IN when x is between 1 and 5. With x at 10 it must print OUT. What goes in the blank?"
+   },
    "old": "advanced:13",
    "options": [
-    "1",
-    "IN",
-    "OUT",
-    "10"
+    "1 < x < 5",
+    "1 < x && x < 5",
+    "1 < x || x < 5",
+    "1 < x"
    ],
    "answer": 1,
    "explanation": {
-    "tr": "Matematikteki gibi okunmaz. Önce 1 < 10 hesaplanır ve 1 çıkar, sonra 1 < 5 doğru olur. Doğrusu: 1 < x && x < 5.",
-    "en": "It does not read like maths. 1 < 10 gives 1 first and then 1 < 5 is true. The right way is 1 < x && x < 5."
+    "tr": "İki koşul da tutmalı, bu yüzden && gerekir. 1 < x < 5 matematikteki gibi okunmaz: önce 1 < 10 hesaplanır ve 1 çıkar, sonra 1 < 5 doğru olur. Yeni derleyicilerin bir kısmı bu yazımı hata sayar.",
+    "en": "Both conditions must hold, so it needs &&. 1 < x < 5 does not read like maths: 1 < 10 gives 1 first and then 1 < 5 is true. Some newer compilers reject it as an error."
    }
   },
   {

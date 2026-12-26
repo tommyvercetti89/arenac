@@ -441,15 +441,15 @@ if (n != 0 && total / n > 10) {
     "&& soldan sağa çalışır ve sol yanlışsa durur. Bu sıra sıfıra bölmeyi engeller, ters yazılsa program çökerdi.",
     "&& works left to right and stops when the left is false. This order prevents division by zero, and reversing it would crash.",
     { check: ["int n = 0, total = 50;\n@CODE@\nprintf(\"-\");", "-"] }),
-  out("i-op-range", "operators", M(`
+  fill("i-op-range", "operators", ["x, 1 ile 5 arasındaysa IN yazmalı. x 10 olduğuna göre ekrana OUT gelmesi için boşluğa ne yazılmalı?", "It should print IN when x is between 1 and 5. With x at 10 it must print OUT. What goes in the blank?"], M(`
 int x = 10;
-if (1 < x < 5) {
+if (___) {
     printf("IN");
 } else {
     printf("OUT");
-}`), ["IN", "OUT", "1", "10"],
-    "Matematikteki gibi okunmaz. Önce 1 < 10 hesaplanır ve 1 çıkar, sonra 1 < 5 doğru olur. Doğrusu: 1 < x && x < 5.",
-    "It does not read like maths. 1 < 10 gives 1 first and then 1 < 5 is true. The right way is 1 < x && x < 5.", { old: "advanced:13" }),
+}`), ["1 < x && x < 5", "1 < x || x < 5", "1 < x < 5", "1 < x"], "OUT",
+    "İki koşul da tutmalı, bu yüzden && gerekir. 1 < x < 5 matematikteki gibi okunmaz: önce 1 < 10 hesaplanır ve 1 çıkar, sonra 1 < 5 doğru olur. Yeni derleyicilerin bir kısmı bu yazımı hata sayar.",
+    "Both conditions must hold, so it needs &&. 1 < x < 5 does not read like maths: 1 < 10 gives 1 first and then 1 < 5 is true. Some newer compilers reject it as an error.", { old: "advanced:13" }),
 
   // Struct ve mantık
   out("i-struct-sum", "structs", M(`

@@ -1,5 +1,5 @@
 // Bu satırı builder/build_all.js günceller.
-const CACHE = "arenac-002916b7b460";
+const CACHE = "arenac-31d005bbd44c";
 
 const ASSETS = [
   "./",
