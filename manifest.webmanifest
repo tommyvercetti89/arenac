@@ -1,7 +1,7 @@
 {
   "name": "ArenaC · C Dili Mantık Testi",
   "short_name": "ArenaC",
-  "description": "Kodun çıktısını tahmin et: başlangıçtan uzman seviyeye, açıklamalı C dili mantık soruları.",
+  "description": "C ile programlama mantığını ölç: her seviyeye uygun, açıklamalı sorular.",
   "lang": "tr",
   "id": "./",
   "start_url": "./",

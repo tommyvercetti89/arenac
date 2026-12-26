@@ -171,7 +171,7 @@ function drawBannerPixel(x, y, w, h) {
   return [bgR, bgG, bgB, 255];
 }
 
-const outDir = path.resolve(__dirname, '..', 'arenaC');
+const outDir = path.resolve(__dirname, '..');
 
 console.log('Generating favicon.png (64x64)...');
 fs.writeFileSync(path.join(outDir, 'favicon.png'), makePng(64, 64, drawIconPixel));

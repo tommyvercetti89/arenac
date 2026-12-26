@@ -8,1089 +8,2254 @@
   "questions": {
     "beginner": [
       {
-        "code": "int main() {\n    int x = 5\n    printf(\"%d\", x);\n    return 0;\n}",
-        "options": [
-          {
-            "tr": "2. satırın sonunda noktalı virgül (;) eksik",
-            "en": "Missing semicolon (;) at the end of line 2"
-          },
-          {
-            "tr": "printf yerine print kullanılmalı",
-            "en": "Should use print instead of printf"
-          },
-          {
-            "tr": "x değişkeni başlatılmamış",
-            "en": "Variable x is not initialized"
-          },
-          {
-            "tr": "return 0 hatalı",
-            "en": "return 0 is invalid"
-          }
+        "id": "db-semicolon",
+        "topic": "variables",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int x = 5\n    printf(\"%d\", x);\n    return 0;\n}",
+        "old": "debug:beginner:0",
+        "fix": [
+          [
+            "int x = 5\n",
+            "int x = 5;\n"
+          ]
         ],
-        "answer": 0,
-        "bugError": "SyntaxError",
-        "explanation": {
-          "tr": "C dilinde her deyim (statement) noktalı virgül (;) ile bitmek zorundadır. 'int x = 5' satırının sonuna ';' eklenmelidir.",
-          "en": "In C, every statement must terminate with a semicolon (;). A semicolon is missing after 'int x = 5'."
-        }
-      },
-      {
-        "code": "int main() {\n    int x = 10;\n    if (x = 5) {\n        printf(\"Bes\");\n    }\n    return 0;\n}",
+        "expect": "5",
         "options": [
           {
-            "tr": "if koşulunda karşılaştırma (==) yerine atama (=) kullanılmış",
-            "en": "Assignment (=) is used instead of equality comparison (==) in if condition"
+            "tr": "x'e başlangıç değeri verilmemiş",
+            "en": "x was given no starting value"
           },
           {
-            "tr": "printf parantezleri eksik",
-            "en": "printf parentheses are missing"
-          },
-          {
-            "tr": "x tipi float olmalıydı",
-            "en": "x should be a float"
-          },
-          {
-            "tr": "Süslü parantezler gereksiz",
-            "en": "Curly braces are unnecessary"
-          }
-        ],
-        "answer": 0,
-        "bugError": "LogicalBug",
-        "explanation": {
-          "tr": "'x = 5' ifadesi x'e 5 atar ve koşul her zaman true (5) olur. Eşitlik kontrolü için '==' kullanılmalıdır: if (x == 5).",
-          "en": "'x = 5' assigns 5 to x and always evaluates to true. For comparison, '==' must be used: if (x == 5)."
-        }
-      },
-      {
-        "code": "int main() {\n    int x;\n    scanf(\"%d\", x);\n    return 0;\n}",
-        "options": [
-          {
-            "tr": "scanf fonksiyonuna x'in adresi (&x) verilmelidir",
-            "en": "scanf requires the address of x (&x)"
+            "tr": "int x = 5 satırında ; eksik",
+            "en": "The int x = 5 line has no ;"
           },
           {
             "tr": "%d yerine %s kullanılmalı",
-            "en": "Should use %s instead of %d"
+            "en": "%s should be used, not %d"
           },
           {
-            "tr": "scanf C'de geçersizdir",
-            "en": "scanf is invalid in C"
-          },
-          {
-            "tr": "x float olarak tanımlanmalı",
-            "en": "x must be defined as float"
+            "tr": "printf yerine print yazılmalı",
+            "en": "It should be print, not printf"
           }
         ],
-        "answer": 0,
-        "bugError": "PointerError",
+        "answer": 1,
         "explanation": {
-          "tr": "scanf girdiyi yazabilmek için değişkenin bellek adresine ihtiyaç duyar. x yerine &x verilmelidir: scanf(\"%d\", &x); Aksi halde tanımsız bellek adresine yazma hatası (çökme) oluşur.",
-          "en": "scanf needs the memory address of the variable to store the input. It must be &x: scanf(\"%d\", &x); passing raw 'x' leads to a crash."
+          "tr": "C'de her deyim ; ile biter. Derleyici hatayı çoğu zaman bir sonraki satırda gösterir, o yüzden bir üst satıra da bak.",
+          "en": "Every statement in C ends with ;. The compiler often points at the next line, so check the one above too."
         }
       },
       {
-        "code": "int main() {\n    int arr[5];\n    for (int i = 0; i <= 5; i++) {\n        arr[i] = i * 2;\n    }\n    return 0;\n}",
+        "id": "db-assign-if",
+        "topic": "conditions",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int lives = 3;\n    if (lives = 0) {\n        printf(\"GAME OVER\");\n    } else {\n        printf(\"PLAY %d\", lives);\n    }\n    return 0;\n}",
+        "old": "debug:beginner:1",
+        "fix": [
+          [
+            "lives = 0)",
+            "lives == 0)"
+          ]
+        ],
+        "expect": "PLAY 3",
         "options": [
           {
-            "tr": "Döngü sınırında off-by-one hatası: arr[5] sınır dışıdır",
-            "en": "Off-by-one error: arr[5] is out of bounds for an array of size 5"
+            "tr": "lives eksi bir sayı olmalıydı",
+            "en": "lives should be a negative number"
           },
           {
-            "tr": "i değişkeni int olamaz",
-            "en": "Variable i cannot be an int"
+            "tr": "= karşılaştırmaz, değer atar",
+            "en": "= assigns, it does not compare"
           },
           {
-            "tr": "arr[i] = i * 2 geçersiz atamadır",
-            "en": "arr[i] = i * 2 is an invalid assignment"
+            "tr": "printf iki kez kullanılamaz",
+            "en": "printf cannot be used twice"
           },
           {
-            "tr": "for döngüsünde noktalı virgül yanlış kullanılmış",
-            "en": "Semicolons in for loop are misplaced"
+            "tr": "else kısmı hiç yazılmamalıydı",
+            "en": "The else part should not exist"
           }
         ],
-        "answer": 0,
-        "bugError": "OutOfBoundsError",
+        "answer": 1,
         "explanation": {
-          "tr": "5 elemanlı bir dizinin geçerli indeksleri 0, 1, 2, 3, 4'tür. Koşul 'i <= 5' olduğunda arr[5] elemanına erişilir ve dizi sınırları dışına (out-of-bounds) taşılır. Doğrusu: i < 5.",
-          "en": "An array of size 5 has valid indices 0 to 4. Using 'i <= 5' writes to arr[5], causing an out-of-bounds memory access. It should be 'i < 5'."
+          "tr": "lives = 0 oyuncunun bütün canlarını siler ve PLAY 0 yazar. Karşılaştırma için == gerekir.",
+          "en": "lives = 0 wipes out the player's lives and prints PLAY 0. Comparing needs ==."
         }
       },
       {
-        "code": "int main() {\n    int total;\n    total += 10;\n    printf(\"%d\", total);\n    return 0;\n}",
+        "id": "db-scanf-amp",
+        "topic": "pointers",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int age = 0;\n    scanf(\"%d\", age);\n    printf(\"%d\", age);\n    return 0;\n}",
+        "old": "debug:beginner:2",
+        "fix": [
+          [
+            "\"%d\", age);\n    printf",
+            "\"%d\", &age);\n    printf"
+          ]
+        ],
+        "expect": "7",
+        "stdin": "7",
         "options": [
           {
-            "tr": "total yerel değişkeni başlatılmamış (çöp değer içerir)",
-            "en": "Local variable total is uninitialized (contains indeterminate garbage value)"
+            "tr": "printf'e &age verilmeli",
+            "en": "printf needs &age"
           },
           {
-            "tr": "+= operatörü C'de yoktur",
-            "en": "+= operator does not exist in C"
+            "tr": "scanf'e &age verilmeli",
+            "en": "scanf needs &age"
           },
           {
-            "tr": "total global olmalıydı",
-            "en": "total must be global"
+            "tr": "age float tipinde olmalı",
+            "en": "age should be a float"
           },
           {
-            "tr": "printf formatı yanlış",
-            "en": "printf format is incorrect"
+            "tr": "scanf %s ile kullanılmalı",
+            "en": "scanf should use %s"
           }
         ],
-        "answer": 0,
-        "bugError": "UninitializedVariable",
+        "answer": 1,
         "explanation": {
-          "tr": "C dilinde yerel (otomatik) değişkenler otomatik olarak sıfırlanmaz, bellekteki rastgele çöp değeri (garbage value) taşır. 'int total = 0;' şeklinde başlatılmalıdır.",
-          "en": "Local automatic variables in C are not zero-initialized by default; they contain garbage. It must be initialized with 'int total = 0;'."
+          "tr": "scanf'in sayıyı yazabilmesi için kutunun adresini bilmesi gerekir. & \"adresi\" demektir.",
+          "en": "scanf must know the address of the box to write into it, and & means \"address of\"."
         }
       },
       {
-        "code": "int main() {\n    printf(\"Merhaba Dunya);\n    return 0;\n}",
+        "id": "db-off-by-one",
+        "topic": "arrays",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int a[5] = {1, 2, 3, 4, 5};\n    int sum = 0;\n    for (int i = 0; i <= 5; i++) {\n        sum += a[i];\n    }\n    printf(\"%d\", sum);\n    return 0;\n}",
+        "old": "debug:beginner:3",
+        "fix": [
+          [
+            "i <= 5",
+            "i < 5"
+          ]
+        ],
+        "expect": "15",
         "options": [
           {
-            "tr": "String sabitinin kapanış çift tırnağı (\") eksik",
-            "en": "Missing closing double quote (\") for the string literal"
+            "tr": "sum en başta 1 olmalıydı",
+            "en": "sum should have started at 1"
           },
           {
-            "tr": "printf küçük harfle yazılamaz",
-            "en": "printf cannot be lowercase"
+            "tr": "Dizide yalnızca dört sayı var",
+            "en": "The array only has four numbers"
           },
           {
-            "tr": "Noktalı virgül eksik",
-            "en": "Semicolon is missing"
+            "tr": "Döngü ilk elemanı atlıyor",
+            "en": "The loop skips the first element"
           },
           {
-            "tr": "main parametre almalıdır",
-            "en": "main must take arguments"
+            "tr": "Döngü bir eleman fazla okuyor",
+            "en": "The loop reads one element too many"
           }
         ],
-        "answer": 0,
-        "bugError": "SyntaxError",
+        "answer": 3,
         "explanation": {
-          "tr": "String sabiti açılan çift tırnak ile aynı satırda kapatılmalıdır. Doğrusu: printf(\"Merhaba Dunya\");",
-          "en": "String literals must be closed with a double quote. Correct form: printf(\"Merhaba Dunya\");"
+          "tr": "5 elemanın numaraları 0'dan 4'e kadardır. i <= 5 olunca dizinin dışındaki a[5] de okunur. Doğrusu i < 5.",
+          "en": "Five elements are numbered 0 to 4. With i <= 5 it also reads a[5], which is outside. It should be i < 5."
         }
       },
       {
-        "code": "int main() {\n    int a = 10, b = 0;\n    int c = a / b;\n    printf(\"%d\", c);\n    return 0;\n}",
+        "id": "db-no-increment",
+        "topic": "loops",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int i = 0;\n    while (i < 3) {\n        printf(\"%d\", i);\n    }\n    return 0;\n}",
+        "old": "debug:beginner:8",
+        "fix": [
+          [
+            "i);\n    }",
+            "i);\n        i++;\n    }"
+          ]
+        ],
+        "expect": "012",
         "options": [
           {
-            "tr": "Sıfıra bölme hatası (Division by zero)",
-            "en": "Division by zero runtime error"
+            "tr": "while yerine if yazılması gerekiyordu",
+            "en": "It should have been if instead of while"
           },
           {
-            "tr": "c tanımlanırken int kullanılamaz",
-            "en": "c cannot be declared as int"
+            "tr": "i hiç artmadığı için döngü bitmiyor",
+            "en": "i never grows so the loop never ends"
           },
           {
-            "tr": "a ve b aynı satırda tanımlanamaz",
-            "en": "a and b cannot be declared on the same line"
+            "tr": "i en başta 3 olarak verilmeliydi",
+            "en": "i should have been set to 3 at the start"
           },
           {
-            "tr": "printf %d kabul etmez",
-            "en": "printf does not accept %d"
+            "tr": "printf döngünün içinde kullanılamaz",
+            "en": "printf cannot be used inside the loop"
           }
         ],
-        "answer": 0,
-        "bugError": "ArithmeticError",
+        "answer": 1,
         "explanation": {
-          "tr": "C dilinde tamsayıyı sıfıra bölmek tanımsız davranıştır ve çalışma anında programın çökmesine (Floating Point Exception / SIGFPE) neden olur.",
-          "en": "Division by zero on integers is Undefined Behavior in C and triggers a runtime crash (SIGFPE)."
+          "tr": "Döngünün bitişe yaklaşması gerekir. Sonuna i++ eklenmezse sonsuza kadar 0 yazar.",
+          "en": "A loop has to move towards its end. Without i++ it prints 0 forever."
         }
       },
       {
-        "code": "int main() {\n    char ch = \"A\";\n    printf(\"%c\", ch);\n    return 0;\n}",
+        "id": "db-stray-semi",
+        "topic": "conditions",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int temp = 10;\n    if (temp > 30); {\n        printf(\"HOT\");\n    }\n    printf(\"-\");\n    return 0;\n}",
+        "old": "debug:intermediate:9",
+        "fix": [
+          [
+            "30); {",
+            "30) {"
+          ]
+        ],
+        "expect": "-",
         "options": [
           {
-            "tr": "Karakter sabitleri için tek tırnak ('A') kullanılmalıdır",
-            "en": "Character literals require single quotes ('A')"
+            "tr": "if için mutlaka else de gerekir",
+            "en": "An if always needs an else as well"
           },
           {
-            "tr": "ch değişkeni char değil string olmalı",
-            "en": "ch must be string not char"
+            "tr": "temp > 30 yerine temp < 30 olmalı",
+            "en": "It should be temp < 30, not temp > 30"
           },
           {
-            "tr": "%c yerine %d yazılmalı",
-            "en": "Should use %d instead of %c"
+            "tr": "Süslü parantezler ters yazılmış",
+            "en": "The braces are written backwards"
           },
           {
-            "tr": "printf çalışmaz",
-            "en": "printf will not work"
+            "tr": "if satırının sonunda fazladan ; var",
+            "en": "There is an extra ; after the if"
           }
         ],
-        "answer": 0,
-        "bugError": "TypeError",
+        "answer": 3,
         "explanation": {
-          "tr": "\"A\" çift tırnak içinde bir string sabitidir (const char*) ve char değişkenine doğrudan atanamaz. Tek bir karakter için tek tırnak kullanılmalıdır: char ch = 'A';",
-          "en": "\"A\" is a string literal (const char*) and cannot be directly assigned to a char variable. Single quotes represent a single char: char ch = 'A';"
+          "tr": "O ; if'i orada bitirir. Aşağıdaki blok koşuldan kopar ve hava 10 derece olsa da HOT yazar.",
+          "en": "That ; ends the if right there. The block below is cut off from the condition and prints HOT even at 10 degrees."
         }
       },
       {
-        "code": "int main() {\n    int i = 0;\n    while (i < 5) {\n        printf(\"%d\", i);\n    }\n    return 0;\n}",
+        "id": "db-string-char",
+        "topic": "variables",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\nint main() {\n    char grade = \"A\";\n    printf(\"%c\", grade);\n    return 0;\n}",
+        "old": "debug:beginner:7",
+        "fix": [
+          [
+            "\"A\"",
+            "'A'"
+          ]
+        ],
+        "expect": "A",
         "options": [
           {
-            "tr": "Döngü sayacı (i) artırılmadığı için sonsuz döngü oluşur",
-            "en": "Loop counter (i) is never incremented, causing an infinite loop"
+            "tr": "grade adı C'de yasaktır",
+            "en": "The name grade is reserved"
           },
           {
-            "tr": "while yerine for kullanılmalı",
-            "en": "Must use for instead of while"
+            "tr": "Tek harf için 'A' yazılmalı",
+            "en": "A single letter needs 'A'"
           },
           {
-            "tr": "i < 5 yanlış bir koşuldur",
-            "en": "i < 5 is an invalid condition"
+            "tr": "char yerine int yazılmalı",
+            "en": "int is needed, not char"
           },
           {
-            "tr": "Döngü gövdesi boştur",
-            "en": "Loop body is empty"
+            "tr": "Büyük harf kullanılamaz",
+            "en": "Capital letters are not allowed"
           }
         ],
-        "answer": 0,
-        "bugError": "InfiniteLoop",
+        "answer": 1,
         "explanation": {
-          "tr": "Döngü gövdesinde i değeri hiç değiştirilmediği için i her zaman 0 kalır ve (i < 5) koşulu sonsuza kadar true olur. Gövdeye 'i++;' eklenmelidir.",
-          "en": "The loop variable i is never modified inside the body, so i remains 0 forever, producing an infinite loop. An increment like 'i++;' is required."
+          "tr": "Çift tırnak bir kelimedir, tek tırnak bir harf. char yalnızca tek harf tutar.",
+          "en": "Double quotes make a word, single quotes make one letter. A char holds only one letter."
         }
       },
       {
-        "code": "int main() {\n    float pi = 3.14;\n    printf(\"%d\", pi);\n    return 0;\n}",
+        "id": "db-format-float",
+        "topic": "variables",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\nint main() {\n    double price = 3.5;\n    printf(\"%d\", price);\n    return 0;\n}",
+        "old": "debug:beginner:9",
+        "fix": [
+          [
+            "%d",
+            "%.1f"
+          ]
+        ],
+        "expect": "3.5",
         "options": [
           {
-            "tr": "float değişken için %d yerine %f format belirteci kullanılmalıdır",
-            "en": "float variables require %f format specifier instead of %d"
+            "tr": "price tamsayı ile bölünmeli",
+            "en": "price should be divided by an int"
           },
           {
-            "tr": "pi float olarak tanımlanamaz",
-            "en": "pi cannot be defined as float"
+            "tr": "Ondalıklı sayı %f ile yazılır",
+            "en": "A decimal number needs %f"
           },
           {
-            "tr": "3.14 geçerli bir sayı değildir",
-            "en": "3.14 is not a valid number"
+            "tr": "3.5 yerine 3,5 yazılmalı",
+            "en": "It should be 3,5 and not 3.5"
           },
           {
-            "tr": "printf float yazdıramaz",
-            "en": "printf cannot print floats"
+            "tr": "printf ondalık sayı yazamaz",
+            "en": "printf cannot print decimals"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "tr": "%d tamsayı bekler. Yanlış belirteç verince ekrana anlamsız bir sayı çıkar.",
+          "en": "%d expects an integer. With the wrong specifier a meaningless number appears."
+        }
+      },
+      {
+        "id": "db-sum-reset",
+        "topic": "loops",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int sum;\n    for (int i = 1; i <= 3; i++) {\n        sum = 0;\n        sum += i;\n    }\n    printf(\"%d\", sum);\n    return 0;\n}",
+        "fix": [
+          [
+            "int sum;",
+            "int sum = 0;"
+          ],
+          [
+            "        sum = 0;\n",
+            ""
+          ]
+        ],
+        "expect": "6",
+        "options": [
+          {
+            "tr": "i 0'dan başlaması gerekiyor",
+            "en": "i has to start from 0"
+          },
+          {
+            "tr": "sum her turda sıfırlanıyor",
+            "en": "sum is reset in every round"
+          },
+          {
+            "tr": "Döngü bir tur eksik dönüyor",
+            "en": "The loop runs one round short"
+          },
+          {
+            "tr": "sum += i yerine sum = i olmalı",
+            "en": "It should be sum = i, not sum += i"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "tr": "sum = 0 döngünün içinde kalınca önceki toplam her turda silinir ve geriye yalnızca 3 kalır. Sıfırlama döngüden önce yapılmalı.",
+          "en": "With sum = 0 inside the loop, the previous total is erased each round and only 3 remains. Reset it before the loop."
+        }
+      },
+      {
+        "id": "db-int-average",
+        "topic": "operators",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int a = 3, b = 4;\n    double avg = (a + b) / 2;\n    printf(\"%.1f\", avg);\n    return 0;\n}",
+        "fix": [
+          [
+            "/ 2;",
+            "/ 2.0;"
+          ]
+        ],
+        "expect": "3.5",
+        "options": [
+          {
+            "tr": "avg değişkeni int olmalı",
+            "en": "The avg variable should be int"
+          },
+          {
+            "tr": "Bölme tamsayılarla yapılıyor",
+            "en": "The division uses integers"
+          },
+          {
+            "tr": "Önce bölüp sonra toplanmalı",
+            "en": "It should divide first, then add"
+          },
+          {
+            "tr": "%.1f yerine %d kullanılmalı",
+            "en": "It should use %d, not %.1f"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "tr": "7 / 2 iki tamsayıdır ve 3 verir, .5 daha avg'ye varmadan kaybolur. 2.0 ile bölmek yeter.",
+          "en": "7 / 2 uses two ints and gives 3, so the .5 is lost before it reaches avg. Dividing by 2.0 is enough."
+        }
+      },
+      {
+        "id": "db-braces",
+        "topic": "conditions",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int paid = 0;\n    if (paid)\n        printf(\"OK \");\n        printf(\"OPEN\");\n    printf(\".\");\n    return 0;\n}",
+        "fix": [
+          [
+            "if (paid)\n        printf(\"OK \");\n        printf(\"OPEN\");",
+            "if (paid) {\n        printf(\"OK \");\n        printf(\"OPEN\");\n    }"
+          ]
+        ],
+        "expect": ".",
+        "options": [
+          {
+            "tr": "{ } yok, OPEN koşula bağlı değil",
+            "en": "No { }, so OPEN ignores the if"
+          },
+          {
+            "tr": "paid en başta 1 olmak zorunda",
+            "en": "paid must be 1 at the start"
+          },
+          {
+            "tr": "OK ile OPEN yer değiştirmeli",
+            "en": "OK and OPEN should swap places"
+          },
+          {
+            "tr": "if (paid) yerine if (!paid) olmalı",
+            "en": "It should be if (!paid), not if (paid)"
           }
         ],
         "answer": 0,
-        "bugError": "FormatMismatch",
         "explanation": {
-          "tr": "%d tamsayı (int) beklerken float verilmesi bellek temsilinin yanlış yorumlanmasına ve anlamsız/çöp bir değer basılmasına yol açar. Doğrusu: printf(\"%f\", pi);",
-          "en": "%d expects an int. Passing a float causes printf to misinterpret the bits passed on the stack/registers, producing garbage. Use %f for floats."
+          "tr": "Parantezsiz if yalnızca bir satırı kapsar. Girinti insana bir şey söyler, C'ye hiçbir şey söylemez. Apple'ın 2014'teki ünlü \"goto fail\" açığı da buna benzer bir hataydı.",
+          "en": "An if without braces covers a single line. Indentation speaks to people and says nothing to C. Apple's famous \"goto fail\" bug in 2014 was a similar mistake."
+        }
+      },
+      {
+        "id": "db-and-or",
+        "topic": "conditions",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int age = 40;\n    if (age < 13 && age > 65) {\n        printf(\"FREE\");\n    }\n    age = 70;\n    if (age < 13 && age > 65) {\n        printf(\"FREE\");\n    }\n    return 0;\n}",
+        "fix": [
+          [
+            "if (age < 13 && age > 65) {\n        printf(\"FREE\");\n    }\n    age = 70;\n    if (age < 13 && age > 65)",
+            "if (age < 13 || age > 65) {\n        printf(\"FREE\");\n    }\n    age = 70;\n    if (age < 13 || age > 65)"
+          ]
+        ],
+        "expect": "FREE",
+        "options": [
+          {
+            "tr": "13 ile 65 yer değiştirmeli",
+            "en": "13 and 65 should swap places"
+          },
+          {
+            "tr": "else olmadan if çalışmaz",
+            "en": "if does not work without else"
+          },
+          {
+            "tr": "age iki kez değiştirilemez",
+            "en": "age cannot be changed twice"
+          },
+          {
+            "tr": "&& yerine || kullanılmalı",
+            "en": "It needs || instead of &&"
+          }
+        ],
+        "answer": 3,
+        "explanation": {
+          "tr": "Kimse aynı anda hem 13'ten küçük hem 65'ten büyük olamaz. Çocuklara veya yaşlılara ücretsiz demek için || gerekir.",
+          "en": "Nobody is both under 13 and over 65. Free for children or seniors needs ||."
+        }
+      },
+      {
+        "id": "db-loop-direction",
+        "topic": "loops",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\nint main() {\n    for (int i = 3; i > 0; i++) {\n        printf(\"%d\", i);\n        if (i > 20) break;\n    }\n    return 0;\n}",
+        "fix": [
+          [
+            "i++",
+            "i--"
+          ]
+        ],
+        "expect": "321",
+        "options": [
+          {
+            "tr": "Sayaç azalacakken artıyor",
+            "en": "The counter grows instead of shrinking"
+          },
+          {
+            "tr": "i en başta 0 olarak verilmeli",
+            "en": "i should be set to 0 at the start"
+          },
+          {
+            "tr": "break yalnızca while içinde olur",
+            "en": "break is only allowed inside while"
+          },
+          {
+            "tr": "i > 0 yerine i < 0 yazılmalı",
+            "en": "It should be i < 0 and not i > 0"
+          }
+        ],
+        "answer": 0,
+        "explanation": {
+          "tr": "3'ten geriye sayılmak isteniyor ama i++ sayıyı büyütüyor. i > 0 hep doğru kalır, i-- olmalı.",
+          "en": "It wants to count down from 3 but i++ makes it bigger. i > 0 stays true, so it should be i--."
+        }
+      },
+      {
+        "id": "db-divide-zero",
+        "topic": "operators",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int total = 10;\n    int people = 0;\n    printf(\"%d\", total / people);\n    return 0;\n}",
+        "old": "debug:beginner:6",
+        "fix": [
+          [
+            "total / people",
+            "people > 0 ? total / people : 0"
+          ]
+        ],
+        "expect": "0",
+        "options": [
+          {
+            "tr": "total daha küçük olmalı",
+            "en": "total should be smaller"
+          },
+          {
+            "tr": "Sayı sıfıra bölünüyor",
+            "en": "A number is divided by zero"
+          },
+          {
+            "tr": "Sonuç int'e sığmıyor",
+            "en": "The result does not fit an int"
+          },
+          {
+            "tr": "/ yerine % kullanılmalı",
+            "en": "It should use %, not /"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "tr": "Sıfıra bölme programı çökertir. Bölmeden önce people > 0 mı diye bakmak gerekir.",
+          "en": "Dividing by zero crashes the program. Check that people > 0 before dividing."
+        }
+      },
+      {
+        "id": "db-switch-break",
+        "topic": "conditions",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int day = 1;\n    switch (day) {\n        case 1: printf(\"Mon \");\n        case 2: printf(\"Tue \");\n        case 3: printf(\"Wed \");\n    }\n    return 0;\n}",
+        "old": "debug:intermediate:0",
+        "fix": [
+          [
+            "\"Mon \");",
+            "\"Mon \"); break;"
+          ],
+          [
+            "\"Tue \");",
+            "\"Tue \"); break;"
+          ]
+        ],
+        "expect": "Mon",
+        "options": [
+          {
+            "tr": "case 1 en sona yazılmalı",
+            "en": "case 1 should be written last"
+          },
+          {
+            "tr": "switch sayılarla çalışmaz",
+            "en": "switch does not work with numbers"
+          },
+          {
+            "tr": "day 0'dan başlamak zorunda",
+            "en": "day has to start from 0"
+          },
+          {
+            "tr": "case sonlarında break eksik",
+            "en": "break is missing after the cases"
+          }
+        ],
+        "answer": 3,
+        "explanation": {
+          "tr": "break olmayınca switch alttaki satırlara akar ve bütün günleri yazar.",
+          "en": "Without break, switch falls into the lines below and prints every day."
         }
       }
     ],
     "intermediate": [
       {
-        "code": "int main() {\n    int val = 2;\n    switch (val) {\n        case 1: printf(\"Bir \");\n        case 2: printf(\"Iki \");\n        case 3: printf(\"Uc \");\n    }\n    return 0;\n}",
+        "id": "di-max-zero",
+        "topic": "logic",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int temps[] = {-8, -3, -5};\n    int max = 0;\n    for (int i = 0; i < 3; i++) {\n        if (temps[i] > max) max = temps[i];\n    }\n    printf(\"%d\", max);\n    return 0;\n}",
+        "fix": [
+          [
+            "int max = 0",
+            "int max = temps[0]"
+          ]
+        ],
+        "expect": "-3",
         "options": [
           {
-            "tr": "case bloklarının sonunda 'break;' eksik (istenmeyen fall-through)",
-            "en": "Missing 'break;' at the end of case blocks (unintended fall-through)"
+            "tr": "Dizi eksi sayı tutamaz",
+            "en": "The array cannot hold negatives"
           },
           {
-            "tr": "switch sadece char alabilir",
-            "en": "switch can only accept char"
+            "tr": "Döngü 1'den başlamak zorunda",
+            "en": "The loop has to start from 1"
           },
           {
-            "tr": "case 2 yerine default yazılmalıydı",
-            "en": "Should have used default instead of case 2"
+            "tr": "max'ın başlangıç değeri 0 olmamalı",
+            "en": "max should not start at 0"
           },
           {
-            "tr": "val int olamaz",
-            "en": "val cannot be an int"
+            "tr": "> işareti yerine < yazılmalı",
+            "en": "It should use < instead of >"
           }
         ],
-        "answer": 0,
-        "bugError": "MissingBreak",
+        "answer": 2,
         "explanation": {
-          "tr": "C'de case sonuna 'break;' konulmazsa sonraki case'ler de çalışır (fall-through). val=2 olduğunda sadece 'Iki' değil, 'Iki Uc ' yazdırılır.",
-          "en": "Without 'break;' statements, control falls through into subsequent cases. For val=2, it mistakenly prints 'Iki Uc ' instead of just 'Iki '."
+          "tr": "Bütün sıcaklıklar eksi olunca hiçbiri 0'ı geçemez ve olmayan bir değer, 0, yazılır. max ilk elemanla başlamalı.",
+          "en": "When every temperature is negative none beats 0, so it prints a value that is not even there. max should start with the first element."
         }
       },
       {
-        "code": "int* getNumber() {\n    int num = 42;\n    return &num;\n}\n\nint main() {\n    int *p = getNumber();\n    printf(\"%d\", *p);\n    return 0;\n}",
+        "id": "di-no-return",
+        "topic": "functions",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\nint twice(int n) {\n    return n * 2;\n}\n\nint main() {\n    int x = 5;\n    twice(x);\n    printf(\"%d\", x);\n    return 0;\n}",
+        "fix": [
+          [
+            "    twice(x);",
+            "    x = twice(x);"
+          ]
+        ],
+        "expect": "10",
         "options": [
           {
-            "tr": "Yerel yığın (stack) değişkeninin adresi döndürülüyor (Dangling Pointer)",
-            "en": "Returning address of a local stack variable (Dangling Pointer)"
+            "tr": "Dönen değer bir yere konmuyor",
+            "en": "The returned value is not stored"
           },
           {
-            "tr": "getNumber int dönmeliydi",
-            "en": "getNumber should return int"
+            "tr": "n yerine x yazılmalı",
+            "en": "It should say x instead of n"
           },
           {
-            "tr": "*p dereference edilemez",
-            "en": "*p cannot be dereferenced"
+            "tr": "return parantez içinde olmalı",
+            "en": "return needs parentheses"
           },
           {
-            "tr": "num static olamaz",
-            "en": "num cannot be static"
+            "tr": "twice fonksiyonu void olmalı",
+            "en": "The twice function should be void"
           }
         ],
         "answer": 0,
-        "bugError": "DanglingPointer",
         "explanation": {
-          "tr": "num yerel bir değişkendir ve getNumber() fonksiyonu sonlandığında bellekteki ömrü biter. Bu geçersiz adresi main içinde dereference etmek (*p) Tanımsız Davranıştır (çöp değer veya çökme). Çözüm: Değişkeni static yapmak veya malloc ile ayırmaktır.",
-          "en": "Variable num is allocated on the stack and is destroyed when getNumber() returns. Dereferencing this pointer in main is Undefined Behavior."
+          "tr": "Fonksiyon 10'u hesaplar ama kimse almaz. x = twice(x) yazılmalı.",
+          "en": "The function computes 10 and nobody picks it up. It should be x = twice(x)."
         }
       },
       {
-        "code": "int main() {\n    char s[5] = \"Arena\";\n    printf(\"%s\", s);\n    return 0;\n}",
+        "id": "di-string-compare",
+        "topic": "strings",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\nint main() {\n    char input[] = \"admin\";\n    char name[] = \"admin\";\n    if (input == name) {\n        printf(\"WELCOME\");\n    } else {\n        printf(\"NO\");\n    }\n    return 0;\n}",
+        "fix": [
+          [
+            "input == name",
+            "strcmp(input, name) == 0"
+          ],
+          [
+            "#include <stdio.h>",
+            "#include <stdio.h>\n#include <string.h>"
+          ]
+        ],
+        "expect": "WELCOME",
         "options": [
           {
-            "tr": "Dizi boyutu null sonlandırıcı ('\\0') için yetersiz (en az 6 olmalı)",
-            "en": "Array size is insufficient for the null terminator ('\\0') (needs at least 6)"
+            "tr": "== yerine = kullanılmalı",
+            "en": "It should use = instead of =="
           },
           {
-            "tr": "char dizisi çift tırnakla başlatılamaz",
-            "en": "char array cannot be initialized with double quotes"
+            "tr": "== adresleri karşılaştırıyor",
+            "en": "== compares the addresses"
           },
           {
-            "tr": "printf %s yerine %c bekler",
-            "en": "printf expects %c instead of %s"
+            "tr": "WELCOME tek tırnakla yazılmalı",
+            "en": "WELCOME needs single quotes"
           },
           {
-            "tr": "Arena 5 harfli olduğu için s[5] tam yeterlidir",
-            "en": "Arena is 5 letters so s[5] is sufficient"
+            "tr": "Diziler çok kısa tanımlanmış",
+            "en": "The arrays are too short"
           }
         ],
-        "answer": 0,
-        "bugError": "BufferOverflow",
+        "answer": 1,
         "explanation": {
-          "tr": "\"Arena\" 5 karakterdir ancak C string'leri null ('\\0') ile sonlanmalıdır. s[5] tanımlandığında '\\0' sığmaz ve s bir geçerli C string'i olmaz. %s ile yazdırılırken sınır dışına taşarak çökmeye neden olur.",
-          "en": "\"Arena\" has 5 characters plus 1 byte for '\\0', requiring at least 6 bytes. s[5] leaves no room for '\\0', so printf with %s reads past the array."
+          "tr": "İki dizi aynı harfleri tutsa da bellekte ayrı yerdedir. İçeriği karşılaştırmak için strcmp(input, name) == 0 kullanılır.",
+          "en": "The arrays hold the same letters but live in different places. Use strcmp(input, name) == 0 to compare the contents."
         }
       },
       {
-        "code": "#define MULT(a, b) a * b\n\nint main() {\n    int res = MULT(2 + 3, 4);\n    printf(\"%d\", res);\n    return 0;\n}",
+        "id": "di-null-room",
+        "topic": "strings",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\nint main() {\n    char s[5] = \"Arena\";\n    printf(\"%s\", s);\n    return 0;\n}",
+        "old": "debug:intermediate:2",
+        "fix": [
+          [
+            "s[5]",
+            "s[]"
+          ]
+        ],
+        "expect": "Arena",
         "options": [
           {
-            "tr": "Makro argümanları paranteze alınmamış (öncelik hatası: 2 + 3 * 4 = 14)",
-            "en": "Macro arguments lack parentheses (precedence bug: expands to 2 + 3 * 4 = 14)"
+            "tr": "Arena kelimesi çift tırnaklı olmamalı",
+            "en": "Arena should not be in double quotes"
           },
           {
-            "tr": "MULT fonksiyon olarak tanımlanmalı",
-            "en": "MULT must be defined as a function"
+            "tr": "Dizi boyutu en fazla 4 olabilir",
+            "en": "The array size can be 4 at most"
           },
           {
-            "tr": "Makroda noktalı virgül olmalı",
-            "en": "Macro needs a semicolon"
+            "tr": "Bitiş işareti '\\0' için yer yok",
+            "en": "There is no room for the '\\0'"
           },
           {
-            "tr": "#define C'de geçersizdir",
-            "en": "#define is invalid in C"
+            "tr": "%s yerine %c ile yazılması gerekir",
+            "en": "It should be printed with %c, not %s"
           }
         ],
-        "answer": 0,
-        "bugError": "MacroPrecedenceBug",
+        "answer": 2,
         "explanation": {
-          "tr": "Makro metin olarak '2 + 3 * 4' şeklinde açılır ve çarpma önce yapılarak 14 üretir. Beklenen (2 + 3) * 4 = 20 için makro '#define MULT(a, b) ((a) * (b))' olarak yazılmalıdır.",
-          "en": "The macro expands textually to 2 + 3 * 4 = 14. To ensure correct precedence, parameters and body must be enclosed in parentheses: ((a) * (b))."
+          "tr": "5 harf ve 1 bitiş işareti, toplam 6 yer gerekir. char s[] yazarsan derleyici doğru boyutu kendisi bulur.",
+          "en": "Five letters plus one end marker need 6 places. Write char s[] and the compiler finds the right size itself."
         }
       },
       {
-        "code": "void printLength(int arr[]) {\n    int len = sizeof(arr) / sizeof(arr[0]);\n    printf(\"%d\", len);\n}\n\nint main() {\n    int data[10];\n    printLength(data);\n    return 0;\n}",
+        "id": "di-missing-null",
+        "topic": "strings",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\nint main() {\n    char s[] = {'H', 'i'};\n    printf(\"%s\", s);\n    return 0;\n}",
+        "old": "debug:intermediate:7",
+        "fix": [
+          [
+            "'i'}",
+            "'i', '\\0'}"
+          ]
+        ],
+        "expect": "Hi",
         "options": [
           {
-            "tr": "Dizi fonksiyona aktarıldığında pointer'a indirgenir (sizeof(arr) dizi boyutunu vermez)",
-            "en": "Arrays decay to pointers when passed to functions (sizeof(arr) gives pointer size)"
+            "tr": "printf dizileri hiçbir zaman yazamaz",
+            "en": "printf can never print arrays"
           },
           {
-            "tr": "sizeof dizilerde kullanılamaz",
-            "en": "sizeof cannot be used on arrays"
+            "tr": "Sonda '\\0' olmadığı için durmuyor",
+            "en": "It has no '\\0' to stop at"
           },
           {
-            "tr": "data[10] başlatılmalıdır",
-            "en": "data[10] must be initialized"
+            "tr": "Harfler çift tırnakla yazılmalıydı",
+            "en": "The letters needed double quotes"
           },
           {
-            "tr": "printLength void dönemez",
-            "en": "printLength cannot return void"
+            "tr": "Dizinin boyutu elle verilmeliydi",
+            "en": "The size had to be given by hand"
           }
         ],
-        "answer": 0,
-        "bugError": "ArrayDecayBug",
+        "answer": 1,
         "explanation": {
-          "tr": "C'de fonksiyon parametresi olan 'int arr[]' gerçekte 'int *arr' işaretçisidir. sizeof(arr) dizinin değil pointer'ın boyutunu (4 veya 8 bayt) verir. Dizi uzunluğu fonksiyona ayrı bir parametre olarak geçilmelidir.",
-          "en": "In C, array parameters decay into pointers. Inside the function, sizeof(arr) yields the pointer size (4 or 8 bytes), not the total array size."
+          "tr": "%s, '\\0' görene kadar okur. Listeye '\\0' eklenmeli ya da \"Hi\" yazılmalı.",
+          "en": "%s keeps reading until it sees '\\0'. Add '\\0' to the list or simply write \"Hi\"."
         }
       },
       {
-        "code": "#include <stdlib.h>\n\nint main() {\n    int x = 10;\n    free(&x);\n    return 0;\n}",
+        "id": "di-macro",
+        "topic": "operators",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n#define DOUBLE(x) x + x\n\nint main() {\n    printf(\"%d\", 3 * DOUBLE(2));\n    return 0;\n}",
+        "old": "debug:intermediate:3",
+        "fix": [
+          [
+            "DOUBLE(x) x + x",
+            "DOUBLE(x) ((x) + (x))"
+          ]
+        ],
+        "expect": "12",
         "options": [
           {
-            "tr": "free() yalnızca dinamik (malloc vb.) belleği serbest bırakabilir, stack adresinde tanımsızdır",
-            "en": "free() must only be called on dynamic memory (malloc/calloc), not stack addresses"
+            "tr": "Makrolar sayı döndüremez",
+            "en": "Macros cannot return numbers"
           },
           {
-            "tr": "free(&x) yerine delete x yazılmalı",
-            "en": "Should use delete x instead of free(&x)"
+            "tr": "DOUBLE küçük harf olmalı",
+            "en": "DOUBLE should be lower case"
           },
           {
-            "tr": "x serbest bırakıldıktan sonra tekrar tanımlanmalı",
-            "en": "x must be re-declared after freeing"
+            "tr": "Makro paranteze alınmamış",
+            "en": "The macro has no parentheses"
           },
           {
-            "tr": "Kod tamamen doğrudur",
-            "en": "The code is completely correct"
+            "tr": "#define ; ile bitmeliydi",
+            "en": "#define had to end with ;"
           }
         ],
-        "answer": 0,
-        "bugError": "InvalidFree",
+        "answer": 2,
         "explanation": {
-          "tr": "&x yerel (stack) bir değişkendir. free() fonksiyonuna yalnızca malloc/calloc/realloc ile heap'ten tahsis edilmiş adresler verilmelidir. Stack adresini free etmek anında çökmeye yol açar.",
-          "en": "&x is a stack address. free() must only be called with pointers returned by malloc, calloc, or realloc. Passing a stack pointer causes an abort/crash."
+          "tr": "Makro metni olduğu gibi yapıştırır: 3 * 2 + 2 = 8. ((x) + (x)) yazılırsa 12 çıkar.",
+          "en": "A macro pastes text as it is: 3 * 2 + 2 = 8. With ((x) + (x)) it gives 12."
         }
       },
       {
-        "code": "#include <string.h>\n\nint main() {\n    char *dest;\n    strcpy(dest, \"ArenaC\");\n    return 0;\n}",
+        "id": "di-array-size",
+        "topic": "functions",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\nvoid print_len(int a[]) {\n    int len = sizeof(a) / sizeof(a[0]);\n    printf(\"%d\", len);\n}\n\nint main() {\n    int data[10] = {0};\n    print_len(data);\n    return 0;\n}",
+        "old": "debug:intermediate:4",
+        "fix": [
+          [
+            "int a[])",
+            "int a[], int len)"
+          ],
+          [
+            "    int len = sizeof(a) / sizeof(a[0]);\n",
+            ""
+          ],
+          [
+            "print_len(data)",
+            "print_len(data, 10)"
+          ]
+        ],
+        "expect": "10",
         "options": [
           {
-            "tr": "dest işaretçisi başlatılmamış / bellek tahsis edilmemiş (Wild Pointer)",
-            "en": "dest pointer is uninitialized / no memory allocated (Wild Pointer dereference)"
+            "tr": "Fonksiyon dizinin boyutunu bilemez",
+            "en": "The function cannot know the size"
           },
           {
-            "tr": "strcpy C'de yoktur",
-            "en": "strcpy does not exist in C"
+            "tr": "sizeof yalnızca main içinde çalışır",
+            "en": "sizeof only works inside main"
           },
           {
-            "tr": "dest char[] olmalıydı",
-            "en": "dest should be char[]"
+            "tr": "Dizi boyutu 10 yerine 11 olmalıydı",
+            "en": "The size had to be 11, not 10"
           },
           {
-            "tr": "ArenaC 6 karakterden uzundur",
-            "en": "ArenaC has more than 6 characters"
+            "tr": "len değişkeni double olmalıydı",
+            "en": "The len variable had to be double"
           }
         ],
         "answer": 0,
-        "bugError": "UninitializedPointer",
         "explanation": {
-          "tr": "dest başlatılmamış bir işaretçidir (wild pointer) ve rastgele bir bellek adresini gösterir. strcpy bu tanımsız adrese yazmaya çalıştığında Segmentation Fault oluşur. Önce bellek ayrılmalıdır (ör. char dest[20]; veya malloc).",
-          "en": "dest is an uninitialized wild pointer. Attempting to copy into it writes to an arbitrary memory address, causing a crash. Memory must be allocated first."
+          "tr": "Fonksiyona dizinin kendisi değil, ilk elemanının adresi gider. Uzunluğu ayrı bir parametre olarak vermek gerekir.",
+          "en": "The function gets the address of the first element and not the array itself. Pass the length as a separate parameter."
         }
       },
       {
-        "code": "int main() {\n    char s[] = {'H', 'e', 'l', 'l', 'o'};\n    printf(\"%s\", s);\n    return 0;\n}",
+        "id": "di-dangling",
+        "topic": "scope",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\nint *make() {\n    int value = 42;\n    return &value;\n}\n\nint main() {\n    int *p = make();\n    printf(\"%d\", *p);\n    return 0;\n}",
+        "old": "debug:intermediate:1",
+        "fix": [
+          [
+            "int value = 42",
+            "static int value = 42"
+          ]
+        ],
+        "expect": "42",
         "options": [
           {
-            "tr": "Dizide null sonlandırıcı ('\\0') eksik olduğu için %s bellek dışına taşar",
-            "en": "Missing null terminator ('\\0'), causing %s to read beyond array bounds"
+            "tr": "42 sayısı int'e sığmıyor",
+            "en": "The number 42 does not fit an int"
           },
           {
-            "tr": "Karakter dizisi tek tırnakla tanımlanamaz",
-            "en": "Character arrays cannot be initialized with single quotes"
+            "tr": "p en başta NULL yapılmalıydı",
+            "en": "p had to be set to NULL first"
           },
           {
-            "tr": "Hello 5 harflidir, hata yoktur",
-            "en": "Hello has 5 characters, there is no error"
+            "tr": "make içinde printf kullanılmamış",
+            "en": "make does not contain a printf"
           },
           {
-            "tr": "printf yerine puts kullanılmalı",
-            "en": "Should use puts instead of printf"
+            "tr": "Fonksiyon bitince value yok oluyor",
+            "en": "value dies when the function ends"
           }
         ],
-        "answer": 0,
-        "bugError": "MissingNullTerminator",
+        "answer": 3,
         "explanation": {
-          "tr": "Karakter dizisi küme parantezleri ile oluşturulurken son eleman olarak '\\0' eklenmezse C standardına göre geçerli bir string sayılmaz. printf('%s') bellekte rastgele bir 0 görene kadar okumaya devam eder (buffer overread).",
-          "en": "When initialized element-by-element without '\\0', the array is not a valid null-terminated string. printf %s continues reading memory until it hits a zero byte."
+          "tr": "Yerel değişkenin adresi, boşaltılmış bir otel odasının anahtarı gibidir. value static yapılırsa ya da malloc kullanılırsa yaşamaya devam eder.",
+          "en": "The address of a local variable is like the key to a hotel room you checked out of. Make value static or use malloc to keep it alive."
         }
       },
       {
-        "code": "int main() {\n    int arr[3] = {1, 2, 3};\n    arr = arr + 1;\n    return 0;\n}",
+        "id": "di-else-order",
+        "topic": "conditions",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int score = 95;\n    if (score >= 50) printf(\"PASS\");\n    else if (score >= 90) printf(\"TOP\");\n    else printf(\"FAIL\");\n    return 0;\n}",
+        "fix": [
+          [
+            "score >= 50) printf(\"PASS\")",
+            "score >= 90) printf(\"TOP\")"
+          ],
+          [
+            "else if (score >= 90) printf(\"TOP\")",
+            "else if (score >= 50) printf(\"PASS\")"
+          ]
+        ],
+        "expect": "TOP",
         "options": [
           {
-            "tr": "Dizi adı sabit bir adrestir (l-value değildir), üzerine atama yapılamaz",
-            "en": "Array names are not modifiable l-values; you cannot reassign to an array name"
+            "tr": "score 100'den büyük olmalıydı",
+            "en": "score had to be above 100"
           },
           {
-            "tr": "arr + 1 sözdizimi yanlıştır",
-            "en": "arr + 1 syntax is invalid"
+            "tr": "TOP koşuluna hiç sıra gelmiyor",
+            "en": "The TOP check is never reached"
           },
           {
-            "tr": "arr[3] 4 elemanlı olmalıydı",
-            "en": "arr[3] should have 4 elements"
+            "tr": "else if yerine switch gerekir",
+            "en": "It needs switch, not else if"
           },
           {
-            "tr": "int yerine pointer kullanılmalı",
-            "en": "Should use pointer instead of int"
+            "tr": ">= yerine > yazılmalıydı",
+            "en": "It had to be > instead of >="
           }
         ],
-        "answer": 0,
-        "bugError": "NonModifiableLvalue",
+        "answer": 1,
         "explanation": {
-          "tr": "Dizi isimleri (arr) derleme zamanında sabit bellek adresleridir ve değiştirilebilir l-value (modifiable l-value) değildirler. 'arr = ...' derleme hatası verir. İlerletmek için ayrı bir pointer kullanılmalıdır: int *p = arr; p++;",
-          "en": "Array names evaluate to constant pointer values and are not modifiable l-values. You cannot assign to 'arr'. Use a separate pointer: int *p = arr; p++;"
+          "tr": "95 ilk koşulu da sağladığı için zincir orada biter. En dar koşul en üste yazılır.",
+          "en": "95 also passes the first check and the chain ends there. Put the strictest condition first."
         }
       },
       {
-        "code": "int main() {\n    int x = 5;\n    if (x == 5); {\n        printf(\"Bes\");\n    }\n    return 0;\n}",
+        "id": "di-shared-index",
+        "topic": "loops",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int count = 0;\n    int i;\n    for (i = 0; i < 3; i++) {\n        for (i = 0; i < 3; i++) {\n            count++;\n        }\n    }\n    printf(\"%d\", count);\n    return 0;\n}",
+        "fix": [
+          [
+            "        for (i = 0; i < 3; i++) {",
+            "        for (int j = 0; j < 3; j++) {"
+          ]
+        ],
+        "expect": "9",
         "options": [
           {
-            "tr": "if koşulunun sonundaki gereksiz noktalı virgül (;) koşul gövdesini boşaltır",
-            "en": "Unintended semicolon (;) after if condition creates an empty statement"
+            "tr": "i en fazla 2 olabilir",
+            "en": "i can be 2 at most"
           },
           {
-            "tr": "printf format belirteci içermelidir",
-            "en": "printf must contain a format specifier"
+            "tr": "İki döngü aynı i'yi kullanıyor",
+            "en": "Both loops use the same i"
           },
           {
-            "tr": "x == 5 sözdizimi yanlıştır",
-            "en": "x == 5 syntax is invalid"
+            "tr": "count en başta 1 olmalıydı",
+            "en": "count had to start at 1"
           },
           {
-            "tr": "Hata yoktur",
-            "en": "There is no bug"
+            "tr": "İç döngü while olmalıydı",
+            "en": "The inner loop had to be while"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "tr": "İç döngü i'yi 3 yapıp bırakır, dış döngü de bittiğini sanır. 9 yerine 3 sayılır. İçerisi için ayrı bir j gerekir.",
+          "en": "The inner loop leaves i at 3 and the outer one thinks it is done. It counts 3 instead of 9. The inner loop needs its own j."
+        }
+      },
+      {
+        "id": "di-swap",
+        "topic": "variables",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int a = 1, b = 2;\n    a = b;\n    b = a;\n    printf(\"%d %d\", a, b);\n    return 0;\n}",
+        "fix": [
+          [
+            "    a = b;\n    b = a;",
+            "    int t = a;\n    a = b;\n    b = t;"
+          ]
+        ],
+        "expect": "2 1",
+        "options": [
+          {
+            "tr": "b = a satırı önce gelmeliydi",
+            "en": "The b = a line had to be first"
+          },
+          {
+            "tr": "İki sayı eşit olmak zorunda",
+            "en": "The two numbers must be equal"
+          },
+          {
+            "tr": "a'nın eski değeri kayboluyor",
+            "en": "The old value of a is lost"
+          },
+          {
+            "tr": "a ile b aynı satırda tanımlı",
+            "en": "a and b share one line"
+          }
+        ],
+        "answer": 2,
+        "explanation": {
+          "tr": "İlk satırdan sonra ikisi de 2'dir. Sırayı değiştirmek de çözmez, bu kez b kaybolur. Eski değeri saklayan üçüncü bir değişken gerekir.",
+          "en": "After the first line both are 2. Changing the order does not help either, since then b is lost. You need a third variable."
+        }
+      },
+      {
+        "id": "di-count-start",
+        "topic": "arrays",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int a[] = {7, 2, 9};\n    int sum = 0;\n    for (int i = 1; i < 3; i++) {\n        sum += a[i];\n    }\n    printf(\"%d\", sum);\n    return 0;\n}",
+        "fix": [
+          [
+            "int i = 1",
+            "int i = 0"
+          ]
+        ],
+        "expect": "18",
+        "options": [
+          {
+            "tr": "a[i] yerine i toplanmalı",
+            "en": "It should add i, not a[i]"
+          },
+          {
+            "tr": "sum 1'den başlamalıydı",
+            "en": "sum had to start from 1"
+          },
+          {
+            "tr": "İlk eleman toplanmıyor",
+            "en": "The first element is skipped"
+          },
+          {
+            "tr": "Son eleman toplanmıyor",
+            "en": "The last element is skipped"
+          }
+        ],
+        "answer": 2,
+        "explanation": {
+          "tr": "Dizinin ilk elemanı a[0]'dır. i = 1'den başlayınca 7 dışarıda kalır.",
+          "en": "The first element is a[0]. Starting at i = 1 leaves 7 out."
+        }
+      },
+      {
+        "id": "di-digit-char",
+        "topic": "strings",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\nint main() {\n    char c = '5';\n    int n = c;\n    printf(\"%d\", n * 2);\n    return 0;\n}",
+        "fix": [
+          [
+            "int n = c;",
+            "int n = c - '0';"
+          ]
+        ],
+        "expect": "10",
+        "options": [
+          {
+            "tr": "n değişkeni char tipinde olmalıydı",
+            "en": "The variable n should have been a char"
+          },
+          {
+            "tr": "'5' yerine \"5\" yazılması gerekiyordu",
+            "en": "It should have been \"5\" instead of '5'"
+          },
+          {
+            "tr": "Karakter kodu sayı sanılıyor",
+            "en": "The character code is taken as the number"
+          },
+          {
+            "tr": "Çarpma yerine toplama yapılmalıydı",
+            "en": "It should have added and not multiplied"
+          }
+        ],
+        "answer": 2,
+        "explanation": {
+          "tr": "'5' karakterinin kodu 53'tür ve ekrana 106 çıkar. Sayıya çevirmek için c - '0' yazılır.",
+          "en": "The code of the character '5' is 53, so it prints 106. Write c - '0' to turn it into a number."
+        }
+      },
+      {
+        "id": "di-early-exit",
+        "topic": "logic",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int a[] = {2, 4, 5, 8};\n    int all_even = 1;\n    for (int i = 0; i < 4; i++) {\n        if (a[i] % 2 == 0) all_even = 1;\n        else all_even = 0;\n    }\n    printf(\"%d\", all_even);\n    return 0;\n}",
+        "fix": [
+          [
+            "if (a[i] % 2 == 0) all_even = 1;\n        else all_even = 0;",
+            "if (a[i] % 2 != 0) all_even = 0;"
+          ]
+        ],
+        "expect": "0",
+        "options": [
+          {
+            "tr": "Son eleman öncekileri siliyor",
+            "en": "The last element erases the earlier ones"
+          },
+          {
+            "tr": "Dizide hiç tek sayı bulunmuyor",
+            "en": "There is no odd number in the array"
+          },
+          {
+            "tr": "all_even en başta 0 olmalıydı",
+            "en": "all_even should have started at 0"
+          },
+          {
+            "tr": "% yerine / kullanılması gerekiyor",
+            "en": "It should use / instead of %"
           }
         ],
         "answer": 0,
-        "bugError": "StraySemicolon",
         "explanation": {
-          "tr": "if (x == 5); satırındaki noktalı virgül if deyimini hemen sonlandırır. Ardından gelen süslü parantezli blok ({ printf(\"Bes\"); }) if'ten bağımsız sıradan bir blok haline gelir ve koşul ne olursa olsun her zaman çalışır.",
-          "en": "The semicolon right after the if header terminates the if statement with an empty body. The subsequent block always executes regardless of the condition."
+          "tr": "5 görülünce 0 olur, ama ardından gelen 8 onu tekrar 1 yapar. Bir kez bozulan sonuç geri alınmamalı, bu yüzden ilk satır fazladır.",
+          "en": "It turns 0 at 5 and then 8 sets it back to 1. Once broken, the answer must stay broken, so the first line has to go."
+        }
+      },
+      {
+        "id": "di-unsigned-loop",
+        "topic": "loops",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int printed = 0;\n    for (unsigned int i = 2; i >= 0; i--) {\n        printf(\"%u\", i);\n        if (++printed == 5) break;\n    }\n    return 0;\n}",
+        "old": "debug:advanced:2",
+        "fix": [
+          [
+            "unsigned int i",
+            "int i"
+          ],
+          [
+            "%u",
+            "%d"
+          ]
+        ],
+        "expect": "210",
+        "options": [
+          {
+            "tr": "i-- yalnızca while içinde kullanılabilir",
+            "en": "i-- can only be used inside a while loop"
+          },
+          {
+            "tr": "i en başta 0 olarak verilmek zorundaydı",
+            "en": "i had to be given as 0 at the start"
+          },
+          {
+            "tr": "unsigned eksiye düşemez, döngü bitmez",
+            "en": "unsigned never goes below 0, so no end"
+          },
+          {
+            "tr": "%u eksi sayıları yazmak için kullanılır",
+            "en": "%u is used for printing negative numbers"
+          }
+        ],
+        "answer": 2,
+        "explanation": {
+          "tr": "0'dan sonra -1 yerine dört milyarlık bir sayıya döner ve i >= 0 hep doğru kalır. int kullanmak yeter.",
+          "en": "After 0 it wraps to about four billion instead of -1, so i >= 0 stays true. Using int is enough."
         }
       }
     ],
     "advanced": [
       {
-        "code": "#include <stdlib.h>\n\nint main() {\n    int *p = (int*)malloc(sizeof(int));\n    free(p);\n    free(p);\n    return 0;\n}",
+        "id": "da-double-free",
+        "topic": "memory",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *p = malloc(sizeof(int));\n    if (!p) return 1;\n    *p = 7;\n    printf(\"%d\", *p);\n    free(p);\n    free(p);\n    return 0;\n}",
+        "old": "debug:advanced:0",
+        "fix": [
+          [
+            "    free(p);\n    free(p);",
+            "    free(p);"
+          ]
+        ],
+        "expect": "7",
         "options": [
           {
-            "tr": "Aynı bellek adresinin iki kez serbest bırakılması (Double Free)",
-            "en": "Double free bug: freeing the same memory address twice"
+            "tr": "malloc sonucu hiç kontrol edilmiyor",
+            "en": "The malloc result is never checked"
           },
           {
-            "tr": "malloc dönüş tipi cast edilmemelidir",
-            "en": "malloc return should not be cast"
+            "tr": "free'den önce p NULL yapılmalıydı",
+            "en": "p had to be NULL before free"
           },
           {
-            "tr": "free NULL alamaz",
-            "en": "free cannot take NULL"
+            "tr": "Aynı bellek iki kez geri veriliyor",
+            "en": "The same memory is freed twice"
           },
           {
-            "tr": "sizeof(int) yerine 4 yazılmalı",
-            "en": "Should use 4 instead of sizeof(int)"
+            "tr": "sizeof(int) yerine 1 yazılmalıydı",
+            "en": "It had to be 1 and not sizeof(int)"
           }
         ],
-        "answer": 0,
-        "bugError": "DoubleFree",
+        "answer": 2,
         "explanation": {
-          "tr": "Bir bellek bloğu serbest bırakıldıktan sonra tekrar free() edilirse bellek yöneticisi bozulur (heap corruption) ve program anında çöker. Bu ciddi bir güvenlik açığıdır (CWE-415).",
-          "en": "Calling free() twice on the same memory chunk corrupts the allocator heap state and causes crashes or security vulnerabilities (Double Free, CWE-415)."
+          "tr": "Bir kez geri verilen kutu artık senin değil. Güvenlikte bu hatanın numarası CWE-415'tir ve saldırganlar bunu kullanabilir.",
+          "en": "Once returned, the box is no longer yours. In security this bug is CWE-415 and attackers can exploit it."
         }
       },
       {
-        "code": "#include <stdlib.h>\n\nint main() {\n    int *p = (int*)malloc(sizeof(int));\n    *p = 10;\n    free(p);\n    *p = 20;\n    return 0;\n}",
+        "id": "da-use-after-free",
+        "topic": "memory",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *score = malloc(sizeof(int));\n    if (!score) return 1;\n    *score = 90;\n    free(score);\n    printf(\"%d\", *score);\n    return 0;\n}",
+        "old": "debug:advanced:1",
+        "fix": [
+          [
+            "    free(score);\n    printf(\"%d\", *score);",
+            "    printf(\"%d\", *score);\n    free(score);"
+          ]
+        ],
+        "expect": "90",
         "options": [
           {
-            "tr": "Serbest bırakılan belleğe erişim ve yazma (Use-After-Free)",
-            "en": "Writing to freed memory (Use-After-Free)"
+            "tr": "free en başta çağrılmalıydı",
+            "en": "free had to be called first"
           },
           {
-            "tr": "p NULL yapılmamış",
-            "en": "p is not set to NULL"
+            "tr": "Geri verilen bellek okunuyor",
+            "en": "Freed memory is being read"
           },
           {
-            "tr": "*p = 10 satırı gereksizdir",
-            "en": "*p = 10 is redundant"
+            "tr": "score için & işareti eksik",
+            "en": "The & sign is missing on score"
           },
           {
-            "tr": "malloc bellek ayıramamıştır",
-            "en": "malloc failed to allocate"
+            "tr": "malloc main içinde kullanılamaz",
+            "en": "malloc cannot be used in main"
           }
         ],
-        "answer": 0,
-        "bugError": "UseAfterFree",
+        "answer": 1,
         "explanation": {
-          "tr": "free(p) yapıldıktan sonra işaret edilen bellek geçersizdir. Bu adrese yazmak (*p = 20) Tanımsız Davranıştır ve Use-After-Free açığı oluşturur.",
-          "en": "After calling free(p), the memory is released back to the heap. Dereferencing it (*p = 20) is an undefined Use-After-Free bug."
+          "tr": "Önce kullan, sonra geri ver. free'den sonra okumak CWE-416 olarak bilinir ve tarayıcılarda görülen en tehlikeli açıklardandır.",
+          "en": "Use it first, then give it back. Reading after free is known as CWE-416 and is among the most dangerous bugs found in browsers."
         }
       },
       {
-        "code": "int main() {\n    for (unsigned int i = 5; i >= 0; i--) {\n        printf(\"%u \", i);\n    }\n    return 0;\n}",
+        "id": "da-overflow",
+        "topic": "strings",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n#include <string.h>\n\nint main() {\n    char name[5];\n    strcpy(name, \"Vercingetorix\");\n    printf(\"%s\", name);\n    return 0;\n}",
+        "old": "debug:advanced:6",
+        "fix": [
+          [
+            "name[5]",
+            "name[14]"
+          ]
+        ],
+        "expect": "Vercingetorix",
         "options": [
           {
-            "tr": "İşaretsiz sayı (unsigned) asla negatif olamayacağı için döngü sonsuzdur",
-            "en": "Unsigned integers can never be negative (i >= 0 is always true), causing an infinite loop"
+            "tr": "Kutu NULL yapılmalıydı",
+            "en": "The box had to be NULL"
           },
           {
-            "tr": "i-- yerine --i kullanılmalı",
-            "en": "Must use --i instead of i--"
+            "tr": "strcpy dizi kopyalamaz",
+            "en": "strcpy cannot copy arrays"
           },
           {
-            "tr": "%u yerine %d kullanılmalı",
-            "en": "Must use %d instead of %u"
+            "tr": "name küçük harf olmalı",
+            "en": "name needs lower case"
           },
           {
-            "tr": "5'ten geriye sayılamaz",
-            "en": "Cannot count down from 5"
+            "tr": "Yazı kutuya sığmıyor",
+            "en": "The text does not fit"
           }
         ],
-        "answer": 0,
-        "bugError": "UnsignedUnderflowLoop",
+        "answer": 3,
         "explanation": {
-          "tr": "unsigned int türü 0'ın altına indiğinde negatif olmak yerine UINT_MAX (ör. 4,294,967,295) değerine taşar. Bu nedenle 'i >= 0' koşulu DAİMA doğrudur ve sonsuz döngü oluşur.",
-          "en": "Unsigned types wrap around to UINT_MAX on underflow, so 'i >= 0' is unconditionally true, creating an infinite loop."
+          "tr": "strcpy yer var mı diye bakmaz, yandaki belleğin üstüne yazar. Bu hataya tampon taşması (CWE-120) denir. Kutu en az 14 bayt olmalı.",
+          "en": "strcpy never checks for room and writes over the memory next door. This is a buffer overflow (CWE-120). The box needs at least 14 bytes."
         }
       },
       {
-        "code": "int main() {\n    char *str = \"ArenaC\";\n    str[0] = 'a';\n    return 0;\n}",
+        "id": "da-wild-pointer",
+        "topic": "pointers",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int *p = NULL;\n    *p = 5;\n    printf(\"%d\", *p);\n    return 0;\n}",
+        "old": "debug:intermediate:6",
+        "fix": [
+          [
+            "int *p = NULL;",
+            "int x;\n    int *p = &x;"
+          ]
+        ],
+        "expect": "5",
         "options": [
           {
-            "tr": "Salt okunur (read-only) alandaki string sabitini değiştirmeye çalışma hatası",
-            "en": "Attempting to modify a string literal stored in read-only memory"
+            "tr": "p hiçbir yeri göstermiyor",
+            "en": "p points at nothing"
           },
           {
-            "tr": "str pointer değil dizi olmalı",
-            "en": "str must be array not pointer"
+            "tr": "*p yerine &p yazılmalı",
+            "en": "It should be &p, not *p"
           },
           {
-            "tr": "Tek tırnak yerine çift tırnak olmalı",
-            "en": "Should use double quotes instead of single quote"
+            "tr": "p'nin tipi int olmalı",
+            "en": "p should be a plain int"
           },
           {
-            "tr": "Hata yoktur",
-            "en": "There is no error"
+            "tr": "5 sayısı fazla büyük",
+            "en": "The number 5 is too big"
           }
         ],
         "answer": 0,
-        "bugError": "StringLiteralMutation",
         "explanation": {
-          "tr": "\"ArenaC\" string sabiti işletim sisteminde salt okunur (read-only text/data) segmentte saklanır. Üzerine yazmaya çalışmak (str[0] = 'a') Segmentation Fault ile programı sonlandırır. Değiştirilebilir string için 'char str[] = \"ArenaC\";' kullanılmalıdır.",
-          "en": "String literals reside in read-only memory. Writing to them triggers a Segmentation Fault. Use a mutable array instead: char str[] = \"ArenaC\";"
+          "tr": "Adres defteri boşken mektup gönderilmez. Önce p'ye gerçek bir değişkenin adresi verilmeli.",
+          "en": "You cannot post a letter with an empty address. Give p the address of a real variable first."
         }
       },
       {
-        "code": "#define MAX(a, b) ((a) > (b) ? (a) : (b))\n\nint main() {\n    int i = 5, j = 2;\n    int m = MAX(i++, j);\n    return 0;\n}",
+        "id": "da-dot-arrow",
+        "topic": "structs",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\nstruct User { int id; };\n\nint main() {\n    struct User u = {42};\n    struct User *p = &u;\n    printf(\"%d\", p.id);\n    return 0;\n}",
+        "old": "debug:advanced:9",
+        "fix": [
+          [
+            "p.id",
+            "p->id"
+          ]
+        ],
+        "expect": "42",
         "options": [
           {
-            "tr": "Makroda yan etkili argüman (i++) iki kez çalıştırılır (Double Evaluation)",
-            "en": "Side-effecting argument (i++) is evaluated twice in macro (Double Evaluation bug)"
+            "tr": "p.id yerine p->id yazılmalı",
+            "en": "It should be p->id, not p.id"
           },
           {
-            "tr": "MAX makrosu C99'da yasaktır",
-            "en": "MAX macro is illegal in C99"
+            "tr": "& yerine * kullanılmalıydı",
+            "en": "It had to use *, not &"
           },
           {
-            "tr": "m int olamaz",
-            "en": "m cannot be int"
+            "tr": "struct içinde int bulunamaz",
+            "en": "A struct cannot hold an int"
           },
           {
-            "tr": "Hata yoktur",
-            "en": "There is no error"
+            "tr": "u için malloc gerekiyordu",
+            "en": "u needed a malloc call"
           }
         ],
         "answer": 0,
-        "bugError": "MacroDoubleEvaluation",
         "explanation": {
-          "tr": "Makro açılımında 'i++' hem karşılaştırma kısmında hem de doğru olan kolunda yer alır. i 5 iken 5 > 2 doğru olur (i 6 olur), ardından i++ bir kez daha çalışır ve i 7 olur. Argüman beklenmedik şekilde 2 kez artırılmış olur.",
-          "en": "The macro expands with i++ in both the condition and the selected branch, causing i to be incremented twice unexpectedly."
+          "tr": "Paketin kendisi elindeyse nokta, adresi elindeyse ok kullanılır.",
+          "en": "Use a dot when you hold the package itself and an arrow when you hold its address."
         }
       },
       {
-        "code": "#include <stdlib.h>\n\nint main() {\n    int *p = (int*)malloc(10 * sizeof(int));\n    p = (int*)realloc(p, 100 * sizeof(int));\n    return 0;\n}",
+        "id": "da-ptr-swap-noop",
+        "topic": "pointers",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\nvoid swap(int *x, int *y) {\n    int *t = x;\n    x = y;\n    y = t;\n}\n\nint main() {\n    int a = 1, b = 2;\n    swap(&a, &b);\n    printf(\"%d %d\", a, b);\n    return 0;\n}",
+        "fix": [
+          [
+            "int *t = x;",
+            "int t = *x;"
+          ],
+          [
+            "    x = y;",
+            "    *x = *y;"
+          ],
+          [
+            "    y = t;",
+            "    *y = t;"
+          ]
+        ],
+        "expect": "2 1",
         "options": [
           {
-            "tr": "realloc başarısız olursa (NULL dönerse) eski bellek adresi kaybedilir (Memory Leak)",
-            "en": "If realloc fails and returns NULL, original pointer is overwritten, leaking memory"
+            "tr": "t değişkeni malloc ile ayrılmalıydı",
+            "en": "The t variable needed a malloc call"
           },
           {
-            "tr": "realloc boyutu küçültemez",
-            "en": "realloc cannot shrink memory"
+            "tr": "Fonksiyonun int döndürmesi gerekiyor",
+            "en": "The function has to return an int"
           },
           {
-            "tr": "malloc ve realloc birlikte kullanılamaz",
-            "en": "malloc and realloc cannot be used together"
+            "tr": "swap'e adres yerine a ve b verilmeli",
+            "en": "swap should get a and b, no addresses"
           },
           {
-            "tr": "p serbest bırakılamaz",
-            "en": "p cannot be freed"
+            "tr": "Değerler değil adresler takas ediliyor",
+            "en": "It swaps the addresses, not the values"
           }
         ],
-        "answer": 0,
-        "bugError": "ReallocMemoryLeak",
+        "answer": 3,
         "explanation": {
-          "tr": "realloc başarısız olduğunda NULL döner ancak eski bellek bloğu serbest bırakılmaz. Doğrudan 'p = realloc(p, ...)' yazılırsa p NULL olur ve orijinal bellek adresine erişim kaybedilerek sızıntı (leak) oluşur. Geçici bir işaretçi kullanılmalıdır: 'int *temp = realloc(p, ...);'.",
-          "en": "If realloc fails, it returns NULL without freeing the original buffer. Overwriting 'p' with NULL directly loses the handle to the original allocation, creating a memory leak."
+          "tr": "x ve y, adreslerin kopyalarıdır. Onları değiştirmek dışarıda hiçbir şeyi değiştirmez. Kutuların içine *x ve *y ile ulaşılır.",
+          "en": "x and y are copies of the addresses. Changing them changes nothing outside. The boxes are reached with *x and *y."
         }
       },
       {
-        "code": "#include <string.h>\n\nint main() {\n    char buf[5];\n    strcpy(buf, \"ArenaC-2026\");\n    return 0;\n}",
+        "id": "da-moved-free",
+        "topic": "memory",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main() {\n    char *s = malloc(4);\n    if (!s) return 1;\n    strcpy(s, \"abc\");\n    while (*s) {\n        printf(\"%c\", *s);\n        s++;\n    }\n    free(s);\n    return 0;\n}",
+        "old": "debug:advanced:8",
+        "fix": [
+          [
+            "while (*s) {\n        printf(\"%c\", *s);\n        s++;",
+            "for (char *p = s; *p; p++) {\n        printf(\"%c\", *p);"
+          ]
+        ],
+        "expect": "abc",
         "options": [
           {
-            "tr": "Hedef tampon (buf) kaynak string'den küçük olduğu için yığın taşması (Buffer Overflow)",
-            "en": "Destination buffer (buf) is smaller than source string, causing a Stack Buffer Overflow"
+            "tr": "free'ye baştaki adres gitmiyor",
+            "en": "free does not get the first address"
           },
           {
-            "tr": "strcpy yerine strcmp kullanılmalı",
-            "en": "Should use strcmp instead of strcpy"
+            "tr": "while yerine for kullanılmalı",
+            "en": "It should use for and not while"
           },
           {
-            "tr": "buf dinamik olmalı",
-            "en": "buf must be dynamic"
+            "tr": "strcpy'den önce free gerekir",
+            "en": "free is needed before strcpy"
           },
           {
-            "tr": "Hata yoktur",
-            "en": "There is no bug"
+            "tr": "4 bayt \"abc\" için yetmiyor",
+            "en": "4 bytes are too few for \"abc\""
           }
         ],
         "answer": 0,
-        "bugError": "BufferOverflow",
         "explanation": {
-          "tr": "\"ArenaC-2026\" 12 bayttır ancak buf sadece 5 bayt yer tutar. strcpy sınır kontrolü yapmadığı için stack belleğindeki diğer verilerin üzerine yazar (Buffer Overflow - CWE-120).",
-          "en": "strcpy does not check destination buffer bounds. Copying 12 bytes into a 5-byte buffer overwrites adjacent stack memory, causing a classic buffer overflow."
+          "tr": "s döngüde ilerlediği için ilk adres kayboldu. Yürümek için ayrı bir işaretçi kullan, asıl adresi sakla.",
+          "en": "s moved along in the loop and the first address is lost. Walk with a separate pointer and keep the original."
         }
       },
       {
-        "code": "int main() {\n    int i = 5;\n    int a = i++ + i++;\n    return 0;\n}",
+        "id": "da-list-free",
+        "topic": "memory",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node { int v; struct Node *next; };\n\nint main() {\n    struct Node *head = NULL;\n    for (int i = 0; i < 2; i++) {\n        struct Node *n = malloc(sizeof *n);\n        if (!n) return 1;\n        n->v = i;\n        n->next = head;\n        head = n;\n    }\n    while (head) {\n        free(head);\n        head = head->next;\n    }\n    printf(\"OK\");\n    return 0;\n}",
+        "fix": [
+          [
+            "        free(head);\n        head = head->next;",
+            "        struct Node *next = head->next;\n        free(head);\n        head = next;"
+          ]
+        ],
+        "expect": "OK",
         "options": [
           {
-            "tr": "Aynı ifadede sequence point olmadan değişkenin iki kez değiştirilmesi (Tanımsız Davranış)",
-            "en": "Modifying a variable twice without an intervening sequence point (Undefined Behavior)"
+            "tr": "free yalnızca bir kez çağrılabilir",
+            "en": "free can only be called a single time"
           },
           {
-            "tr": "a int olarak tanımlanamaz",
-            "en": "a cannot be defined as int"
+            "tr": "Liste ters sırada kurulduğu için bozuk",
+            "en": "The list is broken since it is reversed"
           },
           {
-            "tr": "i++ yerine ++i kullanılmalıydı",
-            "en": "Should have used ++i instead of i++"
+            "tr": "Son düğümün next değeri NULL değil",
+            "en": "The next of the last node is not NULL"
           },
           {
-            "tr": "C'de toplama işlemi yapılamaz",
-            "en": "Addition cannot be performed in C"
+            "tr": "next, düğüm silindikten sonra okunuyor",
+            "en": "next is read after the node is freed"
           }
         ],
-        "answer": 0,
-        "bugError": "SequencePointViolation",
+        "answer": 3,
         "explanation": {
-          "tr": "+ operatörü bir sequence point sağlamaz. Aynı değişkenin ardışık olarak sıralanmamış şekilde değiştirilmesi (unsequenced modification) C standartlarına göre tanımsız davranıştır (UB).",
-          "en": "Binary + does not introduce a sequence point. Multiple unsequenced modifications to the same scalar variable within an expression is Undefined Behavior."
+          "tr": "Geri verilen kutunun içine bakılıyor. Sonraki adres önce bir değişkene alınmalı, sonra free çağrılmalı.",
+          "en": "It looks inside a box it has already returned. Save the next address first and then call free."
         }
       },
       {
-        "code": "#include <stdlib.h>\n\nint main() {\n    int *p = (int*)malloc(5 * sizeof(int));\n    p++;\n    free(p);\n    return 0;\n}",
+        "id": "da-list-lost",
+        "topic": "memory",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\nstruct Node { int v; struct Node *next; };\n\nint main() {\n    struct Node a = {1, NULL}, fresh = {0, NULL};\n    struct Node *head = &a;\n    head = &fresh;\n    fresh.next = head;\n    int n = 0;\n    for (struct Node *p = head; p && n < 5; p = p->next) {\n        printf(\"%d\", p->v);\n        n++;\n    }\n    return 0;\n}",
+        "fix": [
+          [
+            "    head = &fresh;\n    fresh.next = head;",
+            "    fresh.next = head;\n    head = &fresh;"
+          ]
+        ],
+        "expect": "01",
         "options": [
           {
-            "tr": "malloc'un döndürdüğü başlangıç adresi değil, kaydırılmış adres free edilmeye çalışılıyor",
-            "en": "Attempting to free an offset pointer instead of the original address returned by malloc"
+            "tr": "for döngüsü bir adım eksik",
+            "en": "The for loop is one step short"
           },
           {
-            "tr": "p++ pointer ilerletemez",
-            "en": "p++ cannot advance a pointer"
+            "tr": "Yeni düğüm kendisini gösteriyor",
+            "en": "The new node points at itself"
           },
           {
-            "tr": "free sadece dizi adını alır",
-            "en": "free only takes array names"
+            "tr": "fresh için v değeri verilmemiş",
+            "en": "fresh was given no v value"
           },
           {
-            "tr": "5 * sizeof(int) geçersizdir",
-            "en": "5 * sizeof(int) is invalid"
+            "tr": "head en başta NULL olmalıydı",
+            "en": "head had to be NULL at first"
           }
         ],
-        "answer": 0,
-        "bugError": "InvalidPointerFree",
+        "answer": 1,
         "explanation": {
-          "tr": "free() fonksiyonuna yalnızca malloc/calloc tarafından döndürülen tam başlangıç adresi verilmelidir. p++ ile adresi kaydırdıktan sonra free(p) çağırmak heap yöneticisini bozar ve çökme üretir.",
-          "en": "free() requires the exact pointer returned by the allocator. Freeing an offset pointer (p++) causes heap corruption and program crash."
+          "tr": "head önce değiştirildiği için fresh.next = head, fresh'i kendine bağlar ve eski liste kaybolur. İki satırın yeri değişmeli.",
+          "en": "head was changed first, so fresh.next = head ties fresh to itself and the old list is lost. The two lines must switch places."
         }
       },
       {
-        "code": "struct Student {\n    int id;\n};\n\nint main() {\n    struct Student s = {101};\n    struct Student *ptr = &s;\n    printf(\"%d\", ptr.id);\n    return 0;\n}",
+        "id": "da-rec-base",
+        "topic": "recursion",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\nint sum(int n) {\n    if (n == 0) return 0;\n    return n + sum(n - 2);\n}\n\nint main() {\n    printf(\"%d\", sum(5));\n    return 0;\n}",
+        "fix": [
+          [
+            "n == 0",
+            "n <= 0"
+          ]
+        ],
+        "expect": "9",
         "options": [
           {
-            "tr": "İşaretçi üzerinden üye erişimi için nokta (.) değil ok (->) operatörü kullanılmalıdır",
-            "en": "Accessing struct members via pointer requires arrow operator (->), not dot (.)"
+            "tr": "5'ten ikişer inince 0'a denk gelmiyor",
+            "en": "Stepping by 2 from 5 never lands on 0"
           },
           {
-            "tr": "s struct olarak başlatılamaz",
-            "en": "s cannot be initialized as struct"
+            "tr": "n parametresi işaretçi olmalıydı",
+            "en": "The n parameter had to be a pointer"
           },
           {
-            "tr": "id alanı int olamaz",
-            "en": "id field cannot be int"
+            "tr": "sum adı C'de kullanılamaz",
+            "en": "The name sum cannot be used in C"
           },
           {
-            "tr": "ptr adresi yanlıştır",
-            "en": "ptr address is invalid"
+            "tr": "return 0 yerine return 1 yazılmalıydı",
+            "en": "It had to be return 1, not return 0"
           }
         ],
         "answer": 0,
-        "bugError": "SyntaxError",
         "explanation": {
-          "tr": "ptr bir işaretçidir. İşaretçilerde üye erişimi için 'ptr->id' veya '(*ptr).id' sözdizimi kullanılmalıdır. 'ptr.id' derleme hatası verir.",
-          "en": "ptr is a pointer to a struct. Accessing its member requires the arrow operator 'ptr->id' or '(*ptr).id'. Using 'ptr.id' is a syntax error."
+          "tr": "5, 3, 1, -1 diye 0'ın üstünden atlar ve hiç durmaz. n <= 0 yazmak her başlangıç için güvenlidir.",
+          "en": "It goes 5, 3, 1, -1, jumps over 0 and never stops. n <= 0 is safe for any starting point."
+        }
+      },
+      {
+        "id": "da-binary-stuck",
+        "topic": "algorithms",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int a[] = {1, 3, 5, 7};\n    int lo = 0, hi = 3, turns = 0;\n    while (lo <= hi && turns < 50) {\n        turns++;\n        int mid = (lo + hi) / 2;\n        if (a[mid] == 7) break;\n        if (a[mid] < 7) lo = mid;\n        else hi = mid;\n    }\n    printf(\"%d\", turns);\n    return 0;\n}",
+        "fix": [
+          [
+            "lo = mid;",
+            "lo = mid + 1;"
+          ],
+          [
+            "hi = mid;",
+            "hi = mid - 1;"
+          ]
+        ],
+        "expect": "3",
+        "options": [
+          {
+            "tr": "mid hesabında 2 yerine 3 olmalı",
+            "en": "mid should divide by 3, not by 2"
+          },
+          {
+            "tr": "Dizi büyükten küçüğe sıralanmalı",
+            "en": "The array has to be in descending order"
+          },
+          {
+            "tr": "lo = mid aynı yerde takılı kalıyor",
+            "en": "lo = mid gets stuck in one place"
+          },
+          {
+            "tr": "break yerine continue gerekiyor",
+            "en": "It needs continue instead of break"
+          }
+        ],
+        "answer": 2,
+        "explanation": {
+          "tr": "lo 2, hi 3 iken mid hep 2 çıkar ve arama ilerlemez. Ortaya zaten bakıldı, lo = mid + 1 ile onu da ele.",
+          "en": "With lo at 2 and hi at 3, mid is always 2 and the search never moves. The middle was already checked, so drop it with lo = mid + 1."
+        }
+      },
+      {
+        "id": "da-macro-twice",
+        "topic": "operators",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n#define MAX(a, b) ((a) > (b) ? (a) : (b))\n\nint main() {\n    int i = 5;\n    int m = MAX(i++, 2);\n    printf(\"%d %d\", m, i);\n    return 0;\n}",
+        "old": "debug:advanced:4",
+        "fix": [
+          [
+            "MAX(i++, 2);",
+            "MAX(i, 2);\n    i++;"
+          ]
+        ],
+        "expect": "5 6",
+        "options": [
+          {
+            "tr": "MAX küçük harf olmalı",
+            "en": "MAX should be lower case"
+          },
+          {
+            "tr": "i++ iki kez çalışıyor",
+            "en": "i++ runs two times"
+          },
+          {
+            "tr": "2 ile 5 yer değiştirmeli",
+            "en": "2 and 5 should swap"
+          },
+          {
+            "tr": "Parantezler gereksiz",
+            "en": "The parentheses are useless"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "tr": "Makro i++ yazısını iki yere yapıştırır ve i 7 olur. Makroya yan etkisi olan ifade verme ya da gerçek bir fonksiyon yaz.",
+          "en": "The macro pastes i++ in two places and i becomes 7. Do not pass expressions with side effects to a macro, or write a real function."
+        }
+      },
+      {
+        "id": "da-literal-write",
+        "topic": "strings",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\nint main() {\n    char *s = \"arena\";\n    s[0] = 'A';\n    printf(\"%s\", s);\n    return 0;\n}",
+        "old": "debug:advanced:3",
+        "fix": [
+          [
+            "char *s =",
+            "char s[] ="
+          ]
+        ],
+        "expect": "Arena",
+        "options": [
+          {
+            "tr": "s[0] yerine s[1] değiştirilmeliydi",
+            "en": "It had to change s[1] and not s[0]"
+          },
+          {
+            "tr": "char * yerine int * kullanılmalıydı",
+            "en": "It had to use int * and not char *"
+          },
+          {
+            "tr": "Sabit yazı değiştirilmeye çalışılıyor",
+            "en": "It tries to change a constant text"
+          },
+          {
+            "tr": "'A' yerine \"A\" yazılması gerekiyordu",
+            "en": "It had to be \"A\" instead of 'A'"
+          }
+        ],
+        "answer": 2,
+        "explanation": {
+          "tr": "Tırnak içindeki yazı salt okunur bir yerde durur. char s[] = \"arena\"; yazınca sana ait, değiştirebileceğin bir kopya oluşur.",
+          "en": "Quoted text lives in a read-only place. With char s[] = \"arena\"; you get your own copy that you can change."
+        }
+      },
+      {
+        "id": "da-malloc-bytes",
+        "topic": "memory",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *a = malloc(4);\n    if (!a) return 1;\n    for (int i = 0; i < 4; i++) a[i] = i;\n    printf(\"%d\", a[3]);\n    free(a);\n    return 0;\n}",
+        "fix": [
+          [
+            "malloc(4)",
+            "malloc(4 * sizeof(int))"
+          ]
+        ],
+        "expect": "3",
+        "options": [
+          {
+            "tr": "a[3] yerine a[4] yazılmalıydı",
+            "en": "It had to print a[4], not a[3]"
+          },
+          {
+            "tr": "i 1'den başlamak zorundaydı",
+            "en": "i was required to start from 1"
+          },
+          {
+            "tr": "4 int yerine 4 bayt ayrılmış",
+            "en": "It reserved 4 bytes, not 4 ints"
+          },
+          {
+            "tr": "free döngünün içinde olmalıydı",
+            "en": "free had to be inside the loop"
+          }
+        ],
+        "answer": 2,
+        "explanation": {
+          "tr": "malloc bayt sayar. 4 tamsayı için 4 * sizeof(int) istemek gerekir, yoksa kalanlar başkasının yerine yazılır.",
+          "en": "malloc counts bytes. Ask for 4 * sizeof(int) to hold 4 ints, otherwise the rest lands on someone else's space."
+        }
+      },
+      {
+        "id": "da-int-overflow",
+        "topic": "variables",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int seconds = 60 * 60 * 24 * 365;\n    int ms = seconds * 1000;\n    printf(\"%d\", ms > 0);\n    return 0;\n}",
+        "fix": [
+          [
+            "int ms = seconds * 1000",
+            "long long ms = seconds * 1000LL"
+          ]
+        ],
+        "expect": "1",
+        "options": [
+          {
+            "tr": "Sonuç int'e sığmayıp taşıyor",
+            "en": "The result overflows an int"
+          },
+          {
+            "tr": "Önce toplama yapılması gerekir",
+            "en": "It should add before it multiplies"
+          },
+          {
+            "tr": "1000 yerine 100 ile çarpılmalı",
+            "en": "It should multiply by 100"
+          },
+          {
+            "tr": "Bir yıl 366 gün olmalıydı",
+            "en": "A year had to be 366 days"
+          }
+        ],
+        "answer": 0,
+        "explanation": {
+          "tr": "31.536.000 saniye, milisaniyeye çevrilince 31 milyarı aşar. int yaklaşık 2,1 milyara kadar tutar. long long kullan.",
+          "en": "31,536,000 seconds become more than 31 billion milliseconds. An int holds about 2.1 billion. Use long long."
         }
       }
     ],
     "expert": [
       {
-        "code": "int main() {\n    int a[5] = {1, 2, 3, 4, 5};\n    int i = 0;\n    a[i] = i++;\n    return 0;\n}",
+        "id": "de-toctou-index",
+        "topic": "logic",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int items[3] = {10, 20, 30};\n    int i = 3;\n    if (items[i] > 0 && i < 3) {\n        printf(\"USE\");\n    }\n    printf(\"-\");\n    return 0;\n}",
+        "fix": [
+          [
+            "items[i] > 0 && i < 3",
+            "i < 3 && items[i] > 0"
+          ]
+        ],
+        "expect": "-",
         "options": [
           {
-            "tr": "Atama operatörünün iki tarafında i'nin sıralanmamış değerlendirilmesi (Tanımsız Davranış)",
-            "en": "Unsequenced evaluation and side-effect on 'i' across assignment (Undefined Behavior)"
+            "tr": "Sınır kontrolü okumadan sonra yapılıyor",
+            "en": "The bounds check comes after the read"
           },
           {
-            "tr": "a[i] diziye atama yapamaz",
-            "en": "a[i] cannot assign to array"
+            "tr": "i < 3 yerine i <= 3 yazılması gerekiyordu",
+            "en": "It should have been i <= 3 and not i < 3"
           },
           {
-            "tr": "i++ geçersizdir",
-            "en": "i++ is invalid"
+            "tr": "&& yerine || kullanılması gerekiyordu",
+            "en": "It should have used || instead of &&"
           },
           {
-            "tr": "Hata yoktur",
-            "en": "There is no bug"
+            "tr": "items dizisinin boyutu yanlış verilmiş",
+            "en": "The items array was given a wrong size"
           }
         ],
         "answer": 0,
-        "bugError": "UnsequencedAssignment",
         "explanation": {
-          "tr": "C standartlarına göre (C11 §6.5) atama operatörünün sol tarafındaki adresin tespiti ile sağ tarafındaki değerin hesaplanması arasında sequence point yoktur. a[i]'deki i'nin mi yoksa i++'ın mı önce hesaplanacağı tanımsızdır (UB).",
-          "en": "There is no sequence point between evaluating the left-hand operand's address and the right-hand operand's side effects in simple assignment, causing Undefined Behavior."
+          "tr": "&& soldan sağa çalışır, yani önce dizinin dışı okunur, sonra sınıra bakılır. i < 3 başa alınmalı.",
+          "en": "&& works left to right, so it reads outside the array first and checks the limit later. Put i < 3 first."
         }
       },
       {
-        "code": "#include <stdio.h>\n\nint main() {\n    const int val = 100;\n    int *p = (int*)&val;\n    *p = 200;\n    printf(\"%d\", val);\n    return 0;\n}",
+        "id": "de-negative-len",
+        "topic": "strings",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n#include <string.h>\n\nint main() {\n    char buf[8] = \"\";\n    int len = -1;\n    if (len < 8) {\n        memcpy(buf, \"abcdefgh\", len);\n        printf(\"COPIED\");\n    }\n    printf(\"SAFE\");\n    return 0;\n}",
+        "fix": [
+          [
+            "len < 8",
+            "len >= 0 && len < 8"
+          ]
+        ],
+        "expect": "SAFE",
         "options": [
           {
-            "tr": "Aslen const olarak tanımlanmış bir nesneyi pointer cast ile değiştirmek Tanımsız Davranıştır",
-            "en": "Mutating an object originally defined as const via pointer cast is Undefined Behavior"
+            "tr": "Eksi uzunluk kontrolden geçiyor",
+            "en": "A negative length passes the check"
           },
           {
-            "tr": "val const olarak tanımlanamaz",
-            "en": "val cannot be declared const"
+            "tr": "memcpy yalnızca int kopyalar",
+            "en": "memcpy can only copy integers"
           },
           {
-            "tr": "(int*) cast işlemi C'de yasaktır",
-            "en": "(int*) cast is illegal in C"
+            "tr": "buf dizisi boş başlatılmamalıydı",
+            "en": "buf should not have started empty"
           },
           {
-            "tr": "printf %d kabul etmez",
-            "en": "printf does not accept %d"
+            "tr": "len < 8 yerine len < 9 olmalı",
+            "en": "It should be len < 9, not len < 8"
           }
         ],
         "answer": 0,
-        "bugError": "ConstModificationUB",
         "explanation": {
-          "tr": "Bir nesne orijinal olarak 'const' nitelemesiyle tanımlanmışsa, bu nesneyi işaretçi cast işlemiyle değiştirmeye çalışmak C standardına göre açıkça Tanımsız Davranıştır (derleyici sabiti optimize edebilir veya salt okunur belleğe koyabilir).",
-          "en": "Modifying an object originally defined with a const-qualified type through a non-const pointer is explicitly Undefined Behavior in the C standard."
+          "tr": "-1, 8'den küçüktür. memcpy onu işaretsiz ve devasa bir sayı olarak görür. len >= 0 kontrolü de gerekir. Gerçek açıkların birçoğu tam olarak böyledir.",
+          "en": "-1 is less than 8. memcpy sees it as a huge unsigned number. It also needs len >= 0. Many real security holes look exactly like this."
         }
       },
       {
-        "code": "int main() {\n    unsigned int x = 1;\n    unsigned int y = x << 32;\n    return 0;\n}",
+        "id": "de-format-string",
+        "topic": "strings",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\nint main() {\n    char msg[] = \"100%d safe\";\n    printf(msg);\n    return 0;\n}",
+        "fix": [
+          [
+            "printf(msg)",
+            "printf(\"%s\", msg)"
+          ]
+        ],
+        "expect": "100%d safe",
         "options": [
           {
-            "tr": "Türün bit genişliğine eşit veya daha büyük kaydırma yapmak Tanımsız Davranıştır",
-            "en": "Shifting by an amount equal to or greater than the operand bit-width is Undefined Behavior"
+            "tr": "Yazının içinde sayı kullanılmasına izin yok",
+            "en": "Numbers are not allowed inside the text"
           },
           {
-            "tr": "x << 32 geçerli bir 0 sonucudur",
-            "en": "x << 32 is a valid 0 result"
+            "tr": "msg dizisi yeterince büyük tanımlanmamış",
+            "en": "The msg array was not made big enough"
           },
           {
-            "tr": "unsigned int kaydırılamaz",
-            "en": "unsigned int cannot be shifted"
+            "tr": "Dışarıdan gelen yazı biçim olarak kullanılıyor",
+            "en": "Outside text is used as the format"
           },
           {
-            "tr": "Hata yoktur",
-            "en": "There is no bug"
+            "tr": "printf yerine scanf çağrılması gerekiyordu",
+            "en": "It should have called scanf and not printf"
           }
         ],
-        "answer": 0,
-        "bugError": "InvalidBitShiftUB",
+        "answer": 2,
         "explanation": {
-          "tr": "C standardına göre bir tamsayıyı kendi bit genişliği (örneğin 32-bit int için 32) kadar veya daha fazla kaydırmak Tanımsız Davranıştır (UB). x86 işlemciler kaydırma miktarını modulo 32 alabilir (x << 0 gibi çalışabilir).",
-          "en": "In C, shifting by a count equal to or greater than the bit-width of the operand is Undefined Behavior. Hardware often masks the shift amount modulo 32."
+          "tr": "Yazıdaki %d gerçek bir belirteç sanılır ve bellekten rastgele bir şey okunur. printf(\"%s\", msg) yazılmalı. Güvenlikteki adı format string açığı, CWE-134.",
+          "en": "The %d in the text is taken as a real specifier and something random is read from memory. Write printf(\"%s\", msg). In security this is a format string bug, CWE-134."
         }
       },
       {
-        "code": "int main() {\n    float f = 5.5f;\n    int *p = (int*)&f;\n    printf(\"%d\", *p);\n    return 0;\n}",
+        "id": "de-overflow-sum",
+        "topic": "algorithms",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int lo = 2000000000, hi = 2100000000;\n    int mid = (lo + hi) / 2;\n    printf(\"%d\", mid);\n    return 0;\n}",
+        "fix": [
+          [
+            "(lo + hi) / 2",
+            "lo + (hi - lo) / 2"
+          ]
+        ],
+        "expect": "2050000000",
         "options": [
           {
-            "tr": "Uyumsuz işaretçi dönüşümü ve dereference (Strict Aliasing Rule ihlali)",
-            "en": "Strict Aliasing Rule violation: incompatible pointer dereference"
+            "tr": "2 yerine 2.0 ile bölünmeliydi",
+            "en": "It had to divide by 2.0, not 2"
           },
           {
-            "tr": "float C'de int'e cast edilemez",
-            "en": "float cannot be cast to int in C"
+            "tr": "lo ile hi ters sırada verilmiş",
+            "en": "lo and hi are in the wrong order"
           },
           {
-            "tr": "p NULL olmalıdır",
-            "en": "p must be NULL"
+            "tr": "lo + hi int sınırını aşıyor",
+            "en": "lo + hi goes past the int limit"
           },
           {
-            "tr": "f geçerli bir float değildir",
-            "en": "f is not a valid float"
+            "tr": "mid en başta 0 yapılmalıydı",
+            "en": "mid had to be set to 0 first"
           }
         ],
-        "answer": 0,
-        "bugError": "StrictAliasingViolation",
+        "answer": 2,
         "explanation": {
-          "tr": "C standardının Katı Örtüşme Kuralı (Strict Aliasing Rule) gereğince bir float nesnesine int* üzerinden erişilemez. Bu kuralın ihlali tanımsız davranıştır ve derleyici optimizasyonlarında kodun bozulmasına yol açar. Güvenli bayt kopyası için memcpy() kullanılmalıdır.",
-          "en": "Dereferencing a float through an int* violates the Strict Aliasing Rule, which is Undefined Behavior and breaks modern compiler optimizations. Use memcpy for type punning."
+          "tr": "Toplam 4,1 milyar eder ve int'e sığmaz. lo + (hi - lo) / 2 aynı sonucu taşmadan verir. Bu hata Java'nın ikili aramasında yıllarca fark edilmeden durdu.",
+          "en": "The sum is 4.1 billion and does not fit an int. lo + (hi - lo) / 2 gives the same result safely. This bug sat unnoticed in Java's binary search for years."
         }
       },
       {
-        "code": "int main() {\n    int arr1[3] = {1, 2, 3};\n    int arr2[3] = {4, 5, 6};\n    if (&arr1[0] < &arr2[0]) {\n        printf(\"Kucuk\");\n    }\n    return 0;\n}",
+        "id": "de-remove-while",
+        "topic": "algorithms",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int a[] = {1, 2, 2, 3};\n    int n = 4;\n    for (int i = 0; i < n; i++) {\n        if (a[i] == 2) {\n            for (int j = i; j < n - 1; j++) a[j] = a[j + 1];\n            n--;\n        }\n    }\n    for (int i = 0; i < n; i++) printf(\"%d\", a[i]);\n    return 0;\n}",
+        "fix": [
+          [
+            "        n--;",
+            "        n--;\n            i--;"
+          ]
+        ],
+        "expect": "13",
         "options": [
           {
-            "tr": "Farklı bağımsız nesnelere ait işaretçilerin (<, >) ile karşılaştırılması Tanımsız Davranıştır",
-            "en": "Relational comparison (<, >) between pointers to different independent objects is Undefined Behavior"
+            "tr": "Silince yerine gelen eleman atlanıyor",
+            "en": "The element that moves in is skipped"
           },
           {
-            "tr": "Adresler asla karşılaştırılamaz",
-            "en": "Addresses can never be compared"
+            "tr": "Dizi önce sıralanmalıydı",
+            "en": "The array had to be sorted first"
           },
           {
-            "tr": "== kullanılmalıydı",
-            "en": "Should have used =="
+            "tr": "İç döngü bir eleman fazla kaydırıyor",
+            "en": "The inner loop shifts one too many"
           },
           {
-            "tr": "Hata yoktur",
-            "en": "There is no bug"
+            "tr": "n-- döngünün dışında olmalıydı",
+            "en": "n-- had to be outside of the loop"
           }
         ],
         "answer": 0,
-        "bugError": "InvalidPointerComparison",
         "explanation": {
-          "tr": "C standardına göre ilişkisel operatörler (<, <=, >, >=) yalnızca aynı dizi veya yapının elemanlarını gösteren işaretçiler arasında tanımlıdır. İki bağımsız nesnenin adreslerini karşılaştırmak Tanımsız Davranıştır.",
-          "en": "Relational comparisons (<, >, <=, >=) are only defined between pointers pointing into the same array object. Comparing pointers to distinct objects is Undefined Behavior."
+          "tr": "2 silinince sonraki 2 onun yerine kayar, ama i ilerlediği için ona hiç bakılmaz. Silme yapılınca i-- ile aynı yere bir daha bakılmalı.",
+          "en": "When a 2 is removed the next 2 slides into its place, but i has moved on and never looks. After a removal, i-- checks the same spot again."
         }
       },
       {
-        "code": "int is_overflow(int a, int b) {\n    if (a + b < a) {\n        return 1;\n    }\n    return 0;\n}",
+        "id": "de-float-equal",
+        "topic": "variables",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\nint main() {\n    double x = 0.0;\n    int turns = 0;\n    while (x != 1.0 && turns < 100) {\n        x += 0.1;\n        turns++;\n    }\n    printf(\"%d\", turns);\n    return 0;\n}",
+        "fix": [
+          [
+            "x != 1.0",
+            "x < 0.95"
+          ]
+        ],
+        "expect": "10",
         "options": [
           {
-            "tr": "İşaretli taşma UB olduğu için derleyici bu kontrolü optimizasyonla silebilir",
-            "en": "Signed overflow is UB, so optimizing compilers can eliminate this check completely"
+            "tr": "double yerine int kullanılmalıydı",
+            "en": "It had to use int, not double"
           },
           {
-            "tr": "a + b asla a'dan küçük olamaz",
-            "en": "a + b can never be less than a"
+            "tr": "0.1 tam saklanamaz, eşitlik tutmaz",
+            "en": "0.1 is inexact so equality fails"
           },
           {
-            "tr": "Fonksiyon bool dönmelidir",
-            "en": "Function must return bool"
+            "tr": "x en başta 1.0 olması gerekiyordu",
+            "en": "x needed to be 1.0 at the start"
           },
           {
-            "tr": "Hata yoktur",
-            "en": "There is no bug"
+            "tr": "turns döngüden önce artmalıydı",
+            "en": "turns had to grow before the loop"
           }
         ],
-        "answer": 0,
-        "bugError": "UndefinedSignedOverflowCheck",
+        "answer": 1,
         "explanation": {
-          "tr": "C standardında işaretli tamsayı taşması Tanımsız Davranıştır (UB). Derleyiciler UB'nin asla gerçekleşmeyeceğini varsayarak 'a + b < a' ifadesini matematiksel olarak imkansız kabul eder ve kontrolü tamamen koddan kaldırır. Güvenli kontrol için taşma gerçekleşmeden önce kontrol yapılmalıdır.",
-          "en": "Signed overflow is Undefined Behavior. Optimizing compilers assume overflow never happens and legally optimize away 'a + b < a' as dead code."
+          "tr": "On tane 0.1 toplanınca 0.9999999999999999 çıkar. Ondalıklı sayılarda eşitlik yerine x < 0.95 gibi bir aralık ya da tamsayı sayaç kullanılır.",
+          "en": "Ten times 0.1 adds up to 0.9999999999999999. With decimals use a range such as x < 0.95, or count with an integer."
         }
       },
       {
-        "code": "int main() {\n    char *p = malloc(10);\n    p = \"Sabit Metin\";\n    free(p);\n    return 0;\n}",
+        "id": "de-static-buffer",
+        "topic": "scope",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\n#include <stdio.h>\n\nchar *label(int n) {\n    static char text[8];\n    snprintf(text, sizeof text, \"id%d\", n);\n    return text;\n}\n\nint main() {\n    char *a = label(1);\n    char *b = label(2);\n    printf(\"%s %s\", a, b);\n    return 0;\n}",
+        "fix": [
+          [
+            "    static char text[8];\n    snprintf(text, sizeof text,",
+            "    static char all[4][8];\n    char *text = all[n % 4];\n    snprintf(text, 8,"
+          ]
+        ],
+        "expect": "id1 id2",
         "options": [
           {
-            "tr": "malloc ile ayrılan adres kaybedilmiş ve string sabiti free edilmeye çalışılmıştır",
-            "en": "Allocated memory handle is leaked and code attempts to free a string literal"
+            "tr": "%s yerine %d yazılmalıydı",
+            "en": "It had to use %d, not %s"
           },
           {
-            "tr": "free() char* kabul etmez",
-            "en": "free() does not accept char*"
+            "tr": "label fonksiyonu void olmalı",
+            "en": "The label function should be void"
           },
           {
-            "tr": "malloc boyutu int olmalıdır",
-            "en": "malloc size must be int"
+            "tr": "İki çağrı aynı kutuyu paylaşıyor",
+            "en": "Both calls share the same box"
           },
           {
-            "tr": "Hata yoktur",
-            "en": "There is no error"
+            "tr": "text dizisi 8 bayta sığmıyor",
+            "en": "The text does not fit 8 bytes"
           }
         ],
-        "answer": 0,
-        "bugError": "LeakedHandleAndInvalidFree",
+        "answer": 2,
         "explanation": {
-          "tr": "'p = \"Sabit Metin\"' ataması malloc ile ayrılan adresi ezer (memory leak). Ardından p salt okunur string sabitinin adresini gösterirken free(p) çağrılır ve program anında çöker.",
-          "en": "Reassigning p overwrites the malloc handle, leaking memory. Then free(p) attempts to free a string literal address, causing an immediate crash."
+          "tr": "static kutu tektir. İkinci çağrı birincinin yazısını ezer ve ekrana id2 id2 çıkar. Her çağıran kendi kutusunu vermeli.",
+          "en": "There is only one static box. The second call overwrites the first and it prints id2 id2. Each caller should bring its own box."
         }
       },
       {
-        "code": "#include <signal.h>\n\nint done = 0;\n\nvoid handler(int sig) {\n    done = 1;\n}\n\nint main() {\n    signal(SIGINT, handler);\n    while (!done) {\n        // bekle\n    }\n    return 0;\n}",
+        "id": "de-state-reset",
+        "topic": "logic",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\nint main() {\n    char s[] = \"aab\";\n    int seen[26] = {0};\n    int dup = 0;\n    for (int i = 0; s[i]; i++) {\n        int k = s[i] - 'a';\n        seen[k] = 1;\n        if (seen[k]) dup++;\n    }\n    printf(\"%d\", dup);\n    return 0;\n}",
+        "fix": [
+          [
+            "        seen[k] = 1;\n        if (seen[k]) dup++;",
+            "        if (seen[k]) dup++;\n        seen[k] = 1;"
+          ]
+        ],
+        "expect": "1",
         "options": [
           {
-            "tr": "done değişkeni volatile sig_atomic_t olarak tanımlanmalıdır (derleyici önbelleğe alabilir)",
-            "en": "done variable must be volatile sig_atomic_t (compiler may cache !done in a register)"
+            "tr": "seen dizisi 26 yerine 27 olmalıydı",
+            "en": "The seen array needed 27, not 26"
           },
           {
-            "tr": "signal() C'de kullanılamaz",
-            "en": "signal() cannot be used in C"
+            "tr": "'a' yerine 'A' çıkarılmalıydı",
+            "en": "It had to subtract 'A' and not 'a'"
           },
           {
-            "tr": "handler parametre alamaz",
-            "en": "handler cannot take parameters"
+            "tr": "Önce işaretleyip sonra kontrol ediyor",
+            "en": "It marks first and checks afterwards"
           },
           {
-            "tr": "while gövdesi boş olamaz",
-            "en": "while body cannot be empty"
+            "tr": "dup döngünün içinde sıfırlanmalıydı",
+            "en": "dup had to be reset inside the loop"
           }
         ],
-        "answer": 0,
-        "bugError": "MissingVolatileSignal",
+        "answer": 2,
         "explanation": {
-          "tr": "Derleyici döngü gövdesinde done'ın değişmediğini görerek done değerini bir CPU yazmacına (register) önbellekleyebilir ve döngüyü 'while(1)' haline getirebilir. Sinyal işleyicilerle paylaşılan değişkenler 'volatile sig_atomic_t' olmalıdır.",
-          "en": "Without 'volatile', the compiler may cache 'done' in a CPU register, creating an infinite loop even if a signal modifies the variable."
+          "tr": "Harf işaretlendikten hemen sonra \"görüldü mü\" diye sorulunca cevap hep evet olur. Önce sormalı, sonra işaretlemeli.",
+          "en": "Asking \"was it seen?\" right after marking always gives yes. Ask first, then mark."
         }
       },
       {
-        "code": "struct Header {\n    int length;\n    char data[];\n};\n\nint main() {\n    struct Header h;\n    h.data[0] = 'A';\n    return 0;\n}",
+        "id": "de-flag-equal",
+        "topic": "bitwise",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\nenum { READ = 4, WRITE = 2, RUN = 1 };\n\nint main() {\n    int perms = READ | WRITE;\n    if (perms & WRITE == WRITE) {\n        printf(\"CAN WRITE\");\n    } else {\n        printf(\"DENIED\");\n    }\n    return 0;\n}",
+        "fix": [
+          [
+            "perms & WRITE == WRITE",
+            "(perms & WRITE) == WRITE"
+          ]
+        ],
+        "expect": "CAN WRITE",
         "options": [
           {
-            "tr": "Esnek dizi üyesi (Flexible Array Member) içeren struct stack'te doğrudan tanımlanamaz",
-            "en": "A struct with a Flexible Array Member cannot be allocated on the stack directly"
+            "tr": "| yerine & ile birleştirilmesi gerekirdi",
+            "en": "They had to be joined with &, not |"
           },
           {
-            "tr": "char data[] sözdizimi C'de geçersizdir",
-            "en": "char data[] syntax is illegal in C"
+            "tr": "enum değerleri if içinde kullanılamaz",
+            "en": "enum values cannot be used inside an if"
           },
           {
-            "tr": "length alanı int olamaz",
-            "en": "length field cannot be int"
+            "tr": "WRITE değeri 2 yerine 3 olmalıydı",
+            "en": "WRITE had to be 3 instead of 2"
           },
           {
-            "tr": "data üyesine ulaşılamaz",
-            "en": "data member cannot be accessed"
+            "tr": "== işareti & işaretinden önce çalışıyor",
+            "en": "== runs before & does"
           }
         ],
-        "answer": 0,
-        "bugError": "FlexibleArrayStackAllocation",
+        "answer": 3,
         "explanation": {
-          "tr": "Flexible array member (data[]) içeren yapılar için sizeof(struct Header) içinde dizi boyutu 0 sayılır. Stack'te 'struct Header h;' şeklinde tanımlandığında data için hiçbir bellek ayrılmaz ve h.data[0] sınır dışı belleğe yazar. Bu yapılar malloc ile dinamik ayrılmalıdır.",
-          "en": "Structs with flexible array members have 0 bytes allocated for the array on the stack. Accessing h.data[0] writes out of bounds; it must be dynamically allocated with malloc."
+          "tr": "Önce WRITE == WRITE hesaplanır ve 1 çıkar, sonra perms & 1 sıfır verir. Yetkisi olan kullanıcı reddedilir. (perms & WRITE) paranteze alınmalı.",
+          "en": "WRITE == WRITE is computed first and gives 1, then perms & 1 is zero. A user with permission is rejected. Put (perms & WRITE) in parentheses."
         }
       },
       {
-        "code": "int main() {\n    int arr[5] = {1, 2, 3, 4, 5};\n    int *p1 = &arr[0];\n    int *p2 = &arr[4];\n    int diff = p2 - p1;\n    printf(\"%d\", diff == 16);\n    return 0;\n}",
+        "id": "de-memo-zero",
+        "topic": "recursion",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\nint work = 0;\nint memo[5];\n\nint grid(int n) {\n    if (memo[n]) return memo[n];\n    work++;\n    memo[n] = n - 3;\n    return memo[n];\n}\n\nint main() {\n    grid(3);\n    grid(3);\n    printf(\"%d\", work);\n    return 0;\n}",
+        "fix": [
+          [
+            "int memo[5];",
+            "int memo[5];\nint done[5];"
+          ],
+          [
+            "if (memo[n])",
+            "if (done[n])"
+          ],
+          [
+            "    work++;",
+            "    work++;\n    done[n] = 1;"
+          ]
+        ],
+        "expect": "1",
         "options": [
           {
-            "tr": "Pointer farkı bayt sayısını değil, eleman sayısını verir (diff 4'tür, 16 değil)",
-            "en": "Pointer subtraction yields element count, not byte count (diff is 4, not 16)"
+            "tr": "memo dizisi yeterince büyük değil",
+            "en": "The memo array is not large enough"
           },
           {
-            "tr": "p2 - p1 işlemi C'de tanımsızdır",
-            "en": "p2 - p1 is undefined in C"
+            "tr": "work her çağrıda sıfırlanmalıydı",
+            "en": "work had to be reset on every call"
           },
           {
-            "tr": "p2 ve p1 adresleri aynıdır",
-            "en": "p2 and p1 addresses are identical"
+            "tr": "grid kendini çağırmak zorundaydı",
+            "en": "grid was required to call itself"
           },
           {
-            "tr": "Hata yoktur",
-            "en": "There is no error"
+            "tr": "Gerçek cevap 0 olunca kayıtsız sanıyor",
+            "en": "A real answer of 0 looks like no record"
           }
         ],
-        "answer": 0,
-        "bugError": "PointerArithmeticUnitBug",
+        "answer": 3,
         "explanation": {
-          "tr": "C dilinde aynı diziye işaret eden iki pointer çıkarıldığında (p2 - p1), sonuç otomatik olarak sizeof(int)'e bölünerek aradaki eleman sayısı (4 - 0 = 4) olarak döndürülür. Bayt sayısı (16) değildir. Bu nedenle diff == 16 her zaman 0 (yanlış) üretir.",
-          "en": "Pointer subtraction yields the distance in elements (ptrdiff_t), not raw bytes. p2 - p1 evaluates to 4 (elements), so testing for 16 is a logical bug."
+          "tr": "0 hem \"boş\" hem \"cevap 0\" anlamına geliyor. \"Hesaplandı mı\" bilgisini ayrı bir dizide tutmak gerekir.",
+          "en": "0 means both \"empty\" and \"the answer is 0\". Keep a separate array for \"was it computed\"."
+        }
+      },
+      {
+        "id": "de-login-logic",
+        "topic": "logic",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int is_admin = 0;\n    int password_ok = 1;\n    int locked = 1;\n    if (is_admin || password_ok && !locked || password_ok) {\n        printf(\"IN\");\n    } else {\n        printf(\"OUT\");\n    }\n    return 0;\n}",
+        "fix": [
+          [
+            "password_ok && !locked || password_ok",
+            "(password_ok && !locked)"
+          ]
+        ],
+        "expect": "OUT",
+        "options": [
+          {
+            "tr": "is_admin en başta 1 olmalıydı",
+            "en": "is_admin had to start as 1"
+          },
+          {
+            "tr": "Son koşul kilidi etkisiz bırakıyor",
+            "en": "The last part cancels the lock"
+          },
+          {
+            "tr": "!locked yerine locked yazılmalı",
+            "en": "It should say locked, not !locked"
+          },
+          {
+            "tr": "Üç koşul bir if'e sığmaz",
+            "en": "Three checks do not fit one if"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "tr": "Kilitli hesap, sondaki || password_ok yüzünden yine de içeri giriyor. Yetki kontrollerinde fazladan bir || bütün kapıyı açabilir.",
+          "en": "A locked account still gets in because of the trailing || password_ok. In access checks a single extra || can open the whole door."
+        }
+      },
+      {
+        "id": "de-ring-full",
+        "topic": "algorithms",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\nint main() {\n    int ring[4], head = 0, tail = 0;\n    for (int i = 1; i <= 4; i++) {\n        ring[tail] = i;\n        tail = (tail + 1) % 4;\n    }\n    int waiting = 0;\n    while (head != tail) {\n        head = (head + 1) % 4;\n        waiting++;\n    }\n    printf(\"%d\", waiting);\n    return 0;\n}",
+        "fix": [
+          [
+            "int ring[4],",
+            "int count = 0;\n    int ring[4],"
+          ],
+          [
+            "ring[tail] = i;",
+            "ring[tail] = i;\n        count++;"
+          ],
+          [
+            "while (head != tail)",
+            "while (count-- > 0)"
+          ]
+        ],
+        "expect": "4",
+        "options": [
+          {
+            "tr": "while döngüsü bir tur fazla dönüyor",
+            "en": "The while loop runs one round too many"
+          },
+          {
+            "tr": "head 0 yerine 1'den başlamalıydı",
+            "en": "head had to start from 1 and not 0"
+          },
+          {
+            "tr": "% 4 yerine % 5 yazılması gerekiyordu",
+            "en": "It had to be % 5 instead of % 4"
+          },
+          {
+            "tr": "Dolu kuyruk boş kuyruk gibi görünüyor",
+            "en": "A full queue looks like an empty one"
+          }
+        ],
+        "answer": 3,
+        "explanation": {
+          "tr": "4 eleman eklenince tail başa döner ve head ile eşitlenir, bekleyen 0 çıkar. Eleman sayısını ayrıca tutmak belirsizliği çözer.",
+          "en": "After 4 items tail wraps around and equals head, so it reports 0 waiting. Keeping a separate count removes the doubt."
+        }
+      },
+      {
+        "id": "de-compare-sub",
+        "topic": "algorithms",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n\nint bigger(int a, int b) {\n    return a - b > 0;\n}\n\nint main() {\n    printf(\"%d\", bigger(2000000000, -2000000000));\n    return 0;\n}",
+        "fix": [
+          [
+            "a - b > 0",
+            "a > b"
+          ]
+        ],
+        "expect": "1",
+        "options": [
+          {
+            "tr": "Eksi sayılar parametre olarak verilemez",
+            "en": "Negative numbers cannot be passed in here"
+          },
+          {
+            "tr": "> 0 yerine < 0 yazılması gerekiyordu",
+            "en": "It should have been < 0 instead of > 0"
+          },
+          {
+            "tr": "a - b taşıyor, karşılaştırma bozuluyor",
+            "en": "a - b overflows and breaks the comparison"
+          },
+          {
+            "tr": "Fonksiyon double döndürmek zorundaydı",
+            "en": "The function was required to return double"
+          }
+        ],
+        "answer": 2,
+        "explanation": {
+          "tr": "Fark 4 milyar eder ve int'e sığmaz. Çıkarma yerine doğrudan a > b yaz.",
+          "en": "The difference is 4 billion and does not fit an int. Skip the subtraction and write a > b."
+        }
+      },
+      {
+        "id": "de-realloc",
+        "topic": "memory",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *a = malloc(2 * sizeof(int));\n    if (!a) return 1;\n    a[0] = 7;\n    int *first = &a[0];\n    int *bigger = realloc(a, 100000 * sizeof(int));\n    if (!bigger) { free(a); return 1; }\n    printf(\"%d\", *first);\n    free(bigger);\n    return 0;\n}",
+        "fix": [
+          [
+            "*first);",
+            "bigger[0]);"
+          ],
+          [
+            "    int *first = &a[0];\n",
+            ""
+          ]
+        ],
+        "expect": "7",
+        "options": [
+          {
+            "tr": "realloc eski değerlerin hepsini siler",
+            "en": "realloc wipes out all of the old values"
+          },
+          {
+            "tr": "first eski adresi göstermeye devam ediyor",
+            "en": "first still points at the old address"
+          },
+          {
+            "tr": "100000 eleman realloc ile istenemez",
+            "en": "realloc cannot ask for 100000 elements"
+          },
+          {
+            "tr": "a[0] realloc'tan sonra yazılmalıydı",
+            "en": "a[0] had to be set after realloc only"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "tr": "realloc veriyi başka bir yere taşıyabilir. Eski yere verilmiş bütün işaretçiler o anda geçersiz olur, adresi bigger üzerinden yeniden almak gerekir.",
+          "en": "realloc may move the data somewhere else. Every pointer into the old place becomes invalid, so take the address again from bigger."
+        }
+      },
+      {
+        "id": "de-off-by-one-terminator",
+        "topic": "strings",
+        "kind": "bug",
+        "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main() {\n    char src[] = \"arena\";\n    char *copy = malloc(strlen(src));\n    if (!copy) return 1;\n    strcpy(copy, src);\n    printf(\"%s\", copy);\n    free(copy);\n    return 0;\n}",
+        "fix": [
+          [
+            "strlen(src))",
+            "strlen(src) + 1)"
+          ]
+        ],
+        "expect": "arena",
+        "options": [
+          {
+            "tr": "strlen yerine sizeof(char) gerekir",
+            "en": "It needs sizeof(char), not strlen"
+          },
+          {
+            "tr": "'\\0' için bir bayt eksik ayrılmış",
+            "en": "One byte is missing for the '\\0'"
+          },
+          {
+            "tr": "copy geri verilmeden yazılıyor",
+            "en": "copy is printed before it is freed"
+          },
+          {
+            "tr": "strcpy'nin sırası ters verilmiş",
+            "en": "The strcpy arguments are reversed"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "tr": "strlen bitiş işaretini saymaz, strcpy ise onu da kopyalar. strlen(src) + 1 istenmeli. Tek baytlık taşmalar çoğu testte fark edilmez, bu yüzden tehlikelidir.",
+          "en": "strlen does not count the end marker but strcpy copies it. Ask for strlen(src) + 1. One byte overflows slip through most tests, which makes them dangerous."
         }
       }
     ]

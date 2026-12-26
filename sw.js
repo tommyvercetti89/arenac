@@ -1,4 +1,5 @@
-const CACHE = "arenac-v17";
+// Bu satırı builder/build_all.js günceller.
+const CACHE = "arenac-002916b7b460";
 
 const ASSETS = [
   "./",
@@ -6,10 +7,14 @@ const ASSETS = [
   "./style.css",
   "./app.js",
   "./questions.js",
-  "./questions.json",
   "./debug_questions.js",
-  "./debug_questions.json",
   "./manifest.webmanifest",
+  "./fonts/archivo-latin.woff2",
+  "./fonts/archivo-latin-ext.woff2",
+  "./fonts/jetbrains-mono-latin.woff2",
+  "./fonts/jetbrains-mono-latin-ext.woff2",
+  "./fonts/manrope-latin.woff2",
+  "./fonts/manrope-latin-ext.woff2",
   "./arena.png",
   "./favicon.png",
   "./icon-192.png",
@@ -18,7 +23,7 @@ const ASSETS = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE).then((cache) => cache.addAll(ASSETS.map((url) => new Request(url, { cache: "reload" })))).then(() => self.skipWaiting())
   );
 });
 
@@ -70,7 +75,7 @@ self.addEventListener("fetch", (event) => {
           }
           return response;
         })
-        .catch(() => cached || caches.match("./index.html"));
+        .catch(() => cached || Response.error());
       return cached || network;
     })
   );

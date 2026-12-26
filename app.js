@@ -2,6 +2,7 @@ const QUESTIONS_PER_ROUND = 10;
 const XP_PER_LEVEL = 250;
 const DEFAULT_SETUP = { mode: "classic", count: 10, time: 0, topic: "all" };
 const DEBUG_DEFAULT_SETUP = { level: "beginner", mode: "classic", count: 10, time: 0 };
+const SURVIVAL = { start: 45, bonus: 10, max: 90 };
 const VALID_COUNTS = [5, 10, 15, "all"];
 const VALID_TIMES = [0, 120, 300, 600];
 const ORDER = ["beginner", "intermediate", "advanced", "expert"];
@@ -87,9 +88,9 @@ const I18N = {
     badgeUnpinnedDone: "Vitrin rozeti kaldırıldı.",
     brandTag: "c · mantık · quiz",
     heroBadge: "C DİLİ MANTIK TESTİ",
-    heroTitleA: "Kodun çıktısını ",
-    heroTitleB: "tahmin edebilir misin?",
-    heroText: "Her soruda küçük bir C kodu var. Çalıştırınca ne olacağını bul, mantığını konuştur. Pointer'lar, bellek, operatörler ve tuhaf C kuralları... Yanlış yapsan da sorun değil, doğru cevabı ve detaylı açıklamasını anında göreceksin.",
+    heroTitleA: "Kodun mantığını ",
+    heroTitleB: "çözebilir misin?",
+    heroText: "Her soruda küçük bir C kodu var. Ne yaptığını bul, eksik parçayı tamamla ya da çıktısını tahmin et. Yanlış yaparsan doğru cevabı ve nedenini hemen görürsün.",
     heroMetaPool: "<b>{n}</b> soruluk havuz",
     heroMetaPerRound: "Test başına <b>{n}</b> soru",
     heroMetaKbd: "A–D klavye desteği",
@@ -104,20 +105,20 @@ const I18N = {
     setupLevel: "Seviye",
     qDebug: "Bu koddaki hata nedir?",
     debugModeShort: "Debug",
-    quizTabSub: "Kod çıktısı soruları",
+    quizTabSub: "Mantık soruları",
     debugTabSub: "Kasıtlı hataları bul",
     debugSectionTitle: "Debug seviyesi seç",
     confirmExitTitle: "Testten çıkılsın mı?",
     confirmExitText: "Test ilerlemen kaydedilmeyecek. Emin misin?",
     confirmStay: "Devam Et",
     confirmExit: "Çık",
-    helpIntro: "ArenaC, modern ve derin C dili mantığını, mimarisini ve tuzaklarını öğreten etkileşimli bir platformdur. İşte tüm modlar ve özellikler:",
-    helpQuizTitle: "Quiz Modu · Kod Çıktısı",
-    helpQuizText: "C dilinde karmaşık kod bloklarının ekran çıktısını veya çalışma mantığını tahmin edin. Klasik modda her soruda anında açıklama, Sınav modunda toplu sonuç sunulur.",
+    helpIntro: "ArenaC, küçük C kodları üzerinden programlama mantığını öğretir ve ölçer. Modlar ve özellikler:",
+    helpQuizTitle: "Quiz Modu · Mantık",
+    helpQuizText: "Çıktıyı tahmin edin, boşluğu tamamlayın ya da kodun ne işe yaradığını bulun. Klasik modda açıklama her sorudan sonra, Sınav modunda sonda gelir.",
     helpDebugTitle: "Debugging Modu · Hata Avı",
-    helpDebugText: "Koddaki gizli derleme hatasını, tanımsız davranışı (UB), bellek sızıntısını veya sınır aşımını şıklardan tespit edin. ISO C referanslarıyla çözümü inceleyin.",
+    helpDebugText: "Koddaki hatayı bulun: yanlış koşul, bitmeyen döngü, taşan dizi, unutulan bellek. Her sorunun açıklamasında çözümü de var.",
     helpSurvivalTitle: "Zamana Karşı · Hayatta Kalma",
-    helpSurvivalText: "Saniyelerle yarışın! Her doğru cevap ek süre ve seri puanı çarpanı kazandırır. Yanlış cevap sürenizi düşürür, rekorunuzu zorlayın.",
+    helpSurvivalText: "45 saniyeyle başlarsınız, her doğru cevap 10 saniye ekler. Sorular kolaydan zora gider. Yanlış cevap oyunu bitirir.",
     helpDailyTitle: "Günlük Meydan Okuma",
     helpDailyText: "Her gün tüm geliştiriciler için özel hazırlanan 10 soruluk test. Gün serinizi koruyarak her gün pratik yapın ve ekstra XP toplayın.",
     helpBadgesTitle: "20 Rozet & Profil Vitrini",
@@ -147,9 +148,9 @@ const I18N = {
     docsTabMemory: "Bellek & Pointer",
     docsTabPrecedence: "Öncelikler & UB",
     survivalTitle: "Zamana Karşı",
-    survivalTabSub: "20 sn, her doğruya +3 sn",
+    survivalTabSub: "45 sn, her doğruya +10 sn",
     survivalSectionTitle: "Zamana Karşı Meydan Okuma",
-    survivalDesc: "20 saniyen var. Her doğru cevap sürene +3 saniye kazandırır. Yanlış yaparsan veya süre biterse oyun sonlanır!",
+    survivalDesc: "45 saniyen var. Her doğru cevap sürene 10 saniye ekler, sorular giderek zorlaşır. Yanlış yaparsan veya süre biterse oyun biter!",
     survivalBest: "En İyi Seri",
     survivalTotalPlayed: "Oynanan",
     survivalStart: "Meydan Okumayı Başlat",
@@ -235,10 +236,10 @@ const I18N = {
     newBadges: "Yeni rozet:",
     qOutput: "Bu kodun çıktısı nedir?",
     diff: {
-      beginner: { label: "Başlangıç", desc: "Temel operatörler, tipler ve basit diziler" },
-      intermediate: { label: "Orta", desc: "Pointer temelleri, string'ler ve struct yapısı" },
-      advanced: { label: "İleri", desc: "Pointer aritmetiği, bellek ve önişlemci makroları" },
-      expert: { label: "Uzman", desc: "Tanımsız davranışlar, bellek hizalaması ve tuzaklar" },
+      beginner: { label: "Başlangıç", desc: "Koşullar, basit döngüler ve günlük hayattan mantık" },
+      intermediate: { label: "Orta", desc: "Diziler, string'ler, fonksiyonlar ve iç içe döngüler" },
+      advanced: { label: "İleri", desc: "İşaretçiler, bellek, özyineleme ve temel algoritmalar" },
+      expert: { label: "Uzman", desc: "Bulmacalar, algoritmalar ve düşündüren problemler" },
       mixed: { label: "Karışık", desc: "Tüm seviyelerden rastgele sorular" }
     },
     level: "Seviye {n}",
@@ -256,11 +257,11 @@ const I18N = {
     finishTest: "Testi Bitir",
     newRecord: "Yeni rekor! ",
     result: [
-      { title: "Kusursuz!", sub: "Tüm soruları doğru bildin. C dilinde tam bir ustasın, bir üst seviyeyi dene." },
-      { title: "Efsane!", sub: "C mantığına ve kurallarına çok hâkimsin. Bir üst seviyede şansını dene!" },
+      { title: "Kusursuz!", sub: "Tüm soruları doğru bildin. Bir üst seviyeyi dene." },
+      { title: "Efsane!", sub: "Mantığın sağlam. Bir üst seviyede şansını dene!" },
       { title: "İyi iş!", sub: "Sağlam bir temelin var. Aşağıdaki açıklamaları okuyup incelikleri kavrayabilirsin." },
       { title: "Fena değil", sub: "Yanlışlarının açıklamaları aşağıda. Bir tur daha çözmek çok şey öğretir." },
-      { title: "Başlangıç hep zordur", sub: "C zor bir dildir; açıklamaları oku, işaretçileri zihninde canlandır ve tekrar dene." }
+      { title: "Başlangıç hep zordur", sub: "Açıklamaları oku, kodu kâğıt üzerinde adım adım izle ve tekrar dene." }
     ],
     statCorrect: "Doğru",
     statWrong: "Yanlış",
@@ -288,7 +289,7 @@ const I18N = {
       survival_streak_10: { name: "Hayatta Kalan", desc: "Zamana Karşı modunda 10 soru serisine ulaş" },
       level_10: { name: "Sistem Mimarı", desc: "10. oyuncu seviyesine ulaş" },
       survival_streak_20: { name: "Zaman Bükücü", desc: "Zamana Karşı modunda 20+ soru serisi yap" },
-      ub_survivor: { name: "UB Terbiyecisi", desc: "15 tanımsız davranış & tuzak sorusunu doğru yanıtla" },
+      ub_survivor: { name: "Mantık Ustası", desc: "Uzman seviyesinde 25 soruyu doğru yanıtla" },
     }
   },
   en: {
@@ -338,9 +339,9 @@ const I18N = {
     badgeUnpinnedDone: "Featured badge unpinned.",
     brandTag: "c · logic · quiz",
     heroBadge: "C LOGIC QUIZ",
-    heroTitleA: "Can you predict the ",
-    heroTitleB: "output of the code?",
-    heroText: "Every question presents a short snippet of C code. Figure out what it outputs and put your understanding of C to the test. Pointers, memory, operators, and nuances... Mistakes are fine: you get the right answer and an in-depth explanation immediately.",
+    heroTitleA: "Can you crack the ",
+    heroTitleB: "logic of the code?",
+    heroText: "Every question has a short piece of C. Work out what it does, fill in the missing part or predict the output. If you get it wrong you see the right answer and the reason straight away.",
     heroMetaPool: "<b>{n}</b> question pool",
     heroMetaPerRound: "<b>{n}</b> questions per test",
     heroMetaKbd: "A–D keyboard support",
@@ -355,20 +356,20 @@ const I18N = {
     setupLevel: "Level",
     qDebug: "What is the bug in this code?",
     debugModeShort: "Debug",
-    quizTabSub: "Code output questions",
+    quizTabSub: "Logic questions",
     debugTabSub: "Find the bugs",
     debugSectionTitle: "Choose a debug level",
     confirmExitTitle: "Quit the test?",
     confirmExitText: "Your test progress will not be saved. Are you sure?",
     confirmStay: "Keep Going",
     confirmExit: "Quit",
-    helpIntro: "ArenaC is an interactive platform designed to train deep C logic, architecture, and language traps. Here is an overview of all modes and features:",
-    helpQuizTitle: "Quiz Mode · Output Prediction",
-    helpQuizText: "Predict the console output or behavior of intricate C code snippets. Classic mode provides immediate explanations; Exam mode evaluates your overall score at the end.",
+    helpIntro: "ArenaC teaches and measures programming logic through short pieces of C. Modes and features:",
+    helpQuizTitle: "Quiz Mode · Logic",
+    helpQuizText: "Predict the output, fill in the blank or work out what the code is for. Classic mode explains after each question, Exam mode at the end.",
     helpDebugTitle: "Debugging Mode · Bug Hunt",
-    helpDebugText: "Identify subtle compilation errors, undefined behavior (UB), memory leaks, or buffer overflows. Review in-depth fixes with ISO C standard citations.",
+    helpDebugText: "Find the bug: a wrong condition, an endless loop, an overflowing array or forgotten memory. Every explanation includes the fix.",
     helpSurvivalTitle: "Time Attack · Survival Mode",
-    helpSurvivalText: "Race against a ticking countdown! Correct answers reward bonus time and streak multipliers. Wrong answers penalize your remaining time.",
+    helpSurvivalText: "You start with 45 seconds and each correct answer adds 10. Questions go from easy to hard. A wrong answer ends the run.",
     helpDailyTitle: "Daily Challenge",
     helpDailyText: "A curated 10-question set released every single day. Practice daily to protect your streak and earn bonus XP.",
     helpBadgesTitle: "20 Badges & Profile Showcase",
@@ -398,9 +399,9 @@ const I18N = {
     docsTabMemory: "Memory & Pointers",
     docsTabPrecedence: "Precedence & UB",
     survivalTitle: "Time Attack",
-    survivalTabSub: "20s, +3s per correct",
+    survivalTabSub: "45s, +10s per correct",
     survivalSectionTitle: "Time Attack Challenge",
-    survivalDesc: "You have 20 seconds. Each correct answer adds +3 seconds. Wrong answer or timeout ends the run!",
+    survivalDesc: "You have 45 seconds. Each correct answer adds 10 seconds and the questions get harder. A wrong answer or timeout ends the run!",
     survivalBest: "Best Streak",
     survivalTotalPlayed: "Played",
     survivalStart: "Start Challenge",
@@ -486,10 +487,10 @@ const I18N = {
     newBadges: "New badge:",
     qOutput: "What is the output of this code?",
     diff: {
-      beginner: { label: "Beginner", desc: "Basic operators, primitive types and simple arrays" },
-      intermediate: { label: "Intermediate", desc: "Pointer basics, string manipulation and structs" },
-      advanced: { label: "Advanced", desc: "Pointer arithmetic, dynamic memory and macros" },
-      expert: { label: "Expert", desc: "Undefined behavior, memory alignment and subtle traps" },
+      beginner: { label: "Beginner", desc: "Conditions, simple loops and everyday logic" },
+      intermediate: { label: "Intermediate", desc: "Arrays, strings, functions and nested loops" },
+      advanced: { label: "Advanced", desc: "Pointers, memory, recursion and basic algorithms" },
+      expert: { label: "Expert", desc: "Puzzles, algorithms and problems that make you think" },
       mixed: { label: "Mixed", desc: "Random questions across all difficulties" }
     },
     level: "Level {n}",
@@ -507,11 +508,11 @@ const I18N = {
     finishTest: "Finish Test",
     newRecord: "New record! ",
     result: [
-      { title: "Flawless!", sub: "You got every question right. You are a true C master; try the next level!" },
-      { title: "Brilliant!", sub: "You have a solid command of C rules and idioms. Try an even higher level!" },
+      { title: "Flawless!", sub: "You got every question right. Try the next level!" },
+      { title: "Brilliant!", sub: "Your logic is solid. Try an even higher level!" },
       { title: "Good job!", sub: "Solid foundation! Read the explanations below to master the nuances." },
       { title: "Not bad", sub: "Review your mistakes below. Taking another attempt will level you up quickly." },
-      { title: "C has a steep learning curve", sub: "Read the explanations, visualize the memory layout, and try again!" }
+      { title: "C has a steep learning curve", sub: "Read the explanations, trace the code on paper step by step and try again!" }
     ],
     statCorrect: "Correct",
     statWrong: "Wrong",
@@ -539,7 +540,7 @@ const I18N = {
       survival_streak_10: { name: "Survivor", desc: "Reach a streak of 10 in Time Attack" },
       level_10: { name: "System Architect", desc: "Reach Player Level 10" },
       survival_streak_20: { name: "Time Bender", desc: "Score a 20+ streak in Time Attack" },
-      ub_survivor: { name: "UB Tamer", desc: "Answer 15 Undefined Behavior & trap questions correctly" },
+      ub_survivor: { name: "Logic Master", desc: "Answer 25 Expert questions correctly" },
     }
   }
 };
@@ -936,7 +937,7 @@ function formatCode(cCode) {
   const showNums = state.lineNumbers;
   return lines.map((l, idx) => {
     return `<span class="code-line${showNums ? "" : " no-num"}"><span class="line-num">${idx + 1}</span><span class="line-content">${l}</span></span>`;
-  }).join("\n");
+  }).join("");
 }
 
 function applyLineNumbers(show) {
@@ -1013,6 +1014,14 @@ function highlightC(code) {
       continue;
     }
 
+    // Doldurulacak boşluk
+    m = /^___(?!\w)/.exec(rest);
+    if (m) {
+      out += span("tok-blank", m[0]);
+      i += m[0].length;
+      continue;
+    }
+
     // Identifiers
     m = /^[A-Za-z_]\w*/.exec(rest);
     if (m) {
@@ -1081,7 +1090,7 @@ function totalDebugQuestions() {
 
 function getBest(key) {
   try {
-    return JSON.parse(localStorage.getItem(`arenac:best:${key}`) || "null");
+    return parseScore(localStorage.getItem(`arenac:best:${key}`));
   } catch (e) {
     return null;
   }
@@ -1182,12 +1191,130 @@ function defaultProgress() {
   };
 }
 
+const toCount = (v) => (Number.isFinite(v) && v > 0 ? Math.floor(v) : 0);
+const isObject = (v) => !!v && typeof v === "object" && !Array.isArray(v);
+const has = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
+const isDay = (v) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v);
+
+function eachQuestion(fn) {
+  ORDER.forEach((key) => {
+    QUESTIONS[key].forEach((q) => fn(q, key));
+    DEBUG_QUESTIONS[key].forEach((q) => fn(q, "debug"));
+  });
+}
+
+// Kimlikten soruya ve eski sıra numarasından ("beginner:12") kimliğe giden tablolar.
+const QUESTION_BY_ID = new Map();
+const OLD_REFS = new Map();
+eachQuestion((q, source) => {
+  QUESTION_BY_ID.set(q.id, { ...q, source, ref: q.id });
+  if (q.old) OLD_REFS.set(q.old, q.id);
+});
+
+function cleanRefs(list) {
+  if (!Array.isArray(list)) return [];
+  const ids = list.map((ref) => OLD_REFS.get(ref) || ref).filter((id) => QUESTION_BY_ID.has(id));
+  return [...new Set(ids)];
+}
+
+function cleanTally(source, allowedKeys) {
+  const result = {};
+  if (!isObject(source)) return result;
+  allowedKeys.filter((key) => has(source, key) && isObject(source[key])).forEach((key) => {
+    const answered = toCount(source[key].answered);
+    result[key] = { answered, correct: Math.min(answered, toCount(source[key].correct)) };
+  });
+  return result;
+}
+
+// localStorage'dan ya da yedek dosyasından gelen veriyi bilinen alanlara ve türlere indirger.
+// Ekrana basılan her sayı buradan geçtiği için dosyayla HTML sokulamaz.
+function normalizeProgress(raw) {
+  const base = defaultProgress();
+  if (!isObject(raw)) return base;
+  const answered = toCount(raw.totalAnswered);
+  const badges = Array.isArray(raw.badges) ? raw.badges.filter((b) => BADGE_ORDER.includes(b)) : [];
+  return {
+    xp: toCount(raw.xp),
+    streak: toCount(raw.streak),
+    lastPlayedDate: isDay(raw.lastPlayedDate) ? raw.lastPlayedDate : null,
+    dailyCompletedDates: Array.isArray(raw.dailyCompletedDates) ? raw.dailyCompletedDates.filter(isDay) : [],
+    badges: [...new Set(badges)],
+    mistakes: cleanRefs(raw.mistakes),
+    bookmarks: cleanRefs(raw.bookmarks),
+    pinnedBadge: badges.includes(raw.pinnedBadge) ? raw.pinnedBadge : null,
+    totalAnswered: answered,
+    totalCorrect: Math.min(answered, toCount(raw.totalCorrect)),
+    byLevel: { ...base.byLevel, ...cleanTally(raw.byLevel, [...ORDER, "debug"]) },
+    topicStats: cleanTally(raw.topicStats, Object.keys(TOPICS))
+  };
+}
+
+// Rekorlar: yalnızca uygulamanın kendi anahtarları ve geçerli değerler.
+const SCORE_KEYS = [...CARD_KEYS, ...ORDER.map((key) => `debug_${key}`)].map((key) => `arenac:best:${key}`);
+const COUNT_KEYS = ["arenac:best:survival", "arenac:survival_games"];
+
+function parseScore(text) {
+  try {
+    const v = JSON.parse(text);
+    if (!isObject(v) || toCount(v.total) === 0) return null;
+    return { score: Math.min(toCount(v.score), toCount(v.total)), total: toCount(v.total), date: isDay(v.date) ? v.date : null };
+  } catch (e) {
+    return null;
+  }
+}
+
+function normalizeBestScores(raw) {
+  const result = {};
+  if (!isObject(raw)) return result;
+  SCORE_KEYS.forEach((key) => {
+    const best = parseScore(raw[key]);
+    if (best) result[key] = JSON.stringify(best);
+  });
+  COUNT_KEYS.forEach((key) => {
+    const n = toCount(Number(raw[key]));
+    if (n) result[key] = String(n);
+  });
+  return result;
+}
+
+function readBestScores() {
+  const raw = {};
+  try {
+    [...SCORE_KEYS, ...COUNT_KEYS].forEach((key) => { raw[key] = localStorage.getItem(key); });
+  } catch (e) {}
+  return normalizeBestScores(raw);
+}
+
+// Eski rekorların hepsini silip yenilerini yazar, böylece profiller birbirine karışmaz.
+function replaceBestScores(scores) {
+  const clean = normalizeBestScores(scores);
+  try {
+    [...SCORE_KEYS, ...COUNT_KEYS].forEach((key) => {
+      if (clean[key]) localStorage.setItem(key, clean[key]);
+      else localStorage.removeItem(key);
+    });
+  } catch (e) {}
+}
+
+function normalizeProfile(raw) {
+  if (!isObject(raw) || typeof raw.id !== "string" || !/^prof_\w{1,40}$/.test(raw.id)) return null;
+  const name = typeof raw.name === "string" ? raw.name.trim().slice(0, 24) : "";
+  return {
+    id: raw.id,
+    name: name || dict().profileDefaultName,
+    avatar: has(AVATARS, raw.avatar) ? raw.avatar : "user",
+    createdAt: isDay(raw.createdAt) ? raw.createdAt : dayString(),
+    progress: normalizeProgress(raw.progress),
+    bestScores: normalizeBestScores(raw.bestScores)
+  };
+}
+
 function getProgress() {
   try {
     const raw = localStorage.getItem("arenac:progress");
     if (!raw) return defaultProgress();
-    const p = JSON.parse(raw);
-    return { ...defaultProgress(), ...p, bookmarks: Array.isArray(p.bookmarks) ? p.bookmarks : [], mistakes: Array.isArray(p.mistakes) ? p.mistakes : [], pinnedBadge: p.pinnedBadge || null };
+    return normalizeProgress(JSON.parse(raw));
   } catch (e) {
     return defaultProgress();
   }
@@ -1202,16 +1329,28 @@ function saveProgress(p) {
   syncCurrentProfileProgress();
 }
 
-function utcDayString(date) {
+function dayString(date) {
   const d = date || new Date();
-  const year = d.getUTCFullYear();
-  const month = String(d.getUTCMonth() + 1).padStart(2, "0");
-  const day = String(d.getUTCDate()).padStart(2, "0");
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
   return `${year}-${month}-${day}`;
 }
 
+function yesterdayString() {
+  const d = new Date();
+  d.setDate(d.getDate() - 1);
+  return dayString(d);
+}
+
+// Son oynanan gün bugün ya da dün değilse seri kopmuştur.
+function currentStreak(p) {
+  const alive = p.lastPlayedDate === dayString() || p.lastPlayedDate === yesterdayString();
+  return alive ? p.streak || 0 : 0;
+}
+
 function isDailyDone() {
-  const today = utcDayString();
+  const today = dayString();
   return (state.progress.dailyCompletedDates || []).includes(today);
 }
 
@@ -1335,19 +1474,25 @@ function shuffle(array, rng = Math.random) {
   return arr;
 }
 
+// Şıkları karıştırır ve doğru cevabın yeni yerini hesaplar.
+function shuffleOptions(q) {
+  const order = shuffle(q.options.map((_, i) => i));
+  return { ...q, options: order.map((i) => q.options[i]), answer: order.indexOf(q.answer) };
+}
+
 function buildPool(difficulty, topic) {
   let pool = [];
   if (difficulty === "mixed") {
     ORDER.forEach((key) => {
-      (QUESTIONS[key] || []).forEach((q, idx) => {
-        pool.push({ ...q, source: key, ref: `${key}:${idx}` });
+      (QUESTIONS[key] || []).forEach((q) => {
+        pool.push({ ...q, source: key, ref: q.id });
       });
     });
   } else {
-    pool = (QUESTIONS[difficulty] || []).map((q, idx) => ({
+    pool = (QUESTIONS[difficulty] || []).map((q) => ({
       ...q,
       source: difficulty,
-      ref: `${difficulty}:${idx}`
+      ref: q.id
     }));
   }
 
@@ -1359,10 +1504,10 @@ function buildPool(difficulty, topic) {
 
 function buildDebugPool(level) {
   if (typeof DEBUG_QUESTIONS === "undefined") return [];
-  return (DEBUG_QUESTIONS[level] || []).map((q, idx) => ({
+  return (DEBUG_QUESTIONS[level] || []).map((q) => ({
     ...q,
     source: "debug",
-    ref: `debug:${level}:${idx}`,
+    ref: q.id,
     question: dict().qDebug
   }));
 }
@@ -1384,21 +1529,21 @@ function renderSurvivalBanner() {
 function buildSurvivalPool() {
   let pool = [];
   ORDER.forEach((key) => {
-    (QUESTIONS[key] || []).forEach((q, idx) => {
-      pool.push({ ...q, source: key, ref: `${key}:${idx}` });
+    shuffle(QUESTIONS[key] || []).forEach((q) => {
+      pool.push({ ...q, source: key, ref: q.id });
     });
   });
   return pool;
 }
 
 function startSurvivalQuiz() {
-  const pool = shuffle(buildSurvivalPool());
+  const pool = buildSurvivalPool();
   const meta = {
     type: "survival",
     title: dict().survivalTitle,
     chipClass: "chip-survival"
   };
-  startSession(pool, { mode: "survival", count: pool.length, time: 20 }, meta);
+  startSession(pool, { mode: "survival", count: pool.length, time: SURVIVAL.start }, meta);
 }
 
 function showTimeBonusPop(text) {
@@ -1443,36 +1588,19 @@ function toggleBookmarkCurrent() {
   renderHomePanel();
 }
 
+// Kayıtlı kimlikleri oynanabilir sorulara çevirir.
+function poolFromRefs(refs) {
+  return (refs || [])
+    .filter((id) => QUESTION_BY_ID.has(id))
+    .map((id) => {
+      const q = { ...QUESTION_BY_ID.get(id) };
+      if (q.source === "debug") q.question = dict().qDebug;
+      return q;
+    });
+}
+
 function startBookmarksQuiz() {
-  const p = state.progress;
-  if (!p.bookmarks || p.bookmarks.length === 0) return;
-  const pool = [];
-  p.bookmarks.forEach((ref) => {
-    if (ref.startsWith("debug:")) {
-      const parts = ref.split(":");
-      const lvl = parts[1];
-      const idx = parseInt(parts[2], 10);
-      if (DEBUG_QUESTIONS[lvl] && DEBUG_QUESTIONS[lvl][idx]) {
-        pool.push({
-          ...DEBUG_QUESTIONS[lvl][idx],
-          source: "debug",
-          ref,
-          question: dict().qDebug
-        });
-      }
-    } else {
-      const parts = ref.split(":");
-      const diff = parts[0];
-      const idx = parseInt(parts[1], 10);
-      if (QUESTIONS[diff] && QUESTIONS[diff][idx]) {
-        pool.push({
-          ...QUESTIONS[diff][idx],
-          source: diff,
-          ref
-        });
-      }
-    }
-  });
+  const pool = poolFromRefs(state.progress.bookmarks);
   if (pool.length === 0) return;
   const meta = {
     type: "bookmarks",
@@ -1493,16 +1621,6 @@ function renderFeedbackExtras(q) {
       </div>
     `;
   }
-  const expStr = typeof q.explanation === "object" ? (q.explanation[state.lang] || q.explanation.tr) : (q.explanation || "");
-  const isUB = expStr.toLowerCase().includes("tanımsız davranış") || expStr.toLowerCase().includes("undefined behavior") || expStr.toLowerCase().includes("ub");
-  if (isUB && !q.memory) {
-    extrasHtml += `
-      <div class="feedback-ub-box">
-        <span class="ub-label">${state.lang === "tr" ? "ISO C Standardı · Tanımsız Davranış (UB)" : "ISO C Standard · Undefined Behavior (UB)"}</span>
-        <div>${state.lang === "tr" ? "Bu işlem ISO C standardına göre tanımsızdır. Derleyici optimizasyonuna ve mimariye göre beklenmeyen çıktılar veya çökmeler üretebilir." : "This operation invokes Undefined Behavior according to the ISO C Standard. Behavior may vary across compilers, flags, and targets."}</div>
-      </div>
-    `;
-  }
   return extrasHtml;
 }
 
@@ -1515,7 +1633,7 @@ function renderHomePanel() {
   els.levelValue.textContent = currentLvl;
   els.xpValue.textContent = `${xpInCurrentLvl} / ${XP_PER_LEVEL} XP`;
   els.xpFill.style.width = `${pct}%`;
-  els.streakValue.textContent = p.streak || 0;
+  els.streakValue.textContent = currentStreak(p);
 
   if (isDailyDone()) {
     els.dailyBtn.textContent = dict().dailyDone;
@@ -1705,7 +1823,9 @@ function startSession(pool, config, meta) {
 
   const isSurvival = config.mode === "survival";
   const count = config.count === "all" ? pool.length : Math.min(config.count || 10, pool.length);
-  const queue = shuffle(pool).slice(0, count);
+  // Survival havuzu kolaydan zora sıralı gelir, sırası korunur.
+  const ordered = isSurvival ? pool : shuffle(pool);
+  const queue = ordered.slice(0, count).map(shuffleOptions);
 
   state.activeSession = {
     pool,
@@ -1716,12 +1836,12 @@ function startSession(pool, config, meta) {
     index: 0,
     score: 0,
     answers: new Array(queue.length).fill(null),
-    timeLeft: isSurvival ? 20 : (config.time || 0),
+    timeLeft: isSurvival ? SURVIVAL.start : (config.time || 0),
     timerActive: isSurvival || (config.time || 0) > 0,
     answered: false
   };
 
-  state.lastSession = () => startSession(pool, config, meta);
+  state.lastSession = isSurvival ? startSurvivalQuiz : () => startSession(pool, config, meta);
 
   els.quizDiffChip.textContent = meta.title || "Quiz";
   els.quizDiffChip.className = `chip chip-diff ${meta.chipClass || ""}`;
@@ -1763,7 +1883,7 @@ function startDaily(force = false) {
     showScreen("home");
     return;
   }
-  const dateStr = utcDayString();
+  const dateStr = dayString();
   let seed = 0;
   for (let i = 0; i < dateStr.length; i++) {
     seed = (seed * 31 + dateStr.charCodeAt(i)) >>> 0;
@@ -1772,8 +1892,8 @@ function startDaily(force = false) {
 
   const allPool = [];
   ORDER.forEach((key) => {
-    (QUESTIONS[key] || []).forEach((q, idx) => {
-      allPool.push({ ...q, source: key, ref: `${key}:${idx}` });
+    (QUESTIONS[key] || []).forEach((q) => {
+      allPool.push({ ...q, source: key, ref: q.id });
     });
   });
 
@@ -1788,45 +1908,14 @@ function startDaily(force = false) {
 }
 
 function startMistakes() {
-  const p = state.progress;
-  if (!p.mistakes || p.mistakes.length === 0) return;
-
-  const mistakePool = [];
-  p.mistakes.forEach((ref) => {
-    if (ref.startsWith("debug:")) {
-      const parts = ref.split(":");
-      const lvl = parts[1];
-      const idx = parseInt(parts[2], 10);
-      if (DEBUG_QUESTIONS[lvl] && DEBUG_QUESTIONS[lvl][idx]) {
-        mistakePool.push({
-          ...DEBUG_QUESTIONS[lvl][idx],
-          source: "debug",
-          ref,
-          question: dict().qDebug
-        });
-      }
-    } else {
-      const parts = ref.split(":");
-      const diff = parts[0];
-      const idx = parseInt(parts[1], 10);
-      if (QUESTIONS[diff] && QUESTIONS[diff][idx]) {
-        mistakePool.push({
-          ...QUESTIONS[diff][idx],
-          source: diff,
-          ref
-        });
-      }
-    }
-  });
-
-  if (mistakePool.length === 0) return;
-
+  const pool = poolFromRefs(state.progress.mistakes);
+  if (pool.length === 0) return;
   const meta = {
     type: "mistakes",
     title: dict().mistakesChip,
     chipClass: "chip-mistakes"
   };
-  startSession(mistakePool, { mode: "classic", count: mistakePool.length, time: 0 }, meta);
+  startSession(pool, { mode: "classic", count: pool.length, time: 0 }, meta);
 }
 
 function isAnyModalOpen() {
@@ -1949,8 +2038,8 @@ function selectOption(idx) {
     if (isCorrect) {
       s.score++;
       sound.play("correct");
-      s.timeLeft = Math.min(60, s.timeLeft + 3);
-      showTimeBonusPop("+3s");
+      s.timeLeft = Math.min(SURVIVAL.max, s.timeLeft + SURVIVAL.bonus);
+      showTimeBonusPop(`+${SURVIVAL.bonus}s`);
       updateTimerDisplay();
       renderQuestion();
       setTimeout(() => {
@@ -2068,18 +2157,10 @@ function nextQuestion() {
 }
 
 function updateStreak(p) {
-  const today = utcDayString();
+  const today = dayString();
   if (p.lastPlayedDate === today) return;
 
-  const yesterday = new Date();
-  yesterday.setUTCDate(yesterday.getUTCDate() - 1);
-  const yStr = utcDayString(yesterday);
-
-  if (p.lastPlayedDate === yStr) {
-    p.streak = (p.streak || 0) + 1;
-  } else {
-    p.streak = 1;
-  }
+  p.streak = currentStreak(p) + 1;
   p.lastPlayedDate = today;
 }
 
@@ -2122,9 +2203,8 @@ function evaluateBadges(p, percent) {
     if (survivalBest >= 20 || (s.isSurvival && s.score >= 20)) grant("survival_streak_20");
   } catch (e) {}
 
-  const trapStats = (p.topicStats["traps"] || { correct: 0 });
   const expStats = (p.byLevel["expert"] || { correct: 0 });
-  if (trapStats.correct >= 15 || expStats.correct >= 25) grant("ub_survivor");
+  if (expStats.correct >= 25) grant("ub_survivor");
 
 
   return newBadges;
@@ -2146,10 +2226,12 @@ function finishQuiz(reason) {
   }
 
   const p = state.progress;
-  updateStreak(p);
+  const answeredCount = s.answers.filter((a) => a !== null).length;
+  if (answeredCount > 0) updateStreak(p);
 
-  if (s.meta.type === "daily") {
-    const today = utcDayString();
+  // Günlük test, ancak bütün sorular cevaplanınca tamamlanmış sayılır.
+  if (s.meta.type === "daily" && answeredCount === s.queue.length) {
+    const today = dayString();
     if (!p.dailyCompletedDates) p.dailyCompletedDates = [];
     if (!p.dailyCompletedDates.includes(today)) {
       p.dailyCompletedDates.push(today);
@@ -2166,7 +2248,7 @@ function finishQuiz(reason) {
   if (bestKey) {
     const currentBest = getBest(bestKey);
     if (!currentBest || score > currentBest.score) {
-      setBest(bestKey, { score, total, date: utcDayString() });
+      setBest(bestKey, { score, total, date: dayString() });
     }
   }
 
@@ -2182,7 +2264,7 @@ function finishQuiz(reason) {
     renderSurvivalBanner();
   }
 
-  const newBadges = evaluateBadges(p, percent);
+  const newBadges = answeredCount > 0 ? evaluateBadges(p, percent) : [];
   saveProgress(p);
 
   renderResult(newBadges, percent, score, total, reason);
@@ -2332,7 +2414,7 @@ function renderStats() {
         <span class="stat-lbl">${d.statLevelLabel}</span>
       </div>
       <div class="stat-box">
-        <span class="stat-num">${p.streak}</span>
+        <span class="stat-num">${currentStreak(p)}</span>
         <span class="stat-lbl">${d.statStreakLabel}</span>
       </div>
     </div>
@@ -2467,7 +2549,7 @@ function exportData() {
     version: 3,
     exportDate: new Date().toISOString(),
     progress: state.progress,
-    bestScores: {},
+    bestScores: readBestScores(),
     settings: {
       theme: state.theme,
       lang: state.lang,
@@ -2478,20 +2560,11 @@ function exportData() {
     profiles: getProfiles(),
     activeProfileId: getActiveProfileId()
   };
-  try {
-    for (let i = 0; i < localStorage.length; i++) {
-      const k = localStorage.key(i);
-      if (k && (k.startsWith("arenac:best:") || k === "arenac:survival_games")) {
-        backup.bestScores[k] = localStorage.getItem(k);
-      }
-    }
-  } catch (e) {}
-
   const jsonStr = JSON.stringify(backup, null, 2);
   const blob = new Blob([jsonStr], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
-  const dateStr = utcDayString();
+  const dateStr = dayString();
   a.href = url;
   a.download = `arenac_tam_yedek_${dateStr}.json`;
   document.body.appendChild(a);
@@ -2507,29 +2580,23 @@ function importData(file) {
   reader.onload = (e) => {
     try {
       const backup = JSON.parse(e.target.result);
-      if (!backup || (!backup.progress && !backup.version && !backup.profile)) {
+      if (!isObject(backup) || !isObject(backup.progress)) {
         throw new Error("Invalid structure");
       }
-      if (backup.progress) {
-        state.progress = { ...defaultProgress(), ...backup.progress };
-        saveProgress(state.progress);
+      const profiles = Array.isArray(backup.profiles) ? backup.profiles.map(normalizeProfile).filter(Boolean) : [];
+      if (profiles.length > 0) {
+        saveProfiles(profiles);
+        const active = profiles.find((prof) => prof.id === backup.activeProfileId) || profiles[0];
+        setActiveProfileId(active.id);
       }
-      if (backup.bestScores && typeof backup.bestScores === "object") {
-        Object.keys(backup.bestScores).forEach((k) => {
-          try {
-            localStorage.setItem(k, backup.bestScores[k]);
-          } catch (err) {}
-        });
-      }
-      if (Array.isArray(backup.profiles) && backup.profiles.length > 0) {
-        saveProfiles(backup.profiles);
-      }
-      if (backup.activeProfileId) {
-        setActiveProfileId(backup.activeProfileId);
-      }
-      if (backup.settings) {
-        if (typeof backup.settings.theme === "string") applyTheme(backup.settings.theme);
-        if (typeof backup.settings.lang === "string") applyLanguage(backup.settings.lang);
+      state.progress = normalizeProgress(backup.progress);
+      replaceBestScores(backup.bestScores);
+      saveProgress(state.progress);
+      state.currentProfile = getCurrentProfile();
+      updateProfileNavbarIcon();
+      if (isObject(backup.settings)) {
+        if (["dark", "light"].includes(backup.settings.theme)) applyTheme(backup.settings.theme);
+        if (["tr", "en"].includes(backup.settings.lang)) applyLanguage(backup.settings.lang);
         if (typeof backup.settings.soundEnabled === "boolean") applySoundEnabled(backup.settings.soundEnabled);
         if (typeof backup.settings.soundVolume === "number") applySoundVolume(backup.settings.soundVolume);
         if (typeof backup.settings.lineNumbers === "boolean") applyLineNumbers(backup.settings.lineNumbers);
@@ -2642,7 +2709,7 @@ function generateScoreCard() {
     else if (percent >= 40) tier = 3;
     ctx.fillStyle = "rgba(255, 255, 255, 0.75)";
     ctx.font = "600 22px 'Manrope', 'Segoe UI', sans-serif";
-    ctx.fillText(d.result[tier].title + " — " + d.result[tier].sub, 70, 335);
+    ctx.fillText(d.result[tier].title + " · " + d.result[tier].sub, 70, 335);
   }
 
   // Stats Cards Row
@@ -2680,14 +2747,14 @@ function generateScoreCard() {
   // Footer text
   ctx.fillStyle = "rgba(255, 255, 255, 0.35)";
   ctx.font = "500 15px 'JetBrains Mono', monospace, sans-serif";
-  ctx.fillText(`ArenaC · ${utcDayString()} · arenac.github.io`, 70, 560);
+  ctx.fillText(`ArenaC · ${dayString()} · arenac.github.io`, 70, 560);
 
   // Download PNG
   try {
     const dataUrl = canvas.toDataURL("image/png");
     const a = document.createElement("a");
     a.href = dataUrl;
-    a.download = `arenac_skor_${utcDayString()}.png`;
+    a.download = `arenac_skor_${dayString()}.png`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -2739,7 +2806,8 @@ function getProfiles() {
     const raw = localStorage.getItem("arenac:profiles");
     if (raw) {
       const arr = JSON.parse(raw);
-      if (Array.isArray(arr) && arr.length > 0) return arr;
+      const valid = Array.isArray(arr) ? arr.map(normalizeProfile).filter(Boolean) : [];
+      if (valid.length > 0) return valid;
     }
   } catch (e) {}
 
@@ -2747,7 +2815,7 @@ function getProfiles() {
     id: "prof_default",
     name: dict().profileDefaultName,
     avatar: "user",
-    createdAt: utcDayString(),
+    createdAt: dayString(),
     progress: state.progress || defaultProgress()
   };
   saveProfiles([defaultProf]);
@@ -2783,17 +2851,11 @@ function getCurrentProfile() {
 
 function syncCurrentProfileProgress() {
   const profiles = getProfiles();
-  const cur = getCurrentProfile();
-  const idx = profiles.findIndex((p) => p.id === cur.id);
+  // Etkin profil az önce silindiyse hiçbir şey yazılmaz, yoksa kalan profil ezilir.
+  const idx = profiles.findIndex((p) => p.id === getActiveProfileId());
   if (idx !== -1) {
     profiles[idx].progress = state.progress;
-    profiles[idx].bestScores = {};
-    for (let i = 0; i < localStorage.length; i++) {
-      const k = localStorage.key(i);
-      if (k && (k.startsWith("arenac:best:") || k === "arenac:survival_games")) {
-        profiles[idx].bestScores[k] = localStorage.getItem(k);
-      }
-    }
+    profiles[idx].bestScores = readBestScores();
     saveProfiles(profiles);
   }
 }
@@ -2960,7 +3022,7 @@ function renderProfileModalUI() {
   // Stats
   els.profileStatLevel.textContent = lvl;
   els.profileStatXp.textContent = p.xp || 0;
-  els.profileStatStreak.textContent = p.streak || 0;
+  els.profileStatStreak.textContent = currentStreak(p);
   els.profileStatAccuracy.textContent = `%${acc}`;
 
   // Input
@@ -3000,16 +3062,9 @@ function switchProfile(targetId) {
 
   setActiveProfileId(target.id);
   state.currentProfile = target;
-  state.progress = target.progress ? { ...defaultProgress(), ...target.progress } : defaultProgress();
+  state.progress = target.progress;
+  replaceBestScores(target.bestScores);
   saveProgress(state.progress);
-
-  if (target.bestScores) {
-    Object.keys(target.bestScores).forEach((k) => {
-      try {
-        localStorage.setItem(k, target.bestScores[k]);
-      } catch (e) {}
-    });
-  }
 
   updateProfileNavbarIcon();
   refreshCurrentView();
@@ -3030,7 +3085,7 @@ function createNewProfile() {
     id: `prof_${Date.now()}`,
     name: name.trim().slice(0, 24),
     avatar: "user",
-    createdAt: utcDayString(),
+    createdAt: dayString(),
     progress: defaultProgress(),
     bestScores: {}
   };
@@ -3102,7 +3157,7 @@ function exportCurrentProfile() {
   const a = document.createElement("a");
   const cleanName = cur.name.toLowerCase().replace(/[^a-z0-9]/g, "_");
   a.href = url;
-  a.download = `arenac_profil_${cleanName}_${utcDayString()}.json`;
+  a.download = `arenac_profil_${cleanName}_${dayString()}.json`;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
@@ -3118,25 +3173,20 @@ function importProfile(file) {
   reader.onload = (e) => {
     try {
       const data = JSON.parse(e.target.result);
-      if (!data || (!data.profile && !data.progress)) {
+      if (!isObject(data) || !isObject(data.progress)) {
         throw new Error("Geçersiz profil dosyası");
       }
-      const profName = (data.profile && data.profile.name) ? data.profile.name : (data.appName ? "İçe Aktarılan Profil" : "Yedek Profil");
-      const avatar = (data.profile && data.profile.avatar) ? data.profile.avatar : "terminal";
-      const createdAt = (data.profile && data.profile.createdAt) ? data.profile.createdAt : utcDayString();
-      const progress = data.progress ? { ...defaultProgress(), ...data.progress } : defaultProgress();
-      const bestScores = data.bestScores || {};
+      const source = isObject(data.profile) ? data.profile : {};
+      const newProf = normalizeProfile({
+        ...source,
+        id: `prof_${Date.now()}`,
+        name: source.name || (state.lang === "tr" ? "İçe Aktarılan Profil" : "Imported Profile"),
+        progress: data.progress,
+        bestScores: data.bestScores
+      });
 
       syncCurrentProfileProgress();
       const profiles = getProfiles();
-      const newProf = {
-        id: `prof_${Date.now()}`,
-        name: profName.slice(0, 24),
-        avatar,
-        createdAt,
-        progress,
-        bestScores
-      };
       profiles.push(newProf);
       saveProfiles(profiles);
       switchProfile(newProf.id);
@@ -3537,6 +3587,7 @@ window.addEventListener("keydown", () => sound.getCtx(), { once: true });
 
 state.progress = getProgress();
 state.currentProfile = getCurrentProfile();
+setActiveProfileId(state.currentProfile.id);
 state.setup = getSavedSetup();
 state.debugSetup = getSavedDebugSetup();
 try {

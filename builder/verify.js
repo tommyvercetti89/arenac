@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 
-const baseDir = fs.existsSync('./index.html') ? './' : 'arenaC/';
+const baseDir = path.resolve(__dirname, '..') + path.sep;
 
 console.log('--- 1. Testing questions.js ---');
 const qJs = fs.readFileSync(baseDir + 'questions.js', 'utf8');
@@ -91,4 +91,19 @@ if (depth !== 0) {
 }
 console.log('style.css brace pairing valid! Total lines:', lines.length);
 
-console.log('\nALL VERIFICATION CHECKS PASSED WITH 100% SUCCESS!');
+console.log('--- 11. Checking offline assets and external hosts ---');
+const assets = [...swJs.matchAll(/"\.\/([^"]+)"/g)].map(m => m[1]);
+assets.forEach(name => {
+  if (!fs.existsSync(baseDir + name)) throw new Error('sw.js lists a missing file: ' + name);
+});
+[...css.matchAll(/url\("([^"]+)"\)/g)].forEach(([, name]) => {
+  if (!assets.includes(name)) throw new Error('style.css uses a file that sw.js does not cache: ' + name);
+});
+[['index.html', html], ['style.css', css], ['app.js', appJs]].forEach(([name, text]) => {
+  const hosts = [...text.matchAll(/(?:src|href)="https?:\/\/[^"]+"|url\(["']?https?:[^)]+\)|@import/g)].map(m => m[0]);
+  const loaded = hosts.filter(h => !h.startsWith('href="https://github.com'));
+  if (loaded.length) throw new Error(name + ' loads from another host: ' + loaded.join(', '));
+});
+console.log('Offline assets:', assets.length);
+
+console.log('\nStructure checks passed. Run tools/verify_answers.py to check the answers.');

@@ -1,6 +1,7 @@
 const fs = require('fs');
+const path = require('path');
 
-const baseDir = fs.existsSync('./index.html') ? './' : 'arenaC/';
+const baseDir = path.resolve(__dirname, '..') + path.sep;
 
 console.log('--- Comprehensive PWA Verification ---');
 

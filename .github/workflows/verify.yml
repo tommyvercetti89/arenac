@@ -1,0 +1,28 @@
+name: verify
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Üretilen dosyalar güncel mi
+        run: |
+          node builder/build_all.js
+          git diff --exit-code
+      - name: Yapı kontrolleri
+        run: |
+          node builder/verify.js
+          node builder/verify_pwa.js
+      - name: Cevapları C derleyicisiyle doğrula
+        run: python3 tools/verify_answers.py

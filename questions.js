@@ -1,2480 +1,5034 @@
-// ArenaC · C Quiz Questions
+// builder/build_all.js üretir, elle düzenleme.
 const TOPICS = {
-  "variables": {
-    "tr": "Değişkenler ve Tipler",
-    "en": "Variables and Types"
-  },
-  "operators": {
-    "tr": "Operatörler",
-    "en": "Operators"
-  },
-  "conditions": {
-    "tr": "Koşullar",
-    "en": "Conditions"
-  },
-  "loops": {
-    "tr": "Döngüler",
-    "en": "Loops"
-  },
-  "pointers": {
-    "tr": "İşaretçiler (Pointers)",
-    "en": "Pointers"
-  },
-  "pointer_arithmetic": {
-    "tr": "Pointer Aritmetiği",
-    "en": "Pointer Arithmetic"
-  },
-  "arrays": {
-    "tr": "Diziler",
-    "en": "Arrays"
-  },
-  "strings": {
-    "tr": "String'ler",
-    "en": "Strings"
-  },
-  "functions": {
-    "tr": "Fonksiyonlar",
-    "en": "Functions"
-  },
-  "structs": {
-    "tr": "Yapılar (Struct & Union)",
-    "en": "Structs and Unions"
-  },
-  "bitwise": {
-    "tr": "Bit Düzeyi İşlemler",
-    "en": "Bitwise Operations"
-  },
-  "preprocessor": {
-    "tr": "Önişlemci ve Makrolar",
-    "en": "Preprocessor and Macros"
-  },
-  "memory": {
-    "tr": "Dinamik Bellek",
-    "en": "Dynamic Memory"
-  },
-  "scope": {
-    "tr": "Kapsam ve Bellek Ömrü",
-    "en": "Scope and Storage Duration"
-  },
-  "sizeof_types": {
-    "tr": "Sizeof ve Tip Dönüşümleri",
-    "en": "Sizeof and Type Conversions"
-  },
-  "undefined_behavior": {
-    "tr": "Tanımsız Davranış ve Tuzaklar",
-    "en": "Undefined Behavior and Traps"
-  }
+ "logic": {
+  "tr": "Mantık ve Problem Çözme",
+  "en": "Logic and Problem Solving"
+ },
+ "algorithms": {
+  "tr": "Algoritmalar",
+  "en": "Algorithms"
+ },
+ "variables": {
+  "tr": "Değişkenler ve Tipler",
+  "en": "Variables and Types"
+ },
+ "operators": {
+  "tr": "Operatörler",
+  "en": "Operators"
+ },
+ "conditions": {
+  "tr": "Koşullar",
+  "en": "Conditions"
+ },
+ "loops": {
+  "tr": "Döngüler",
+  "en": "Loops"
+ },
+ "arrays": {
+  "tr": "Diziler",
+  "en": "Arrays"
+ },
+ "strings": {
+  "tr": "String'ler",
+  "en": "Strings"
+ },
+ "functions": {
+  "tr": "Fonksiyonlar",
+  "en": "Functions"
+ },
+ "recursion": {
+  "tr": "Özyineleme",
+  "en": "Recursion"
+ },
+ "scope": {
+  "tr": "Kapsam ve Ömür",
+  "en": "Scope and Lifetime"
+ },
+ "pointers": {
+  "tr": "İşaretçiler (Pointers)",
+  "en": "Pointers"
+ },
+ "structs": {
+  "tr": "Yapılar (Struct)",
+  "en": "Structs"
+ },
+ "memory": {
+  "tr": "Dinamik Bellek",
+  "en": "Dynamic Memory"
+ },
+ "bitwise": {
+  "tr": "Bit Düzeyi İşlemler",
+  "en": "Bitwise Operations"
+ }
 };
 
 const QUESTIONS = {
-  "beginner": [
+ "beginner": [
+  {
+   "id": "b-swap-fail",
+   "topic": "variables",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int a = 3;\n    int b = 7;\n    a = b;\n    b = a;\n    printf(\"%d %d\", a, b);\n    return 0;\n}",
+   "options": [
+    "7 3",
+    "3 7",
+    "7 7",
+    "3 3"
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "a = b satırından sonra 3 değeri kaybolur, ikisi de 7 olur. Takas için eski değeri saklayacak üçüncü bir değişken gerekir.",
+    "en": "After a = b the value 3 is gone, so both hold 7. A swap needs a third variable to keep the old value."
+   }
+  },
+  {
+   "id": "b-swap-temp",
+   "topic": "variables",
+   "kind": "fill",
+   "code": "#include <stdio.h>\n\nint main() {\n    int a = 3;\n    int b = 7;\n    int temp = a;\n    a = b;\n    b = ___;\n    printf(\"%d %d\", a, b);\n    return 0;\n}",
+   "question": {
+    "tr": "a ile b'nin yer değiştirmesi (7 3 yazması) için boşluğa ne gelmeli?",
+    "en": "What goes in the blank so a and b swap places (prints 7 3)?"
+   },
+   "options": [
+    "temp",
+    "b",
+    "a + b",
+    "a"
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "a'nın eski değeri temp içinde duruyor. Onu b'ye koyunca takas tamamlanır. İki bardaktaki içeceği değiştirmek için üçüncü bardak kullanmak gibi.",
+    "en": "The old value of a is waiting in temp. Put it into b and the swap is done, just like using a third glass to swap two drinks."
+   }
+  },
+  {
+   "id": "b-overwrite",
+   "topic": "variables",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int score = 10;\n    score = score + 5;\n    score = score * 2;\n    printf(\"%d\", score);\n    return 0;\n}",
+   "options": [
+    "15",
+    "30",
+    "20",
+    "25"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "Satırlar sırayla çalışır: 10 + 5 = 15, sonra 15 * 2 = 30.",
+    "en": "Lines run in order: 10 + 5 = 15, then 15 * 2 = 30."
+   }
+  },
+  {
+   "id": "b-copy",
+   "topic": "variables",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int a = 5;\n    int b = a;\n    a = 9;\n    printf(\"%d\", b);\n    return 0;\n}",
+   "options": [
+    "0",
+    "14",
+    "5",
+    "9"
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "b = a, o andaki değeri kopyalar. Sonradan a'nın değişmesi b'yi etkilemez.",
+    "en": "b = a copies the value at that moment. Changing a later does not touch b."
+   }
+  },
+  {
+   "id": "b-int-div",
+   "topic": "variables",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int cookies = 7;\n    int kids = 2;\n    printf(\"%d\", cookies / kids);\n    return 0;\n}",
+   "old": "beginner:0",
+   "options": [
+    "3.5",
+    "4",
+    "1",
+    "3"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "İki tamsayının bölümü yine tamsayıdır, küsurat atılır. 7 kurabiye 2 çocuğa üçer üçer dağılır.",
+    "en": "Dividing two ints gives an int and drops the fraction. 7 cookies split between 2 kids gives 3 each."
+   }
+  },
+  {
+   "id": "b-float-trap",
+   "topic": "variables",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    float half = 5 / 2;\n    printf(\"%.1f\", half);\n    return 0;\n}",
+   "old": "beginner:35",
+   "options": [
+    "2.0",
+    "0.0",
+    "3.0",
+    "2.5"
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "Önce 5 / 2 tamsayı olarak hesaplanır ve 2 çıkar, sonra 2.0 olarak saklanır. 2.5 için 5.0 / 2 yazılmalı.",
+    "en": "5 / 2 is computed with ints first and gives 2, then it is stored as 2.0. Write 5.0 / 2 to get 2.5."
+   }
+  },
+  {
+   "id": "b-char-digit",
+   "topic": "variables",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    char c = '7';\n    int value = c - '0';\n    printf(\"%d\", value + 1);\n    return 0;\n}",
+   "old": "beginner:36",
+   "options": [
+    "8",
+    "71",
+    "7",
+    "56"
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "Rakam karakterleri tabloda yan yana dizilir, bu yüzden '7' - '0' = 7 sayısını verir. Üstüne 1 eklenince 8 olur.",
+    "en": "Digit characters sit side by side in the table, so '7' - '0' gives the number 7. Add 1 and you get 8."
+   }
+  },
+  {
+   "id": "b-char-next",
+   "topic": "variables",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    char c = 'A';\n    c = c + 2;\n    printf(\"%c\", c);\n    return 0;\n}",
+   "old": "beginner:3",
+   "options": [
+    "B",
+    "67",
+    "A2",
+    "C"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "Karakterler arka planda sayıdır ve harfler sıralıdır. A'dan iki sonraki harf C'dir. %c sayıyı harf olarak yazar.",
+    "en": "Characters are numbers underneath and letters are in order. Two after A is C, and %c prints it as a letter."
+   }
+  },
+  {
+   "id": "b-mod-clock",
+   "topic": "operators",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int hour = 22;\n    hour = (hour + 5) % 24;\n    printf(\"%d\", hour);\n    return 0;\n}",
+   "options": [
+    "3",
+    "27",
+    "2",
+    "5"
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "22 + 5 = 27, 24'e bölümünden kalan 3. Saat 24'ü geçince başa sarar, % operatörü tam bu iş için idealdir.",
+    "en": "22 + 5 = 27 and the remainder by 24 is 3. A clock wraps around after 24 and % does exactly that."
+   }
+  },
+  {
+   "id": "b-mod-basic",
+   "topic": "operators",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int eggs = 17;\n    printf(\"%d %d\", eggs / 5, eggs % 5);\n    return 0;\n}",
+   "old": "beginner:19",
+   "options": [
+    "3 2",
+    "3 0",
+    "4 2",
+    "2 3"
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "17 yumurta beşli kutulara konursa 3 kutu dolar, 2 yumurta artar. / kutu sayısını, % artanı verir.",
+    "en": "Put 17 eggs in boxes of 5: 3 boxes fill up and 2 eggs remain. / gives the boxes, % gives the leftover."
+   }
+  },
+  {
+   "id": "b-even",
+   "topic": "operators",
+   "kind": "fill",
+   "code": "#include <stdio.h>\n\nint main() {\n    int n = 14;\n    int is_even = (___);\n    printf(\"%d\", is_even);\n    return 0;\n}",
+   "question": {
+    "tr": "Kod çift sayılar için 1 yazmalı. Boşluğa ne gelmeli?",
+    "en": "The code must print 1 for even numbers. What goes in the blank?"
+   },
+   "options": [
+    "n % 2",
+    "n % 2 == 1",
+    "n / 2 == 0",
+    "n % 2 == 0"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "Çift sayı 2'ye kalansız bölünür, yani n % 2 sıfırdır.",
+    "en": "An even number divides by 2 with no remainder, so n % 2 is zero."
+   }
+  },
+  {
+   "id": "b-last-digit",
+   "topic": "operators",
+   "kind": "fill",
+   "code": "#include <stdio.h>\n\nint main() {\n    int n = 1234;\n    printf(\"%d\", n ___ 10);\n    return 0;\n}",
+   "question": {
+    "tr": "Sayının son basamağını (4) yazdırmak için boşluğa ne gelmeli?",
+    "en": "What goes in the blank to print the last digit (4)?"
+   },
+   "options": [
+    "-",
+    "/",
+    "%",
+    "*"
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "10'a bölümden kalan her zaman son basamaktır. 1234 % 10 = 4.",
+    "en": "The remainder by 10 is always the last digit. 1234 % 10 = 4."
+   }
+  },
+  {
+   "id": "b-drop-digit",
+   "topic": "operators",
+   "kind": "fill",
+   "code": "#include <stdio.h>\n\nint main() {\n    int n = 1234;\n    printf(\"%d\", n ___ 10);\n    return 0;\n}",
+   "question": {
+    "tr": "Sayının son basamağını silip 123 yazdırmak için boşluğa ne gelmeli?",
+    "en": "What goes in the blank to drop the last digit and print 123?"
+   },
+   "options": [
+    "-",
+    "%",
+    "+",
+    "/"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "Tamsayı bölmesi küsuratı atar. 1234 / 10 = 123, yani son basamak silinmiş olur.",
+    "en": "Integer division drops the fraction. 1234 / 10 = 123, so the last digit disappears."
+   }
+  },
+  {
+   "id": "b-post-inc",
+   "topic": "operators",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int x = 5;\n    int y = x++;\n    printf(\"%d %d\", x, y);\n    return 0;\n}",
+   "old": "beginner:1",
+   "options": [
+    "5 5",
+    "6 5",
+    "6 6",
+    "5 6"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "x++ önce eski değeri (5) verir, sonra x'i artırır. y 5 alır, x 6 olur.",
+    "en": "x++ hands over the old value (5) first, then bumps x. y gets 5 and x becomes 6."
+   }
+  },
+  {
+   "id": "b-pre-inc",
+   "topic": "operators",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int x = 5;\n    int y = ++x;\n    printf(\"%d %d\", x, y);\n    return 0;\n}",
+   "old": "beginner:2",
+   "options": [
+    "6 5",
+    "5 6",
+    "5 5",
+    "6 6"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "++x önce artırır, sonra yeni değeri verir. İkisi de 6 olur.",
+    "en": "++x bumps first and then hands over the new value. Both are 6."
+   }
+  },
+  {
+   "id": "b-compound",
+   "topic": "operators",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int x = 5;\n    x *= 2 + 3;\n    printf(\"%d\", x);\n    return 0;\n}",
+   "old": "beginner:18",
+   "options": [
+    "15",
+    "10",
+    "13",
+    "25"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "Önce sağ taraf bütünüyle hesaplanır: 2 + 3 = 5. Sonra x = 5 * 5 = 25.",
+    "en": "The whole right side is computed first: 2 + 3 = 5. Then x = 5 * 5 = 25."
+   }
+  },
+  {
+   "id": "b-compare-value",
+   "topic": "operators",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int x = 10;\n    int same = (x == 10);\n    int bigger = (x > 50);\n    printf(\"%d %d\", same, bigger);\n    return 0;\n}",
+   "old": "beginner:32",
+   "options": [
+    "1 1",
+    "10 50",
+    "1 0",
+    "0 1"
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "Karşılaştırmanın sonucu bir sayıdır: doğruysa 1, yanlışsa 0.",
+    "en": "A comparison produces a number: 1 when true, 0 when false."
+   }
+  },
+  {
+   "id": "b-round-up",
+   "topic": "operators",
+   "kind": "fill",
+   "code": "#include <stdio.h>\n\nint main() {\n    int people = 10;\n    int seats = 4;\n    int taxis = (people + ___) / seats;\n    printf(\"%d\", taxis);\n    return 0;\n}",
+   "question": {
+    "tr": "10 kişi 4 kişilik taksilere binecek. Gereken taksi sayısını (3) bulmak için boşluğa ne gelmeli?",
+    "en": "10 people ride in taxis that seat 4. What goes in the blank to get the number of taxis (3)?"
+   },
+   "options": [
+    "1",
+    "seats - 1",
+    "0",
+    "seats * 2"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "10 / 4 = 2 olur ve 2 kişi açıkta kalır. Bölmeden önce seats - 1 eklemek sonucu yukarı yuvarlar: 13 / 4 = 3.",
+    "en": "10 / 4 = 2 leaves two people behind. Adding seats - 1 before dividing rounds up: 13 / 4 = 3."
+   }
+  },
+  {
+   "id": "b-if-else",
+   "topic": "conditions",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int temp = 18;\n    if (temp > 25) {\n        printf(\"A\");\n    } else if (temp > 15) {\n        printf(\"B\");\n    } else {\n        printf(\"C\");\n    }\n    return 0;\n}",
+   "options": [
+    "A",
+    "C",
+    "B",
+    "BC"
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "İlk koşul yanlış, ikincisi doğru. Doğru koşul bulununca kalanlara bakılmaz.",
+    "en": "The first condition is false and the second is true. Once one matches, the rest are skipped."
+   }
+  },
+  {
+   "id": "b-else-if-order",
+   "topic": "conditions",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int score = 95;\n    if (score > 50) {\n        printf(\"C\");\n    } else if (score > 70) {\n        printf(\"B\");\n    } else if (score > 90) {\n        printf(\"A\");\n    }\n    return 0;\n}",
+   "options": [
+    "C",
+    "A",
+    "B",
+    "CBA"
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "95, 50'den de büyüktür ve ilk koşul zinciri bitirir. Notları kontrol ederken en yüksekten başlamak gerekir.",
+    "en": "95 is also greater than 50, so the first branch ends the chain. Grade checks must start from the highest."
+   }
+  },
+  {
+   "id": "b-two-ifs",
+   "topic": "conditions",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int x = 12;\n    if (x > 5) printf(\"A\");\n    if (x > 10) printf(\"B\");\n    if (x > 15) printf(\"C\");\n    return 0;\n}",
+   "options": [
+    "ABC",
+    "A",
+    "B",
+    "AB"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "Burada else yok, her if bağımsızdır. 12 hem 5'ten hem 10'dan büyük, 15'ten değil.",
+    "en": "There is no else, so each if stands alone. 12 is above 5 and 10 but not 15."
+   }
+  },
+  {
+   "id": "b-input-between",
+   "topic": "conditions",
+   "kind": "reason",
+   "code": "if (age >= 13 && age < 18) {\n    printf(\"OK\");\n}",
+   "question": {
+    "tr": "Hangi age değeri ekrana OK yazdırır?",
+    "en": "Which value of age prints OK?"
+   },
+   "options": [
+    "12",
+    "20",
+    "13",
+    "18"
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "&& iki koşulun da doğru olmasını ister. 13 dahildir (>=), 18 dahil değildir (<).",
+    "en": "&& needs both sides to be true. 13 is included (>=) and 18 is not (<)."
+   }
+  },
+  {
+   "id": "b-input-or",
+   "topic": "conditions",
+   "kind": "reason",
+   "code": "if (day == 6 || day == 7 || day < 2) {\n    printf(\"REST\");\n}",
+   "question": {
+    "tr": "Hangi day değeri ekrana REST yazdırMAZ?",
+    "en": "Which value of day does NOT print REST?"
+   },
+   "options": [
+    "7",
+    "6",
+    "1",
+    "5"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "|| için tek bir koşulun doğru olması yeter. 1, 6 ve 7 birini sağlar, 5 hiçbirini sağlamaz.",
+    "en": "With || one true condition is enough. 1, 6 and 7 each satisfy one of them and 5 satisfies none."
+   }
+  },
+  {
+   "id": "b-coffee",
+   "topic": "conditions",
+   "kind": "fill",
+   "code": "#include <stdio.h>\n\nint main() {\n    int money = 30;\n    int price = 30;\n    if (money ___ price) {\n        printf(\"1\");\n    } else {\n        printf(\"0\");\n    }\n    return 0;\n}",
+   "question": {
+    "tr": "Kahve 30 lira. Para yetiyorsa 1 yazmalı, tam 30 lira da yeterli. Boşluğa ne gelmeli?",
+    "en": "Coffee costs 30. It must print 1 when the money is enough, and exactly 30 is enough. What goes in the blank?"
+   },
+   "options": [
+    ">=",
+    "<",
+    ">",
+    "!="
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "Tam para da kabul edildiği için eşitlik dahil olmalı. > kullansaydın 30 lirası olan müşteri kahvesiz kalırdı.",
+    "en": "Exact money counts, so equality must be included. With > a customer holding exactly 30 would leave without coffee."
+   }
+  },
+  {
+   "id": "b-not-and",
+   "topic": "conditions",
+   "kind": "reason",
+   "code": "if (!(rain && cold)) {\n    go_out();\n}",
+   "question": {
+    "tr": "Bu koşulla aynı anlama gelen hangisi?",
+    "en": "Which one means the same as this condition?"
+   },
+   "options": [
+    "!rain && !cold",
+    "!rain && cold",
+    "!rain || !cold",
+    "rain || cold"
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "\"Hem yağmur hem soğuk\" değilse, en az biri yoktur. ! parantezin içine girerken && ile || yer değiştirir.",
+    "en": "If it is not \"both rain and cold\", at least one is missing. When ! moves inside, && turns into ||."
+   }
+  },
+  {
+   "id": "b-truthy",
+   "topic": "conditions",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int x = -5;\n    if (x) {\n        printf(\"A\");\n    } else {\n        printf(\"B\");\n    }\n    return 0;\n}",
+   "old": "beginner:4",
+   "options": [
+    "AB",
+    "B",
+    "-5",
+    "A"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "C'de 0 yanlış, geri kalan her sayı doğru sayılır. -5 sıfır olmadığı için A yazılır.",
+    "en": "In C only 0 is false and every other number is true. -5 is not zero, so A is printed."
+   }
+  },
+  {
+   "id": "b-not-flag",
+   "topic": "conditions",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int door_open = 0;\n    if (!door_open) {\n        printf(\"KNOCK\");\n    } else {\n        printf(\"ENTER\");\n    }\n    return 0;\n}",
+   "old": "beginner:33",
+   "options": [
+    "KNOCK",
+    "ENTER",
+    "0",
+    "1"
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "! doğruyu yanlışa, yanlışı doğruya çevirir. Kapı açık değil, o yüzden KNOCK yazılır.",
+    "en": "! flips true and false. The door is not open, so it prints KNOCK."
+   }
+  },
+  {
+   "id": "b-ternary",
+   "topic": "conditions",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int a = 10, b = 20;\n    int x = (a > b) ? a : b;\n    printf(\"%d\", x);\n    return 0;\n}",
+   "old": "beginner:24",
+   "options": [
+    "0",
+    "10",
+    "20",
+    "30"
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "Koşul ? doğruysa : yanlışsa. 10 > 20 yanlış, bu yüzden b seçilir. Bu satır iki sayının büyüğünü bulur.",
+    "en": "condition ? if_true : if_false. 10 > 20 is false, so b is chosen. This line finds the larger of two numbers."
+   }
+  },
+  {
+   "id": "b-switch-break",
+   "topic": "conditions",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int floor = 2;\n    switch (floor) {\n        case 1: printf(\"A\"); break;\n        case 2: printf(\"B\"); break;\n        default: printf(\"C\");\n    }\n    return 0;\n}",
+   "options": [
+    "C",
+    "A",
+    "BC",
+    "B"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "switch doğrudan case 2'ye gider, B yazar, break ile çıkar.",
+    "en": "switch jumps straight to case 2, prints B and leaves with break."
+   }
+  },
+  {
+   "id": "b-max3",
+   "topic": "conditions",
+   "kind": "fill",
+   "code": "#include <stdio.h>\n\nint main() {\n    int a = 4, b = 9, c = 6;\n    int max = a;\n    if (b > max) max = b;\n    if (___) max = c;\n    printf(\"%d\", max);\n    return 0;\n}",
+   "question": {
+    "tr": "Üç sayının en büyüğünü (9) bulmak için boşluğa ne gelmeli?",
+    "en": "What goes in the blank to find the largest of three numbers (9)?"
+   },
+   "options": [
+    "c > max",
+    "c < max",
+    "c > a",
+    "c != b"
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "Şimdiye kadarki en büyük max içinde durur, yeni aday onunla karşılaştırılmalı. c > a yazsan 6, 4'ten büyük diye 9'un üzerine yazılırdı.",
+    "en": "The largest so far lives in max, so each new candidate is compared with it. With c > a, 6 would overwrite 9 just because it beats 4."
+   }
+  },
+  {
+   "id": "b-and-both",
+   "topic": "conditions",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int has_ticket = 1;\n    int age = 15;\n    if (has_ticket && age >= 18) {\n        printf(\"IN\");\n    } else {\n        printf(\"OUT\");\n    }\n    return 0;\n}",
+   "options": [
+    "0",
+    "1",
+    "IN",
+    "OUT"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "Bilet var ama yaş tutmuyor. && için iki şartın da sağlanması gerekir.",
+    "en": "There is a ticket but the age fails. && needs both conditions."
+   }
+  },
+  {
+   "id": "b-dead-branch",
+   "topic": "conditions",
+   "kind": "reason",
+   "code": "if (n > 0) {\n    printf(\"A\");\n} else if (n > 10) {\n    printf(\"B\");\n} else if (n == 0) {\n    printf(\"C\");\n} else {\n    printf(\"D\");\n}",
+   "question": {
+    "tr": "Bu kodda hangi harf hiçbir zaman yazılamaz?",
+    "en": "Which letter can never be printed by this code?"
+   },
+   "options": [
+    "D",
+    "A",
+    "C",
+    "B"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "10'dan büyük her sayı 0'dan da büyüktür, yani hep A dalına girer. B dalına sıra gelmez.",
+    "en": "Every number above 10 is also above 0, so it always takes branch A. Branch B is never reached."
+   }
+  },
+  {
+   "id": "b-for-count",
+   "topic": "loops",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 4; i++) {\n        printf(\"%d\", i);\n    }\n    return 0;\n}",
+   "options": [
+    "01234",
+    "1234",
+    "12345",
+    "123"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "i 1'den başlar, 4 dahil (<=) devam eder.",
+    "en": "i starts at 1 and goes up to and including 4 (<=)."
+   }
+  },
+  {
+   "id": "b-for-sum",
+   "topic": "loops",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int total = 0;\n    for (int i = 1; i <= 4; i++) {\n        total += i;\n    }\n    printf(\"%d\", total);\n    return 0;\n}",
+   "options": [
+    "10",
+    "4",
+    "15",
+    "6"
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "total sırayla 1, 3, 6, 10 olur. Biriktirme döngüsü programlamanın en çok kullanılan kalıplarından biridir.",
+    "en": "total becomes 1, 3, 6, 10. This accumulator loop is one of the most used patterns in programming."
+   }
+  },
+  {
+   "id": "b-loop-times",
+   "topic": "loops",
+   "kind": "reason",
+   "code": "for (int i = 0; i < 10; i += 3) {\n    ring_bell();\n}",
+   "question": {
+    "tr": "Döngünün gövdesi kaç kez çalışır?",
+    "en": "How many times does the loop body run?"
+   },
+   "options": [
+    "9",
+    "4",
+    "3",
+    "10"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "i sırayla 0, 3, 6, 9 olur. 12, 10'dan küçük olmadığı için döngü biter. Toplam 4 tur.",
+    "en": "i takes 0, 3, 6, 9. Then 12 is not below 10 and the loop ends. That is 4 rounds."
+   }
+  },
+  {
+   "id": "b-while-half",
+   "topic": "loops",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int n = 16;\n    int steps = 0;\n    while (n > 1) {\n        n = n / 2;\n        steps++;\n    }\n    printf(\"%d\", steps);\n    return 0;\n}",
+   "options": [
+    "4",
+    "3",
+    "8",
+    "5"
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "16, 8, 4, 2, 1. Dört kez yarıya bölünür ve 1 olunca döngü durur.",
+    "en": "16, 8, 4, 2, 1. It is halved four times and the loop stops at 1."
+   }
+  },
+  {
+   "id": "b-countdown",
+   "topic": "loops",
+   "kind": "fill",
+   "code": "#include <stdio.h>\n\nint main() {\n    for (int i = 3; i > 0; ___) {\n        printf(\"%d\", i);\n    }\n    return 0;\n}",
+   "question": {
+    "tr": "Geri sayım (321) yapması için boşluğa ne gelmeli?",
+    "en": "What goes in the blank to count down (321)?"
+   },
+   "options": [
+    "i--",
+    "i -= 3",
+    "i -= 2",
+    "i /= 2"
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "i her turda bir azalmalı. i -= 2 olsaydı 31 yazardı, bir sayıyı atlardı.",
+    "en": "i must drop by one each round. With i -= 2 it would print 31 and skip a number."
+   }
+  },
+  {
+   "id": "b-odd-sum",
+   "topic": "loops",
+   "kind": "fill",
+   "code": "#include <stdio.h>\n\nint main() {\n    int total = 0;\n    for (int i = 1; i <= 9; ___) {\n        total += i;\n    }\n    printf(\"%d\", total);\n    return 0;\n}",
+   "question": {
+    "tr": "1'den 9'a kadar tek sayıları toplayıp 25 yazması için boşluğa ne gelmeli?",
+    "en": "What goes in the blank to add the odd numbers from 1 to 9 and print 25?"
+   },
+   "options": [
+    "i++",
+    "i += 2",
+    "i += 3",
+    "i *= 2"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "1'den başlayıp ikişer atlarsan yalnızca tek sayılara uğrarsın: 1 + 3 + 5 + 7 + 9 = 25.",
+    "en": "Start at 1 and hop by two and you only land on odd numbers: 1 + 3 + 5 + 7 + 9 = 25."
+   }
+  },
+  {
+   "id": "b-do-while",
+   "topic": "loops",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int tries = 0;\n    do {\n        tries++;\n    } while (tries < 0);\n    printf(\"%d\", tries);\n    return 0;\n}",
+   "old": "beginner:25",
+   "options": [
+    "1",
+    "0",
+    "2",
+    "-1"
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "do while önce yapar, sonra sorar. Koşul baştan yanlış olsa bile gövde bir kez çalışır.",
+    "en": "do while acts first and asks later. The body runs once even if the condition is false from the start."
+   }
+  },
+  {
+   "id": "b-continue",
+   "topic": "loops",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int sum = 0;\n    for (int i = 0; i < 4; i++) {\n        if (i == 2) continue;\n        sum += i;\n    }\n    printf(\"%d\", sum);\n    return 0;\n}",
+   "old": "beginner:28",
+   "options": [
+    "6",
+    "3",
+    "4",
+    "1"
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "continue o turun kalanını atlar. 2 toplanmaz: 0 + 1 + 3 = 4.",
+    "en": "continue skips the rest of that round. 2 is not added: 0 + 1 + 3 = 4."
+   }
+  },
+  {
+   "id": "b-break",
+   "topic": "loops",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int count = 0;\n    for (int i = 0; i < 5; i++) {\n        if (i == 3) break;\n        count++;\n    }\n    printf(\"%d\", count);\n    return 0;\n}",
+   "old": "beginner:29",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "break döngüyü tamamen bitirir. i 0, 1 ve 2 iken sayılır, 3'te çıkılır.",
+    "en": "break ends the loop for good. It counts for i = 0, 1, 2 and leaves at 3."
+   }
+  },
+  {
+   "id": "b-nested-count",
+   "topic": "loops",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int count = 0;\n    for (int i = 0; i < 3; i++) {\n        for (int j = 0; j < 2; j++) {\n            count++;\n        }\n    }\n    printf(\"%d\", count);\n    return 0;\n}",
+   "old": "beginner:30",
+   "options": [
+    "6",
+    "3",
+    "5",
+    "9"
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "Dış döngünün her turunda iç döngü 2 kez döner. 3 * 2 = 6.",
+    "en": "For each outer round the inner loop runs twice. 3 * 2 = 6."
+   }
+  },
+  {
+   "id": "b-infinite",
+   "topic": "loops",
+   "kind": "reason",
+   "code": "int n = 5;\nwhile (n > 0) {\n    printf(\"%d \", n);\n    n++;\n}",
+   "question": {
+    "tr": "Bu döngü neden hiç bitmez?",
+    "en": "Why does this loop never end?"
+   },
+   "options": [
     {
-      "topic": "operators",
-      "code": "#include <stdio.h>\n\nint main() {\n    int a = 5;\n    int b = 2;\n    printf(\"%d\", a / b);\n    return 0;\n}",
-      "options": [
-        "2.5",
-        "2",
-        "3",
-        "0"
-      ],
-      "answer": 1,
-      "explanation": {
-        "tr": "C dilinde her iki terim de tam sayı (int) olduğunda bölme operatörü (/) tamsayı bölmesi yapar ve ondalık kısmı atar (truncation). 5 / 2 = 2 olur.",
-        "en": "In C, integer division truncates toward zero when both operands are integers. 5 / 2 evaluates to 2."
-      }
+     "tr": "while içinde n kullanılamaz",
+     "en": "n cannot be used in while"
     },
     {
-      "topic": "operators",
-      "code": "#include <stdio.h>\n\nint main() {\n    int x = 5;\n    int y = x++;\n    printf(\"%d %d\", x, y);\n    return 0;\n}",
-      "options": [
-        "5 5",
-        "6 5",
-        "6 6",
-        "5 6"
-      ],
-      "answer": 1,
-      "explanation": {
-        "tr": "Postfix artırma (x++) operatörü önce x'in mevcut değerini (5) döner ve y'ye atar, ardından x'i 1 artırarak 6 yapar. Çıktı: 6 5.",
-        "en": "Postfix increment (x++) yields the current value (5) for assignment, then increments x to 6. Output: 6 5."
-      }
+     "tr": "n sıfırdan uzaklaşıyor",
+     "en": "n moves away from zero"
     },
     {
-      "topic": "operators",
-      "code": "#include <stdio.h>\n\nint main() {\n    int x = 5;\n    int y = ++x;\n    printf(\"%d %d\", x, y);\n    return 0;\n}",
-      "options": [
-        "6 6",
-        "6 5",
-        "5 5",
-        "5 6"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "Prefix artırma (++x) operatörü önce x'i 1 artırarak 6 yapar, ardından bu yeni değeri y'ye atar. Çıktı: 6 6.",
-        "en": "Prefix increment (++x) increments x to 6 first, then yields that updated value to y. Output: 6 6."
-      }
+     "tr": "printf n'yi sıfırlıyor",
+     "en": "printf resets n"
     },
     {
-      "topic": "variables",
-      "code": "#include <stdio.h>\n\nint main() {\n    char c = 'A';\n    printf(\"%d\", c + 1);\n    return 0;\n}",
-      "options": [
-        "B",
-        "66",
-        "A1",
-        "Hata verir"
-      ],
-      "answer": 1,
-      "explanation": {
-        "tr": "'A' karakterinin ASCII sayısal değeri 65'tir. c + 1 ifadesi tamsayı terfisi ile 66 sonucunu verir ve %d bu sayıyı 66 olarak yazdırır.",
-        "en": "The ASCII value of 'A' is 65. Integer promotion computes 65 + 1 = 66, and %d prints 66."
-      }
-    },
-    {
-      "topic": "conditions",
-      "code": "#include <stdio.h>\n\nint main() {\n    int x = -5;\n    if (x) {\n        printf(\"EVET\");\n    } else {\n        printf(\"HAYIR\");\n    }\n    return 0;\n}",
-      "options": [
-        "EVET",
-        "HAYIR",
-        "0",
-        "Hata verir"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "C dilinde yalnızca 0 değeri 'yanlış' (false) kabul edilir. Sıfır dışındaki tüm pozitif ve negatif sayılar (-5 dahil) mantıksal olarak 'doğru' (true) kabul edilir.",
-        "en": "In C, only 0 evaluates to false. Any non-zero value, including negative numbers like -5, evaluates to true."
-      }
-    },
-    {
-      "topic": "conditions",
-      "code": "#include <stdio.h>\n\nint main() {\n    int x = 0;\n    if (x = 5) {\n        printf(\"%d\", x);\n    } else {\n        printf(\"SIFIR\");\n    }\n    return 0;\n}",
-      "options": [
-        "5",
-        "0",
-        "SIFIR",
-        "Hata verir"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "if koşulunda çift eşit (==) yerine tek eşit (=) kullanılmıştır! x'e 5 atanır ve atama ifadesinin değeri 5 (sıfır dışı yani true) olduğundan if bloğu çalışır ve 5 yazdırılır.",
-        "en": "Single equals (=) is assignment, not comparison! x is assigned 5, which evaluates to 5 (true), executing the if block and printing 5."
-      }
-    },
-    {
-      "topic": "operators",
-      "code": "#include <stdio.h>\n\nint main() {\n    int a = 0;\n    int b = 5;\n    if (a && ++b) {\n        printf(\"A\");\n    }\n    printf(\"%d\", b);\n    return 0;\n}",
-      "options": [
-        "5",
-        "6",
-        "A5",
-        "A6"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "Mantıksal VE (&&) operatöründe sol taraf 0 (false) ise kısa devre (short-circuit) gerçekleşir ve sağ taraf (++b) ASLA çalıştırılmaz! Bu yüzden b 5 kalır.",
-        "en": "In logical AND (&&), if the left operand is false (0), short-circuit evaluation skips the right operand (++b). b remains 5."
-      }
-    },
-    {
-      "topic": "operators",
-      "code": "#include <stdio.h>\n\nint main() {\n    int a = 1;\n    int b = 5;\n    if (a || ++b) {\n        printf(\"%d\", b);\n    }\n    return 0;\n}",
-      "options": [
-        "5",
-        "6",
-        "1",
-        "0"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "Mantıksal VEYA (||) operatöründe sol taraf 1 (true) ise sonuç zaten doğrudur; kısa devre nedeniyle sağdaki ++b ifadesi çalıştırılmaz. b 5 olarak yazdırılır.",
-        "en": "In logical OR (||), if the left operand is true (1), the right operand is short-circuited. ++b is never executed and b prints 5."
-      }
-    },
-    {
-      "topic": "loops",
-      "code": "#include <stdio.h>\n\nint main() {\n    int i = 3;\n    while (i--) {\n        printf(\"%d\", i);\n    }\n    return 0;\n}",
-      "options": [
-        "210",
-        "321",
-        "3210",
-        "21"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "Döngü adımları: 1) i=3 testi geçer, i 2 olur, '2' basar. 2) i=2 testi geçer, i 1 olur, '1' basar. 3) i=1 testi geçer, i 0 olur, '0' basar. 4) i=0 testte false olur, döngü biter. Çıktı: 210.",
-        "en": "Tracing while(i--): condition evaluates i then decrements. Iterations print 2, then 1, then 0. Output: 210."
-      }
-    },
-    {
-      "topic": "conditions",
-      "code": "#include <stdio.h>\n\nint main() {\n    int x = 2;\n    switch (x) {\n        case 1: printf(\"1\");\n        case 2: printf(\"2\");\n        case 3: printf(\"3\");\n        default: printf(\"D\");\n    }\n    return 0;\n}",
-      "options": [
-        "23D",
-        "2",
-        "23",
-        "D"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "switch bloğunda 'break' ifadesi bulunmadığı için eşleşen case 2'den itibaren sonraki tüm case'ler ve default arka arkaya çalışır (fallthrough). Çıktı: 23D.",
-        "en": "Without break statements, switch execution falls through from matching case 2 across all subsequent cases and default: 23D."
-      }
-    },
-    {
-      "topic": "conditions",
-      "code": "#include <stdio.h>\n\nint main() {\n    int x = 5;\n    if (x > 10);\n    {\n        printf(\"CALISTI\");\n    }\n    return 0;\n}",
-      "options": [
-        "CALISTI",
-        "Hiçbir şey",
-        "Hata verir",
-        "0"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "if satırının hemen sonundaki noktalı virgül (;) if koşulunun gövdesini sonlandırır! Süslü parantezli blok bağımsız bir kod bloğu haline gelir ve her halükarda çalışarak 'CALISTI' yazar.",
-        "en": "The semicolon (;) immediately after if terminates the if statement with an empty body. The following block executes unconditionally: CALISTI."
-      }
-    },
-    {
-      "topic": "loops",
-      "code": "#include <stdio.h>\n\nint main() {\n    int i = 0;\n    for (i = 0; i < 3; i++);\n    printf(\"%d\", i);\n    return 0;\n}",
-      "options": [
-        "3",
-        "012",
-        "0",
-        "2"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "for döngüsünün başlığından hemen sonra noktalı virgül (;) olduğundan döngünün gövdesi boştur. Döngü 3 kez boş döner, i 3 olduğunda çıkar ve printf tek bir kez 3 basar.",
-        "en": "The semicolon after the for loop header creates an empty loop body. i increments until reaching 3, then printf prints 3."
-      }
-    },
-    {
-      "topic": "pointers",
-      "code": "#include <stdio.h>\n\nint main() {\n    int a = 10;\n    int *p = &a;\n    *p = 25;\n    printf(\"%d\", a);\n    return 0;\n}",
-      "options": [
-        "25",
-        "10",
-        "Adres değeri",
-        "Hata verir"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "p işaretçisi a değişkeninin bellek adresini tutar. *p = 25 işlemi (dereferencing) bu adrese 25 yazar ve doğrudan a'yı 25 yapar.",
-        "en": "Pointer p holds the address of a. Dereferencing with *p = 25 modifies variable a directly to 25."
-      }
-    },
-    {
-      "topic": "sizeof_types",
-      "code": "#include <stdio.h>\n\nint main() {\n    printf(\"%lu\", sizeof(char));\n    return 0;\n}",
-      "options": [
-        "1",
-        "2",
-        "4",
-        "Derleyiciye bağlı"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "C dil standardı tanımı gereği sizeof(char) her zaman kesin olarak 1 bayttır. C'de sizeof birimi char cinsindendir.",
-        "en": "By ISO C standard definition, sizeof(char) is always guaranteed to be exactly 1 byte."
-      }
-    },
-    {
-      "topic": "strings",
-      "code": "#include <stdio.h>\n\nint main() {\n    char s[] = \"C\";\n    printf(\"%lu\", sizeof(s));\n    return 0;\n}",
-      "options": [
-        "2",
-        "1",
-        "4",
-        "8"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "C dilinde çift tırnaklı string sabitlerinin sonuna otomatik olarak null sonlandırıcı '\\0' karakteri eklenir. Dizi 'C' ve '\\0' olmak üzere 2 bayttır.",
-        "en": "Double-quoted string literals in C are automatically null-terminated with '\\0'. The array holds 'C' and '\\0', occupying 2 bytes."
-      }
-    },
-    {
-      "topic": "strings",
-      "code": "#include <stdio.h>\n\nint main() {\n    char str[] = {'A', 'r', '\\0', 'e', 'n', 'a'};\n    printf(\"%s\", str);\n    return 0;\n}",
-      "options": [
-        "Ar",
-        "Arena",
-        "Ar\\0ena",
-        "Hata verir"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "%s belirteci ekrana yazdırırken '\\0' (null karakter) ile karşılaştığı anda durur. Bu yüzden sadece 'Ar' yazdırılır.",
-        "en": "%s stops printing upon encountering the null terminator '\\0'. Thus only 'Ar' is printed."
-      }
-    },
-    {
-      "topic": "arrays",
-      "code": "#include <stdio.h>\n\nint main() {\n    int arr[3] = {10, 20, 30};\n    printf(\"%d\", arr[1]);\n    return 0;\n}",
-      "options": [
-        "20",
-        "10",
-        "30",
-        "Hata verir"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "C dilinde diziler 0 tabanlı indekslenir. arr[0] = 10, arr[1] = 20, arr[2] = 30'dur. arr[1] 20 değerini verir.",
-        "en": "C arrays are 0-indexed. arr[0]=10, arr[1]=20, arr[2]=30. arr[1] prints 20."
-      }
-    },
-    {
-      "topic": "arrays",
-      "code": "#include <stdio.h>\n\nint main() {\n    int arr[5] = {10, 20};\n    printf(\"%d %d\", arr[1], arr[2]);\n    return 0;\n}",
-      "options": [
-        "20 0",
-        "20 20",
-        "20 ÇöpDeğer",
-        "Hata verir"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "C'de bir dizi kısmen başlatılırsa, değer atanmayan diğer tüm elemanlar otomatik olarak 0 ile doldurulur (zero-filled). arr[2] = 0 olur.",
-        "en": "In C, partially initialized arrays guarantee that all unmentioned elements are initialized to zero. arr[2] is 0."
-      }
-    },
-    {
-      "topic": "operators",
-      "code": "#include <stdio.h>\n\nint main() {\n    int x = 5;\n    x *= 2 + 3;\n    printf(\"%d\", x);\n    return 0;\n}",
-      "options": [
-        "25",
-        "13",
-        "15",
-        "10"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "Bileşik atama operatörü (x *= ...) sağdaki ifadenin tamamı hesaplandıktan sonra işletilir: x = x * (2 + 3) = 5 * 5 = 25.",
-        "en": "Compound assignment evaluates the full right-hand expression first: x = x * (2 + 3) = 5 * 5 = 25."
-      }
-    },
-    {
-      "topic": "operators",
-      "code": "#include <stdio.h>\n\nint main() {\n    int a = 17 % 5;\n    printf(\"%d\", a);\n    return 0;\n}",
-      "options": [
-        "2",
-        "3",
-        "3.4",
-        "1"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "Modül operatörü (%) tamsayı bölmesinden kalan değeri verir: 17 = 5 * 3 + 2. Kalan 2'dir.",
-        "en": "The modulo operator (%) computes the integer remainder: 17 % 5 = 2."
-      }
-    },
-    {
-      "topic": "bitwise",
-      "code": "#include <stdio.h>\n\nint main() {\n    int n = 7;\n    if (n & 1) {\n        printf(\"TEK\");\n    } else {\n        printf(\"CIFT\");\n    }\n    return 0;\n}",
-      "options": [
-        "TEK",
-        "CIFT",
-        "0",
-        "1"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "n & 1 işlemi sayının en anlamsız (en sağdaki) bitini test eder. 7 (0111) & 1 (0001) = 1 (true) olduğundan TEK yazdırılır.",
-        "en": "n & 1 tests the least significant bit. 7 is odd (binary 0111), yielding 1 (true), so TEK is printed."
-      }
-    },
-    {
-      "topic": "bitwise",
-      "code": "#include <stdio.h>\n\nint main() {\n    int a = 1;\n    printf(\"%d\", a << 3);\n    return 0;\n}",
-      "options": [
-        "8",
-        "3",
-        "1",
-        "16"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "Sola kaydırma (a << n) sayıyı 2^n ile çarpar: 1 << 3 = 1 * 2^3 = 8.",
-        "en": "Left shift (<<) multiplies by 2^n: 1 << 3 shifts 1 left by 3 bits, producing 8."
-      }
-    },
-    {
-      "topic": "bitwise",
-      "code": "#include <stdio.h>\n\nint main() {\n    int a = 4; // 0100\n    int b = 1; // 0001\n    printf(\"%d\", a | b);\n    return 0;\n}",
-      "options": [
-        "5",
-        "4",
-        "1",
-        "0"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "Bitwise OR (|) işlemi karşılıklı bitlerden en az biri 1 ise 1 üretir. 0100 | 0001 = 0101 (ondalık 5).",
-        "en": "Bitwise OR (|) yields 1 if either bit is 1. 0100 | 0001 = 0101 (decimal 5)."
-      }
-    },
-    {
-      "topic": "bitwise",
-      "code": "#include <stdio.h>\n\nint main() {\n    int a = 6; // 0110\n    int b = 3; // 0011\n    printf(\"%d\", a ^ b);\n    return 0;\n}",
-      "options": [
-        "5",
-        "2",
-        "7",
-        "0"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "Bitwise XOR (^) işlemi farklı bitler için 1, aynı bitler için 0 üretir: 0110 ^ 0011 = 0101 (ondalık 5).",
-        "en": "Bitwise XOR (^) produces 1 when bits differ and 0 when they match: 0110 ^ 0011 = 0101 (5)."
-      }
-    },
-    {
-      "topic": "operators",
-      "code": "#include <stdio.h>\n\nint main() {\n    int x = (10 > 20) ? 10 : 20;\n    printf(\"%d\", x);\n    return 0;\n}",
-      "options": [
-        "20",
-        "10",
-        "1",
-        "0"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "Ternary operatöründe (şart ? doğruysa : yanlışsa), (10 > 20) yanlış olduğundan iki nokta üst üsteden sonraki 20 değeri döner.",
-        "en": "Ternary operator evaluates condition ? if_true : if_false. 10 > 20 is false, returning 20."
-      }
-    },
-    {
-      "topic": "loops",
-      "code": "#include <stdio.h>\n\nint main() {\n    int i = 0;\n    do {\n        i++;\n    } while (i < 0);\n    printf(\"%d\", i);\n    return 0;\n}",
-      "options": [
-        "1",
-        "0",
-        "Hiçbir şey",
-        "Sonsuz döngü"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "do-while döngüsünün gövdesi koşul ne olursa olsun en az bir kez mutlaka çalışır. i 1 olur, ardından (1 < 0) yanlış olduğundan döngü biter ve 1 yazdırılır.",
-        "en": "A do-while loop always executes its body at least once before testing the condition. i increments to 1, then the loop exits."
-      }
-    },
-    {
-      "topic": "scope",
-      "code": "#include <stdio.h>\n\nint main() {\n    int x = 5;\n    {\n        int x = 10;\n    }\n    printf(\"%d\", x);\n    return 0;\n}",
-      "options": [
-        "5",
-        "10",
-        "15",
-        "Hata verir"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "Süslü parantezler {} yeni bir blok kapsamı (block scope) oluşturur. İçteki x dıştakini blok içinde gölgeler (shadowing); blok kapanınca dıştaki x (5) geçerlidir.",
-        "en": "Inner block scope shadows the outer variable only within the block. Outside, outer x (5) is unaffected."
-      }
-    },
-    {
-      "topic": "functions",
-      "code": "#include <stdio.h>\n\nvoid inc(int n) {\n    n++;\n}\n\nint main() {\n    int x = 5;\n    inc(x);\n    printf(\"%d\", x);\n    return 0;\n}",
-      "options": [
-        "5",
-        "6",
-        "0",
-        "Hata verir"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "C dilinde fonksiyon parametreleri varsayılan olarak değer ile iletilir (pass-by-value). Fonksiyon içindeki n++ yalnızca yerel kopyayı artırır, main'deki x 5 kalır.",
-        "en": "C passes arguments by value. Modifying parameter 'n' inside inc() affects only the local copy, leaving main's x unchanged at 5."
-      }
-    },
-    {
-      "topic": "loops",
-      "code": "#include <stdio.h>\n\nint main() {\n    int sum = 0;\n    for (int i = 0; i < 4; i++) {\n        if (i == 2) continue;\n        sum += i;\n    }\n    printf(\"%d\", sum);\n    return 0;\n}",
-      "options": [
-        "4",
-        "6",
-        "3",
-        "2"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "continue ifadesi o adımın kalanını atlar. i=0 (sum=0), i=1 (sum=1), i=2 (atlanır), i=3 (sum=1+3=4). Çıktı: 4.",
-        "en": "continue skips the remainder of iteration 2. Summing 0 + 1 + 3 = 4."
-      }
-    },
-    {
-      "topic": "loops",
-      "code": "#include <stdio.h>\n\nint main() {\n    int count = 0;\n    for (int i = 0; i < 5; i++) {\n        if (i == 3) break;\n        count++;\n    }\n    printf(\"%d\", count);\n    return 0;\n}",
-      "options": [
-        "3",
-        "4",
-        "5",
-        "2"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "i=3 olduğunda break döngüyü derhal sonlandırır. count i=0, 1, 2 için üç kez artarak 3 olur.",
-        "en": "When i reaches 3, break terminates the loop immediately. count is incremented for 0, 1, and 2, yielding 3."
-      }
-    },
-    {
-      "topic": "loops",
-      "code": "#include <stdio.h>\n\nint main() {\n    int count = 0;\n    for (int i = 0; i < 3; i++) {\n        for (int j = 0; j < 2; j++) {\n            count++;\n        }\n    }\n    printf(\"%d\", count);\n    return 0;\n}",
-      "options": [
-        "6",
-        "5",
-        "9",
-        "3"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "Dış döngü 3 kez, her dış adımda iç döngü 2 kez çalışır. Toplam adım sayısı 3 * 2 = 6'dır.",
-        "en": "Outer loop runs 3 times; inner loop runs 2 times per outer step: 3 * 2 = 6."
-      }
-    },
-    {
-      "topic": "variables",
-      "code": "#include <stdio.h>\n\nint main() {\n    unsigned char x = 255;\n    x = x + 1;\n    printf(\"%d\", x);\n    return 0;\n}",
-      "options": [
-        "0",
-        "256",
-        "Hata verir",
-        "-1"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "C standardına göre unsigned türlerde taşma tanımsız değildir; modülo aritmetiği ile başa döner (wrap-around). 8-bit unsigned char için 255 + 1 = 0 olur.",
-        "en": "Unsigned integer overflow is well-defined in C: arithmetic wraps modulo 2^8, so 255 + 1 wraps to 0."
-      }
-    },
-    {
-      "topic": "operators",
-      "code": "#include <stdio.h>\n\nint main() {\n    int x = 10;\n    int y = (x == 10);\n    printf(\"%d\", y);\n    return 0;\n}",
-      "options": [
-        "1",
-        "10",
-        "0",
-        "true"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "C'de karşılaştırma operatörleri (==, !=, < vb.) şart doğru olduğunda int türünde 1, yanlış olduğunda 0 üretir. y = 1 olur.",
-        "en": "In C, equality operators produce integer 1 for true and 0 for false. y becomes 1."
-      }
-    },
-    {
-      "topic": "conditions",
-      "code": "#include <stdio.h>\n\nint main() {\n    int a = 0;\n    if (!a) {\n        printf(\"SIFIR\");\n    } else {\n        printf(\"DEGIL\");\n    }\n    return 0;\n}",
-      "options": [
-        "SIFIR",
-        "DEGIL",
-        "Hata",
-        "0"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "Mantıksal DEĞİL (!) operatörü 0 değerini 1 (true) yapar. !0 doğru olduğundan if bloğu çalışır ve SIFIR yazdırılır.",
-        "en": "Logical NOT (!) inverts truth: !0 evaluates to 1 (true), printing SIFIR."
-      }
-    },
-    {
-      "topic": "operators",
-      "code": "#include <stdio.h>\n\nint main() {\n    int x = 42;\n    printf(\"%d\", !!x);\n    return 0;\n}",
-      "options": [
-        "1",
-        "42",
-        "0",
-        "Hata verir"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "Çift ünlem (!!), herhangi bir değeri kesin bir boolean 0 veya 1 değerine dönüştürmek için kullanılan yaygın bir C deyimidir. !42 = 0, !0 = 1.",
-        "en": "Double NOT (!!) normalizes any non-zero value to boolean 1. !42 is 0, and !0 is 1."
-      }
-    },
-    {
-      "topic": "variables",
-      "code": "#include <stdio.h>\n\nint main() {\n    float f = 5 / 2;\n    printf(\"%.1f\", f);\n    return 0;\n}",
-      "options": [
-        "2.0",
-        "2.5",
-        "2",
-        "3.0"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "5 ve 2 tamsayı olduğundan 5 / 2 ifadesi tamsayı bölmesiyle 2 sonucunu üretir. Bu 2 değeri daha sonra float'a çevrilerek f'ye atanır ve 2.0 basılır.",
-        "en": "5 / 2 performs integer division yielding 2 before being implicitly cast to float 2.0."
-      }
-    },
-    {
-      "topic": "variables",
-      "code": "#include <stdio.h>\n\nint main() {\n    char c = '7';\n    int val = c - '0';\n    printf(\"%d\", val);\n    return 0;\n}",
-      "options": [
-        "7",
-        "55",
-        "0",
-        "Hata verir"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "ASCII tablosunda '0'..'9' karakterleri ardışıktır. Karakter rakamdan '0' çıkarıldığında ('7' - '0' = 55 - 48 = 7) tamsayı değeri elde edilir.",
-        "en": "In ASCII, digit characters are consecutive. Subtracting '0' converts character digit '7' into integer 7."
-      }
-    },
-    {
-      "topic": "strings",
-      "code": "#include <stdio.h>\n#include <string.h>\n\nint main() {\n    char s[] = \"Arena\";\n    printf(\"%lu\", strlen(s));\n    return 0;\n}",
-      "options": [
-        "5",
-        "6",
-        "4",
-        "Hata verir"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "strlen() fonksiyonu null sonlandırıcı ('\\0') karakterini saymaz; yalnızca string içindeki karakter sayısını döner: 5.",
-        "en": "strlen() counts characters excluding the null terminator, returning 5."
-      }
-    },
-    {
-      "topic": "strings",
-      "code": "#include <stdio.h>\n\nint main() {\n    char str[] = \"ArenaC\";\n    printf(\"%c\", str[1]);\n    return 0;\n}",
-      "options": [
-        "r",
-        "A",
-        "e",
-        "n"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "str[0] = 'A', str[1] = 'r' dir. %c formatı indeks 1'deki 'r' karakterini yazdırır.",
-        "en": "str[0] is 'A', str[1] is 'r'. %c prints character 'r'."
-      }
-    },
-    {
-      "topic": "structs",
-      "code": "#include <stdio.h>\n\nstruct Point {\n    int x;\n    int y;\n};\n\nint main() {\n    struct Point p = {10, 20};\n    printf(\"%d\", p.x + p.y);\n    return 0;\n}",
-      "options": [
-        "30",
-        "10",
-        "20",
-        "Hata verir"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "p yapısının üyeleri x=10 ve y=20 olarak başlatılmıştır. Nokta (.) operatörü ile üyelere erişilir ve 10 + 20 = 30 yazdırılır.",
-        "en": "Struct members are initialized to 10 and 20. Dot operator accesses members: 10 + 20 = 30."
-      }
+     "tr": "n başta 5 olduğu için",
+     "en": "because n starts at 5"
     }
-  ],
-  "intermediate": [
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "Döngünün bitmesi için n'nin 0'a yaklaşması gerekir, burada artıyor. Döngü yazarken hep şunu sor: her turda bitişe yaklaşıyor muyum?",
+    "en": "n has to get closer to 0 for the loop to end, but here it grows. Always ask: does each round bring me closer to the exit?"
+   }
+  },
+  {
+   "id": "b-piggy",
+   "topic": "loops",
+   "kind": "fill",
+   "code": "#include <stdio.h>\n\nint main() {\n    int money = 0;\n    int days = 0;\n    while (___) {\n        money += 20;\n        days++;\n    }\n    printf(\"%d\", days);\n    return 0;\n}",
+   "question": {
+    "tr": "Kumbaraya her gün 20 lira atılıyor. 100 liraya kaç günde ulaşılacağını (5) bulmak için boşluğa ne gelmeli?",
+    "en": "You save 20 every day. What goes in the blank to find how many days it takes to reach 100 (5)?"
+   },
+   "options": [
+    "money > 100",
+    "money <= 100",
+    "money < 100",
+    "days < 100"
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "Hedefe ulaşılmadığı sürece devam edilir. <= yazılırsa 100 olduğunda da bir gün fazladan çalışır ve 6 çıkar.",
+    "en": "Keep going while the goal is not reached. With <= it would work one extra day at exactly 100 and give 6."
+   }
+  },
+  {
+   "id": "b-last-i",
+   "topic": "loops",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int i;\n    for (i = 0; i < 5; i++) {\n    }\n    printf(\"%d\", i);\n    return 0;\n}",
+   "old": "beginner:11",
+   "options": [
+    "0",
+    "6",
+    "4",
+    "5"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "Döngü ancak i < 5 yanlış olunca biter. Bu da i 5 olduğunda gerçekleşir.",
+    "en": "The loop only ends when i < 5 becomes false, and that happens when i is 5."
+   }
+  },
+  {
+   "id": "b-stars",
+   "topic": "loops",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    for (int row = 1; row <= 3; row++) {\n        for (int s = 0; s < row; s++) {\n            printf(\"*\");\n        }\n        printf(\"-\");\n    }\n    return 0;\n}",
+   "options": [
+    "***-***-***-",
+    "*-**-***-",
+    "*-*-*-",
+    "***-**-*-"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "İç döngü row kadar yıldız basar: 1, 2, sonra 3. İç döngünün sınırı dış döngüye bağlı olunca üçgen oluşur.",
+    "en": "The inner loop prints as many stars as row: 1, 2, then 3. Tying the inner limit to the outer loop makes a triangle."
+   }
+  },
+  {
+   "id": "b-logic-min",
+   "topic": "logic",
+   "kind": "reason",
+   "code": "int best = prices[0];\nfor (int i = 1; i < n; i++) {\n    if (prices[i] < best) {\n        best = prices[i];\n    }\n}",
+   "question": {
+    "tr": "Döngü bittiğinde best neyi tutar?",
+    "en": "What does best hold when the loop ends?"
+   },
+   "options": [
     {
-      "topic": "pointers",
-      "code": "#include <stdio.h>\n\nint main() {\n    int arr[] = {10, 20, 30};\n    int *p = arr;\n    int val = *p++;\n    printf(\"%d %d\", val, *p);\n    return 0;\n}",
-      "options": [
-        "10 20",
-        "11 20",
-        "10 10",
-        "20 20"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "Postfix ++ operatörünün önceliği * operatöründen yüksektir. *p++ ifadesinde önce p'nin mevcut adresindeki değer (10) okunur ve val'e verilir, ardından p bir sonraki elemana (20) ilerletilir. Çıktı: 10 20.",
-        "en": "Postfix ++ has higher precedence than *. In *p++, the current value at p (10) is assigned to val first, then p is incremented to point to 20. Output: 10 20."
-      }
+     "tr": "En yüksek fiyatı",
+     "en": "The highest price"
     },
     {
-      "topic": "pointers",
-      "code": "#include <stdio.h>\n\nint main() {\n    int arr[] = {10, 20, 30};\n    int *p = arr;\n    (*p)++;\n    printf(\"%d %d\", arr[0], arr[1]);\n    return 0;\n}",
-      "options": [
-        "11 20",
-        "10 20",
-        "10 21",
-        "Tanımsız"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "Parantez (*p) işaretçinin gösterdiği konuma (arr[0]) erişir. Ardından ++ bu değeri 1 artırarak 10'dan 11 yapar. İşaretçinin kendisi ilerlemez. Çıktı: 11 20.",
-        "en": "Parentheses (*p) dereference p first (arr[0] = 10). The ++ then increments that value to 11. Pointer p itself does not move. Output: 11 20."
-      }
+     "tr": "En düşük fiyatı",
+     "en": "The lowest price"
     },
     {
-      "topic": "pointers",
-      "code": "#include <stdio.h>\n\nint main() {\n    int arr[] = {10, 20, 30};\n    int *p = arr;\n    int val = *++p;\n    printf(\"%d %d\", val, *p);\n    return 0;\n}",
-      "options": [
-        "20 20",
-        "10 20",
-        "11 20",
-        "10 10"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "Prefix ++p önce işaretçiyi bir sonraki elemana (&arr[1]) ilerletir, ardından * operatörü ile bu yeni konumdaki değer (20) okunur. Çıktı: 20 20.",
-        "en": "Prefix ++p advances the pointer to &arr[1] first, then dereferences it, producing 20 for val. Output: 20 20."
-      }
+     "tr": "Fiyatların toplamını",
+     "en": "The sum of prices"
     },
     {
-      "topic": "pointer_arithmetic",
-      "code": "#include <stdio.h>\n\nint main() {\n    int arr[5] = {1, 2, 3, 4, 5};\n    int *p1 = &arr[4];\n    int *p2 = &arr[1];\n    printf(\"%td\", p1 - p2);\n    return 0;\n}",
-      "options": [
-        "3",
-        "12",
-        "4",
-        "Tanımsız"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "C'de aynı diziyi gösteren iki işaretçinin farkı (p1 - p2), aradaki bayt farkını DEĞİL, aradaki eleman sayısını (ptrdiff_t) verir: 4 - 1 = 3.",
-        "en": "Subtracting two pointers to the same array yields the number of elements between them (ptrdiff_t), not the byte difference. 4 - 1 = 3."
-      }
-    },
-    {
-      "topic": "arrays",
-      "code": "#include <stdio.h>\n\nint main() {\n    int arr[] = {10, 20, 30, 40};\n    printf(\"%d\", 2[arr]);\n    return 0;\n}",
-      "options": [
-        "30",
-        "20",
-        "Sözdizimi hatası",
-        "Tanımsız"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "C standardına göre arr[i] ifadesi *(arr + i) demektir. Toplama değişmeli (commutative) olduğundan *(i + arr) yani i[arr] ifadesi tamamen geçerlidir: 2[arr] == arr[2] == 30.",
-        "en": "In C, arr[i] translates to *(arr + i). Since addition is commutative, *(i + arr) can be written as i[arr]. 2[arr] equals arr[2] = 30."
-      }
-    },
-    {
-      "topic": "pointers",
-      "code": "#include <stdio.h>\n\nint main() {\n    int arr[] = {10, 20, 30, 40, 50};\n    int *p = &arr[3];\n    printf(\"%d\", p[-2]);\n    return 0;\n}",
-      "options": [
-        "20",
-        "40",
-        "10",
-        "Tanımsız Davranış"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "p[-2] ifadesi *(p - 2) olarak derlenir. p arr[3]'ü (40) gösterdiğinden, 2 geriye gidilerek arr[1] yani 20 elde edilir.",
-        "en": "p[-2] evaluates to *(p - 2). Since p points to arr[3] (40), stepping back 2 elements accesses arr[1] (20)."
-      }
-    },
-    {
-      "topic": "arrays",
-      "code": "#include <stdio.h>\n\nvoid printSize(int arr[]) {\n    printf(\"%lu\", sizeof(arr));\n}\n\nint main() {\n    int myArr[10];\n    printSize(myArr);\n    return 0;\n}",
-      "options": [
-        "Pointer boyutu (genellikle 4 veya 8)",
-        "40",
-        "10",
-        "Derleme hatası"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "Fonksiyon başlığındaki dizi bildirimi (int arr[]) işaretçiye (int *arr) dönüşür (array decay). sizeof(arr) fonksiyon içinde dizinin değil işaretçinin boyutunu verir.",
-        "en": "Array parameters decay to pointers in function signatures. sizeof(arr) yields the pointer size (4 or 8 bytes), not the original array size."
-      }
-    },
-    {
-      "topic": "strings",
-      "code": "#include <stdio.h>\n#include <string.h>\n\nint main() {\n    char s[] = \"Arena\";\n    printf(\"%lu %lu\", strlen(s), sizeof(s));\n    return 0;\n}",
-      "options": [
-        "5 6",
-        "5 5",
-        "6 6",
-        "6 5"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "strlen() null karakter hariç karakter sayısını (5) verir. sizeof() ise bellekte ayrılan toplam bayt boyutunu ('\\0' dahil 6 bayt) verir. Çıktı: 5 6.",
-        "en": "strlen counts characters up to '\\0' (5), whereas sizeof returns total array bytes including '\\0' (6). Output: 5 6."
-      }
-    },
-    {
-      "topic": "strings",
-      "code": "#include <stdio.h>\n\nint main() {\n    char *s = \"Arena\" \"C\";\n    printf(\"%s\", s);\n    return 0;\n}",
-      "options": [
-        "ArenaC",
-        "Arena",
-        "C",
-        "Sözdizimi hatası"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "C dilinde aralarında sadece boşluk bulunan string sabitleri (adjacent string literals) derleme aşamasında otomatik olarak birleştirilir. Çıktı: ArenaC.",
-        "en": "Adjacent string literals in C are automatically concatenated by the compiler into a single literal. Output: ArenaC."
-      }
-    },
-    {
-      "topic": "sizeof_types",
-      "code": "#include <stdio.h>\n\nint main() {\n    printf(\"%d\", sizeof('A') == sizeof(char));\n    return 0;\n}",
-      "options": [
-        "0",
-        "1",
-        "Derleme hatası",
-        "Tanımsız"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "C dilinde 'A' gibi karakter sabitlerinin türü 'int'tir (genellikle 4 bayt), char DEĞİLDİR! sizeof('A') == sizeof(char) ifadesi 4 == 1 yanlış (0) üretir. (C++'ta char'dır ve 1 üretir).",
-        "en": "In C, character constants like 'A' have type 'int', not 'char'! sizeof('A') is sizeof(int), which is greater than sizeof(char). The comparison yields 0."
-      }
-    },
-    {
-      "topic": "bitwise",
-      "code": "#include <stdio.h>\n\nint main() {\n    int x = 2; // binary: 0010\n    if (x & 1 == 0) {\n        printf(\"CIFT\");\n    } else {\n        printf(\"TEK\");\n    }\n    return 0;\n}",
-      "options": [
-        "TEK",
-        "CIFT",
-        "0",
-        "Derleme hatası"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "C'de '==' operatörünün önceliği bitwise '&' operatöründen daha yüksektir! İfade x & (1 == 0) olarak çalışır: 1 == 0 (0) olur, ardından 2 & 0 = 0 (false) üretir ve else dalı TEK basar!",
-        "en": "In C, '==' has higher precedence than '&'! The expression is evaluated as x & (1 == 0). 2 & 0 yields 0 (false), executing the else branch: TEK."
-      }
-    },
-    {
-      "topic": "bitwise",
-      "code": "#include <stdio.h>\n\nint main() {\n    int x = 1 << 2 + 1;\n    printf(\"%d\", x);\n    return 0;\n}",
-      "options": [
-        "8",
-        "5",
-        "4",
-        "3"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "Toplama (+) operatörünün önceliği bit kaydırmadan (<<) daha yüksektir! İfade 1 << (2 + 1) = 1 << 3 = 8 olarak hesaplanır.",
-        "en": "Addition (+) has higher precedence than bit shift (<<)! 1 << 2 + 1 evaluates as 1 << (2 + 1) = 1 << 3 = 8."
-      }
-    },
-    {
-      "topic": "sizeof_types",
-      "code": "#include <stdio.h>\n\nint main() {\n    int a = -1;\n    unsigned int b = 1;\n    if (a < b) {\n        printf(\"KUCUK\");\n    } else {\n        printf(\"BUYUK\");\n    }\n    return 0;\n}",
-      "options": [
-        "BUYUK",
-        "KUCUK",
-        "-1",
-        "Derleme hatası"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "signed int ve unsigned int karşılaştırıldığında signed olan terfi ettirilir. -1 işaretsiz türe dönüşünce UINT_MAX (4294967295) olur. 4294967295 < 1 yanlış olduğundan BUYUK yazdırılır!",
-        "en": "When comparing signed and unsigned ints, -1 is converted to unsigned int (UINT_MAX, ~4.29 billion). Since UINT_MAX > 1, BUYUK is printed."
-      }
-    },
-    {
-      "topic": "conditions",
-      "code": "#include <stdio.h>\n\nint main() {\n    float x = 0.1f;\n    if (x == 0.1) {\n        printf(\"ESIT\");\n    } else {\n        printf(\"FARKLI\");\n    }\n    return 0;\n}",
-      "options": [
-        "FARKLI",
-        "ESIT",
-        "0.1",
-        "Derleme hatası"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "0.1 sabiti double türündedir. IEEE-754 ikilik taban yuvarlama farkı nedeniyle 32-bit float (0.1f) ile 64-bit double (0.1) tam olarak eşit değildir. Çıktı: FARKLI.",
-        "en": "The literal 0.1 has type double. Due to IEEE-754 precision limits, (double)0.1f does not equal 0.1 exactly, printing FARKLI."
-      }
-    },
-    {
-      "topic": "preprocessor",
-      "code": "#include <stdio.h>\n#define SQUARE(x) x * x\n\nint main() {\n    int res = SQUARE(2 + 3);\n    printf(\"%d\", res);\n    return 0;\n}",
-      "options": [
-        "11",
-        "25",
-        "13",
-        "10"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "Önişlemci makroları parantezsiz kopyalar: SQUARE(2 + 3) -> 2 + 3 * 2 + 3 = 2 + 6 + 3 = 11.",
-        "en": "Macro arguments expand textually without parentheses: 2 + 3 * 2 + 3 = 2 + 6 + 3 = 11."
-      }
-    },
-    {
-      "topic": "preprocessor",
-      "code": "#include <stdio.h>\n\n#define MAX(a, b) ((a) > (b) ? (a) : (b))\n\nint main() {\n    int x = 5, y = 3;\n    int m = MAX(x++, y);\n    printf(\"%d %d\", m, x);\n    return 0;\n}",
-      "options": [
-        "6 7",
-        "5 6",
-        "6 6",
-        "5 7"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "MAX(x++, y) ifadesinde x++ iki kez genişler: ((x++) > (y) ? (x++) : (y)). Karşılaştırmada x 6 olur; doğru dal seçilince x++ tekrar çalışır, m 6 olur ve x 7 olur! Çıktı: 6 7.",
-        "en": "In MAX(x++, y), x++ is evaluated twice: once in the condition (making x 6) and once in the selected true branch, returning 6 for m and incrementing x to 7."
-      }
-    },
-    {
-      "topic": "preprocessor",
-      "code": "#include <stdio.h>\n\n#define PTR_D int*\ntypedef int* ptr_t;\n\nint main() {\n    PTR_D a, b;\n    ptr_t c, d;\n    printf(\"%d %d\", sizeof(b) == sizeof(int*), sizeof(d) == sizeof(int*));\n    return 0;\n}",
-      "options": [
-        "0 1",
-        "1 1",
-        "0 0",
-        "1 0"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "PTR_D a, b; ifadesi int* a, b; haline gelir; a işaretçi, b ise int olur (0). typedef ile tanımlanan d ise gerçek bir işaretçidir (1). Çıktı: 0 1.",
-        "en": "The macro expands to 'int* a, b;' where 'b' is plain int (0). typedef creates a real type alias, making 'd' a pointer (1). Output: 0 1."
-      }
-    },
-    {
-      "topic": "operators",
-      "code": "#include <stdio.h>\n\nint main() {\n    int a = 1;\n    int b = sizeof(a++);\n    printf(\"%d\", a);\n    return 0;\n}",
-      "options": [
-        "1",
-        "2",
-        "4",
-        "Tanımsız"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "sizeof derleme zamanında tip hesabı yapar ve parantez içindeki ifadelerin yan etkilerini çalışma anında ASLA çalıştırmaz (unevaluated operand). a++ çalışmaz, a 1 kalır.",
-        "en": "sizeof operands are unevaluated at runtime. a++ is never executed, leaving a at 1."
-      }
-    },
-    {
-      "topic": "scope",
-      "code": "#include <stdio.h>\n\nvoid counter() {\n    static int c = 0;\n    c++;\n    printf(\"%d \", c);\n}\n\nint main() {\n    counter();\n    counter();\n    counter();\n    return 0;\n}",
-      "options": [
-        "1 2 3 ",
-        "1 1 1 ",
-        "0 1 2 ",
-        "3 2 1 "
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "static yerel değişkenler yalnızca bir kez başlatılır ve fonksiyon çağrıları arasında değerlerini korurlar. Çıktı: 1 2 3 .",
-        "en": "static local variables are initialized once and preserve their state between calls. Output: 1 2 3 ."
-      }
-    },
-    {
-      "topic": "variables",
-      "code": "#include <stdio.h>\n\nint main() {\n    int a = 5, b = 20;\n    const int *p = &a;\n    p = &b;\n    printf(\"%d\", *p);\n    return 0;\n}",
-      "options": [
-        "20",
-        "5",
-        "Derleme hatası",
-        "Tanımsız"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "const int *p sabit bir tamsayıya işaretçidir. *p üzerinden değer değiştirilemez, ancak p işaretçisinin gösterdiği adres (p = &b) serbestçe değiştirilebilir. Çıktı: 20.",
-        "en": "const int *p is a pointer to const int. The pointed-to value cannot be modified through p, but p itself can be reassigned: 20."
-      }
-    },
-    {
-      "topic": "functions",
-      "code": "#include <stdio.h>\n\nint add(int a, int b) {\n    return a + b;\n}\n\nint main() {\n    int (*fp)(int, int) = add;\n    printf(\"%d\", fp(5, 7));\n    return 0;\n}",
-      "options": [
-        "12",
-        "Adres değeri",
-        "Derleme hatası",
-        "Tanımsız"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "fp iki tamsayı alıp tamsayı dönen bir fonksiyon işaretçisidir (function pointer). fp(5, 7) add(5, 7) yi çağırır ve 12 basar.",
-        "en": "fp is a function pointer pointing to add. fp(5, 7) invokes add(5, 7), returning 12."
-      }
-    },
-    {
-      "topic": "pointers",
-      "code": "#include <stdio.h>\n\nvoid swap(int *x, int *y) {\n    int temp = *x;\n    *x = *y;\n    *y = temp;\n}\n\nint main() {\n    int a = 10, b = 20;\n    swap(&a, &b);\n    printf(\"%d %d\", a, b);\n    return 0;\n}",
-      "options": [
-        "20 10",
-        "10 20",
-        "10 10",
-        "20 20"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "swap fonksiyonuna adresler (&a, &b) iletildiği için fonksiyon çağrılan yerdeki bellek hücrelerini doğrudan değiştirir. Çıktı: 20 10.",
-        "en": "Addresses &a and &b are passed to swap, modifying caller memory via pointers. Output: 20 10."
-      }
-    },
-    {
-      "topic": "arrays",
-      "code": "#include <stdio.h>\n\nint main() {\n    int matrix[2][3] = {{1, 2, 3}, {4, 5, 6}};\n    printf(\"%d\", *(*(matrix + 1) + 2));\n    return 0;\n}",
-      "options": [
-        "6",
-        "5",
-        "4",
-        "3"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "matrix + 1 ikinci satırı {4, 5, 6} gösterir. *(matrix + 1) satırın başlangıç adresidir, + 2 eklenip dereference edildiğinde matrix[1][2] = 6 elde edilir.",
-        "en": "matrix + 1 points to row 1. Adding 2 advances to column 2 (element 6). Dereferencing yields 6."
-      }
-    },
-    {
-      "topic": "structs",
-      "code": "#include <stdio.h>\n\nstruct Node {\n    int data;\n    struct Node *next;\n};\n\nint main() {\n    struct Node b = {20, NULL};\n    struct Node a = {10, &b};\n    printf(\"%d\", a.next->data);\n    return 0;\n}",
-      "options": [
-        "20",
-        "10",
-        "Adres",
-        "Hata verir"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "a.next b'nin adresini tutar. Ok operatörü (->) işaretçiyi dereference edip data üyesine erişir: 20.",
-        "en": "a.next points to b. Arrow operator (->) dereferences the pointer to access member data: 20."
-      }
-    },
-    {
-      "topic": "structs",
-      "code": "#include <stdio.h>\n\nunion Data {\n    int i;\n    char c;\n};\n\nint main() {\n    union Data d;\n    d.i = 65;\n    printf(\"%c\", d.c);\n    return 0;\n}",
-      "options": [
-        "A",
-        "65",
-        "Tanımsız",
-        "Hata verir"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "union üyeleri aynı bellek alanını paylaşır. d.i = 65 yazıldığında bellekteki ilk bayt 65 (ASCII 'A') olur. d.c okunduğunda 'A' basılır.",
-        "en": "Union members share memory. Setting d.i = 65 writes ASCII 65 ('A') into the shared byte, printing 'A'."
-      }
-    },
-    {
-      "topic": "variables",
-      "code": "#include <stdio.h>\n\nenum Color { RED, GREEN = 5, BLUE };\n\nint main() {\n    printf(\"%d %d\", RED, BLUE);\n    return 0;\n}",
-      "options": [
-        "0 6",
-        "0 2",
-        "1 6",
-        "0 5"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "enum değerleri belirtilmediğinde 0'dan başlar (RED = 0). GREEN 5 yapıldığında sonraki elemanlar birer artarak devam eder (BLUE = 6). Çıktı: 0 6.",
-        "en": "Enum values start at 0 by default (RED = 0). Subsequent unassigned values increment from the previous (GREEN = 5, so BLUE = 6)."
-      }
-    },
-    {
-      "topic": "bitwise",
-      "code": "#include <stdio.h>\n\nint main() {\n    int n = 16;\n    if ((n & (n - 1)) == 0) {\n        printf(\"EVET\");\n    } else {\n        printf(\"HAYIR\");\n    }\n    return 0;\n}",
-      "options": [
-        "EVET",
-        "HAYIR",
-        "0",
-        "Hata verir"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "(n & (n - 1)) == 0 ifadesi bir sayının 2'nin kuvveti olup olmadığını kontrol eden klasik C bitwise deyimidir. 16 (10000) & 15 (01111) = 0 olduğundan EVET basılır.",
-        "en": "(n & (n - 1)) == 0 tests if n is a power of 2. 16 & 15 is 0, so EVET is printed."
-      }
-    },
-    {
-      "topic": "bitwise",
-      "code": "#include <stdio.h>\n\nint main() {\n    int x = 0;\n    printf(\"%d\", ~x);\n    return 0;\n}",
-      "options": [
-        "-1",
-        "0",
-        "1",
-        "255"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "Bitwise NOT (~) operatörü tüm bitleri 1 yapar. İkiye tümleyen (two's complement) tamsayı sisteminde tüm bitleri 1 olan sayı kesin olarak -1'dir.",
-        "en": "Bitwise NOT (~) flips all bits. In two's complement representation, all bits set to 1 represents -1."
-      }
-    },
-    {
-      "topic": "structs",
-      "code": "#include <stdio.h>\n\nstruct Point {\n    int x;\n    int y;\n    int z;\n};\n\nint main() {\n    struct Point p = { .y = 20 };\n    printf(\"%d %d %d\", p.x, p.y, p.z);\n    return 0;\n}",
-      "options": [
-        "0 20 0",
-        "Tanımsız / Çöp değerler",
-        "20 0 0",
-        "Derleme hatası"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "C99 ve sonrasında belirlenmiş başlatıcı (designated initializer) ile kısmen başlatılan yapılarda, açıkça yazılmayan tüm diğer üyeler kesin olarak SIFIR ile doldurulur. Çıktı: 0 20 0.",
-        "en": "In C99+, unmentioned members in designated initializers are guaranteed to be zero-filled: 0 20 0."
-      }
-    },
-    {
-      "topic": "functions",
-      "code": "#include <stdio.h>\n\nvoid solve(int n) {\n    if (n == 0) return;\n    solve(n - 1);\n    printf(\"%d\", n);\n}\n\nint main() {\n    solve(3);\n    return 0;\n}",
-      "options": [
-        "123",
-        "321",
-        "3",
-        "0123"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "printf özyinelemeli çağrıdan sonra yer alır (backtracking/post-order). En derin çağrı (n=1) ilk yazdırılır, sonra 2, sonra 3: 123.",
-        "en": "printf executes after recursive unwinding. Deepest frame (n=1) prints first, producing 123."
-      }
-    },
-    {
-      "topic": "operators",
-      "code": "#include <stdio.h>\n\nint main() {\n    int a = (1, 2, 3);\n    printf(\"%d\", a);\n    return 0;\n}",
-      "options": [
-        "3",
-        "1",
-        "2",
-        "6"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "Virgül operatörü soldan sağa çalışır ve en sağdaki ifadenin değerini döner: a = 3.",
-        "en": "The comma operator evaluates operands left to right and returns the value of the rightmost expression: 3."
-      }
-    },
-    {
-      "topic": "loops",
-      "code": "#include <stdio.h>\n\nint main() {\n    int i, j;\n    for (i = 0, j = 0; i < 3; i++, j += 2);\n    printf(\"%d %d\", i, j);\n    return 0;\n}",
-      "options": [
-        "3 6",
-        "2 4",
-        "3 4",
-        "0 0"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "for başlığındaki noktalı virgül yüzünden döngü gövdesi boştur. i 3 olduğunda döngüden çıkılır ve j 6 olur. Çıktı: 3 6.",
-        "en": "The semicolon creates an empty loop body. Loop terminates when i reaches 3 with j = 6. Output: 3 6."
-      }
-    },
-    {
-      "topic": "pointers",
-      "code": "#include <stdio.h>\n\nint main() {\n    int a = 42;\n    int *p = &a;\n    int **pp = &p;\n    printf(\"%d\", **pp);\n    return 0;\n}",
-      "options": [
-        "42",
-        "Adres değeri",
-        "Derleme hatası",
-        "Tanımsız"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "pp çift işaretçidir (pointer to pointer). *pp p işaretçisine, **pp ise a'nın değerine (42) ulaşır.",
-        "en": "pp is a double pointer. Dereferencing twice (**pp) retrieves the integer value 42."
-      }
-    },
-    {
-      "topic": "pointers",
-      "code": "#include <stdio.h>\n\nint main() {\n    int x = 100;\n    void *vp = &x;\n    printf(\"%d\", *(int*)vp);\n    return 0;\n}",
-      "options": [
-        "100",
-        "Adres",
-        "Derleme hatası",
-        "Tanımsız"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "void* türü doğrudan dereference edilemez; ancak (int*) türüne dönüştürüldükten (cast) sonra tamsayı değeri 100 okunabilir.",
-        "en": "void* cannot be directly dereferenced. Casting to (int*) allows dereferencing to read 100."
-      }
-    },
-    {
-      "topic": "pointers",
-      "code": "#include <stdio.h>\n\nint main() {\n    int *p = NULL;\n    if (!p) {\n        printf(\"NULL\");\n    } else {\n        printf(\"VALID\");\n    }\n    return 0;\n}",
-      "options": [
-        "NULL",
-        "VALID",
-        "Çökme (Crash)",
-        "Hata"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "C'de NULL işaretçi mantıksal olarak 0 (false) değerindedir. !p ifadesi doğru (1) olur ve NULL basılır.",
-        "en": "A NULL pointer evaluates to false (0). The logical NOT !p evaluates to true (1), printing NULL."
-      }
-    },
-    {
-      "topic": "operators",
-      "code": "#include <stdio.h>\n\nint main() {\n    int x = -7;\n    int y = 3;\n    printf(\"%d\", x % y);\n    return 0;\n}",
-      "options": [
-        "-1",
-        "2",
-        "1",
-        "-2"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "C99 standardına göre tamsayı bölmesi sıfıra doğru yuvarlanır ve modül (%) kalanı daima bölünenin (sol terim) işaretini taşır. -7 % 3 = -1.",
-        "en": "In C99+, integer division truncates toward zero and the remainder takes the sign of the dividend: -7 % 3 = -1."
-      }
-    },
-    {
-      "topic": "pointers",
-      "code": "#include <stdio.h>\n\nint main() {\n    char s[] = \"C-Language\";\n    char *p = s;\n    while (*p != '-') {\n        p++;\n    }\n    printf(\"%td\", p - s);\n    return 0;\n}",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "Hata verir"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "s[0] 'C', s[1] '-' dir. p '-' karakterini gösterdiğinde p - s farkı indeks 1 - 0 = 1 verir.",
-        "en": "Index 0 is 'C' and index 1 is '-'. The pointer difference p - s yields index 1."
-      }
-    },
-    {
-      "topic": "operators",
-      "code": "#include <stdio.h>\n\nint main() {\n    int a = 10, b = 20, c = 30;\n    int x = (a > b) ? a : (b > c) ? b : c;\n    printf(\"%d\", x);\n    return 0;\n}",
-      "options": [
-        "30",
-        "20",
-        "10",
-        "1"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "İç içe ternary operatörleri sağdan sola ilişkilendirilir. (10 > 20) yanlış olduğundan sağdaki (20 > 30 ? 20 : 30) çalışır ve 30 döner.",
-        "en": "Chained ternary operators associate right-to-left. 10 > 20 is false, evaluating (20 > 30 ? 20 : 30) = 30."
-      }
-    },
-    {
-      "topic": "operators",
-      "code": "#include <stdio.h>\n\nint main() {\n    int n = printf(\"%d\", printf(\"C\"));\n    return 0;\n}",
-      "options": [
-        "C1",
-        "C",
-        "11",
-        "C2"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "printf() ekrana yazdırdığı karakter sayısını döndürür. İçteki printf(\"C\") 'C' yazar ve 1 döner. Dıştaki printf bu 1'i yazar: C1.",
-        "en": "printf returns the number of characters printed. Inner printf(\"C\") prints 'C' and returns 1. Outer printf prints 1: C1."
-      }
-    },
-    {
-      "topic": "strings",
-      "code": "#include <stdio.h>\n\nint main() {\n    char a[] = \"hello\";\n    char b[] = \"hello\";\n    printf(\"%d\", a == b);\n    return 0;\n}",
-      "options": [
-        "0",
-        "1",
-        "Derleme hatası",
-        "Tanımsız"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "'==' operatörü string içeriklerini DEĞİL, dizilerin bellek adreslerini karşılaştırır. a ve b stack'te ayrı diziler olduğundan adresleri farklıdır (0).",
-        "en": "'==' compares array memory addresses, not their contents. Since a and b are separate stack arrays, a == b is 0 (false)."
-      }
+     "tr": "Son fiyatı",
+     "en": "The last price"
     }
-  ],
-  "advanced": [
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "Daha küçük bir fiyat görüldükçe best güncellenir. Pazarda tezgâh tezgâh gezip en ucuzu aklında tutmak gibi.",
+    "en": "best is updated whenever a smaller price shows up, like walking a market and remembering the cheapest stall."
+   }
+  },
+  {
+   "id": "b-logic-counter",
+   "topic": "logic",
+   "kind": "reason",
+   "code": "int total = 0;\nfor (int i = 0; i < n; i++) {\n    if (grades[i] >= 50) {\n        total++;\n    }\n}",
+   "question": {
+    "tr": "total neyi hesaplar?",
+    "en": "What does total compute?"
+   },
+   "options": [
     {
-      "topic": "pointers",
-      "code": "#include <stdio.h>\n\nint main() {\n    int arr[5] = {10, 20, 30, 40, 50};\n    int *p1 = (int*)(&arr + 1);\n    printf(\"%d\", *(p1 - 1));\n    return 0;\n}",
-      "options": [
-        "50",
-        "10",
-        "Tanımsız Davranış",
-        "Derleme hatası"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "&arr tüm diziye işaret eden bir işaretçidir (int (*)[5]). (&arr + 1) tüm diziyi (5 int = 20 bayt) aşar. (int*) dönüşümünden sonra 1 çıkarıldığında son eleman olan arr[4]'e (50) geri döner.",
-        "en": "&arr is a pointer to the entire array of 5 ints. (&arr + 1) skips the whole array. Subtracting 1 from (p1 - 1) points back to the last element arr[4] (50)."
-      }
+     "tr": "En yüksek notu",
+     "en": "The highest grade"
     },
     {
-      "topic": "strings",
-      "code": "#include <stdio.h>\n\nint main() {\n    char *s = \"Merhaba\";\n    s[0] = 'm';\n    printf(\"%s\", s);\n    return 0;\n}",
-      "options": [
-        "Tanımsız Davranış / Çökme (Segmentation Fault)",
-        "merhaba",
-        "Merhaba",
-        "Derleme hatası"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "String sabitleri (\"Merhaba\") salt okunur bellek alanında (.rodata) saklanır. char* işaretçisi üzerinden bu alanı değiştirmeye çalışmak Tanımsız Davranıştır ve çökmeye (SIGSEGV) yol açar.",
-        "en": "String literals are stored in read-only memory (.rodata). Modifying a string literal via pointer invokes Undefined Behavior (usually Segmentation Fault)."
-      }
+     "tr": "Geçen öğrenci sayısını",
+     "en": "How many students passed"
     },
     {
-      "topic": "structs",
-      "code": "#include <stdio.h>\n\nstruct S {\n    char a;\n    int b;\n    char c;\n};\n\nint main() {\n    printf(\"%lu\", sizeof(struct S));\n    return 0;\n}",
-      "options": [
-        "12 (veya hizalamaya göre 6'dan büyük)",
-        "6",
-        "8",
-        "16"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "Derleyici donanım erişim hızını optimize etmek için bayt hizalaması (padding) yapar. int üyesinin 4 baytlık sınıra yerleşmesi için a'dan sonra 3 bayt, c'den sonra 3 bayt dolgu eklenir: 1 + 3 + 4 + 1 + 3 = 12 bayt.",
-        "en": "Data structure padding aligns members to memory word boundaries. Padding bytes are inserted after char 'a' (3 bytes) and 'c' (3 bytes), totaling 12 bytes."
-      }
+     "tr": "Geçenlerin not ortalamasını",
+     "en": "The average of passing grades"
     },
     {
-      "topic": "arrays",
-      "code": "#include <stdio.h>\n\nint main() {\n    int a[2][2] = { (1, 2), (3, 4) };\n    printf(\"%d %d\", a[0][0], a[0][1]);\n    return 0;\n}",
-      "options": [
-        "2 4",
-        "1 2",
-        "1 3",
-        "Derleme hatası"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "Parantezler (1, 2) ve (3, 4) virgül operatörlü ifadelerdir! (1, 2) 2 değerini, (3, 4) ise 4 değerini döner. Dizi {2, 4} ile başlatılmış gibi olur; a[0][0] = 2 ve a[0][1] = 4 olur.",
-        "en": "(1, 2) and (3, 4) are comma expressions in parentheses, evaluating to 2 and 4. The array is initialized as {2, 4}, setting a[0][0]=2 and a[0][1]=4."
-      }
-    },
-    {
-      "topic": "pointers",
-      "code": "#include <stdio.h>\n\nint main() {\n    int a[2][2] = {{1, 2}, {3, 4}};\n    int (*p)[2] = a;\n    printf(\"%d\", *(*(p + 1) + 0));\n    return 0;\n}",
-      "options": [
-        "3",
-        "1",
-        "2",
-        "4"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "p 2 elemanlı int dizisine bir işaretçidir (int (*)[2]). p + 1 bir tam satır (2 int) ileri atlayarak ikinci satırı ({3, 4}) gösterir. Dereference edildiğinde 3 elde edilir.",
-        "en": "p is a pointer to an array of 2 ints. p + 1 skips an entire row to point to {3, 4}. Dereferencing yields 3."
-      }
-    },
-    {
-      "topic": "pointers",
-      "code": "#include <stdio.h>\n\nint main() {\n    char *c[] = {\"ARENA\", \"C\", \"PRO\"};\n    char **cp[] = {c + 2, c + 1, c};\n    char ***cpp = cp;\n    printf(\"%s\", **++cpp);\n    return 0;\n}",
-      "options": [
-        "C",
-        "ARENA",
-        "PRO",
-        "Hata verir"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "++cpp işaretçiyi cp[1]'e ilerletir. cp[1] c + 1'i tutar (*++cpp = c + 1). İkinci dereference (**++cpp) c[1] string'i olan \"C\" yi verir.",
-        "en": "++cpp points to cp[1] (which stores c + 1). Dereferencing twice accesses c[1], printing \"C\"."
-      }
-    },
-    {
-      "topic": "preprocessor",
-      "code": "#include <stdio.h>\n#define STR(x) #x\n\nint main() {\n    printf(\"%s\", STR(ArenaC));\n    return 0;\n}",
-      "options": [
-        "ArenaC",
-        "x",
-        "\"ArenaC\"",
-        "Derleme hatası"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "# önişlemci operatörü (stringizing) parametreyi doğrudan çift tırnaklı bir string sabitine dönüştürür. STR(ArenaC) -> \"ArenaC\" olur.",
-        "en": "The stringizing operator (#) turns the macro argument into a string literal. STR(ArenaC) expands to \"ArenaC\"."
-      }
-    },
-    {
-      "topic": "preprocessor",
-      "code": "#include <stdio.h>\n#define CONCAT(a, b) a ## b\n\nint main() {\n    int xy = 100;\n    printf(\"%d\", CONCAT(x, y));\n    return 0;\n}",
-      "options": [
-        "100",
-        "xy",
-        "Derleme hatası",
-        "0"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "## operatörü (token pasting) x ve y belirteçlerini birleştirerek 'xy' değişken adını oluşturur. xy'nin değeri 100 yazdırılır.",
-        "en": "Token pasting (##) merges tokens x and y into identifier xy, printing 100."
-      }
-    },
-    {
-      "topic": "structs",
-      "code": "#include <stdio.h>\n\nstruct Flags {\n    int a : 1;\n};\n\nint main() {\n    struct Flags f;\n    f.a = 1;\n    printf(\"%d\", f.a);\n    return 0;\n}",
-      "options": [
-        "-1 (veya 1)",
-        "1",
-        "0",
-        "Hata verir"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "1 bitlik işaretli tamsayıda (signed int a : 1) en yüksek bit işaret bitidir. 1 yazıldığında ikiye tümleyen sistemde bu -1 anlamına gelir. (unsigned int a:1 olsaydı 1 olurdu).",
-        "en": "In a 1-bit signed bit-field, the single bit is the sign bit. Storing 1 represents -1 in two's complement."
-      }
-    },
-    {
-      "topic": "memory",
-      "code": "#include <stdio.h>\n\nint* get_stack_ptr() {\n    int x = 42;\n    return &x;\n}\n\nint main() {\n    int *p = get_stack_ptr();\n    printf(\"%d\", p != NULL);\n    return 0;\n}",
-      "options": [
-        "1 (ancak dereference etmek UB)",
-        "0",
-        "Derleme hatası",
-        "Çökme"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "x yerel bir stack değişkenidir ve fonksiyon bitince stack alanı geri alınır. İşaretçinin adresi NULL değildir (1 basar), ancak bu adresteki değeri okumak Tanımsız Davranıştır (Dangling Pointer).",
-        "en": "Returning the address of a local stack variable returns a non-null pointer, but dereferencing it is Undefined Behavior (Dangling Pointer)."
-      }
-    },
-    {
-      "topic": "functions",
-      "code": "#include <stdio.h>\n\nvoid f(int *p) {\n    static int val = 100;\n    p = &val;\n}\n\nint main() {\n    int x = 50;\n    int *ptr = &x;\n    f(ptr);\n    printf(\"%d\", *ptr);\n    return 0;\n}",
-      "options": [
-        "50",
-        "100",
-        "Tanımsız",
-        "Hata verir"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "İşaretçiler fonksiyona değerleriyle (adresi kopyalanarak) iletilir. f içinde p'ye yeni adres atanması, main'deki ptr'yi ETKİLEMEZ. Çıktı: 50.",
-        "en": "Pointers are passed by value. Reassigning local pointer 'p' inside f() does not change caller pointer 'ptr'. Output: 50."
-      }
-    },
-    {
-      "topic": "functions",
-      "code": "#include <stdio.h>\n\nvoid f(int **pp) {\n    static int val = 100;\n    *pp = &val;\n}\n\nint main() {\n    int x = 50;\n    int *ptr = &x;\n    f(&ptr);\n    printf(\"%d\", *ptr);\n    return 0;\n}",
-      "options": [
-        "100",
-        "50",
-        "Tanımsız",
-        "Hata verir"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "main'deki ptr'nin adresi (&ptr) çift işaretçi olarak iletilmiştir. *pp = &val ifadesi doğrudan main'deki ptr işaretçisini günceller. Çıktı: 100.",
-        "en": "By passing the address of pointer &ptr (double pointer), *pp = &val mutates ptr in main(). Output: 100."
-      }
-    },
-    {
-      "topic": "operators",
-      "code": "#include <stdio.h>\n\nint main() {\n    int x = 5;\n    int y = (x++, x++, x++);\n    printf(\"%d %d\", x, y);\n    return 0;\n}",
-      "options": [
-        "8 7",
-        "8 8",
-        "7 7",
-        "Tanımsız Davranış"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "Virgül operatörü her ifadeden sonra kesin bir sequence point oluşturur! x 6, sonra 7 olur. Üçüncü x++ y'ye 7 verir ve x'i 8 yapar. Çıktı: 8 7.",
-        "en": "The comma operator enforces sequence points. x increments to 6, then 7. The third expression evaluates to 7 (assigned to y) and increments x to 8. Output: 8 7."
-      }
-    },
-    {
-      "topic": "conditions",
-      "code": "#include <stdio.h>\n\nint main() {\n    int x = 10;\n    if (1 < x < 5) {\n        printf(\"DOGRU\");\n    } else {\n        printf(\"YANLIS\");\n    }\n    return 0;\n}",
-      "options": [
-        "DOGRU",
-        "YANLIS",
-        "Sözdizimi hatası",
-        "Tanımsız"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "C'de ilişkisel operatörler soldan sağa çalışır: (1 < x) doğru olduğu için 1 üretir. Ardından (1 < 5) değerlendirilir; bu da doğru (1) olduğu için DOGRU basılır!",
-        "en": "Relational operators associate left-to-right: (1 < x) is true (1). Then (1 < 5) is also true (1), printing DOGRU."
-      }
-    },
-    {
-      "topic": "operators",
-      "code": "#include <stdio.h>\n\nint main() {\n    int a = 0;\n    int b = 1;\n    if (a++ && (b = 5)) {\n        b += 10;\n    }\n    printf(\"%d %d\", a, b);\n    return 0;\n}",
-      "options": [
-        "1 1",
-        "1 5",
-        "0 1",
-        "1 15"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "a++ önce 0 değerini döner (ardından a 1 olur). && operatöründe sol taraf 0 olduğundan kısa devre gerçekleşir ve sağdaki (b = 5) ASLA çalışmaz! b 1 kalır.",
-        "en": "a++ returns 0 first (then increments a to 1). Left operand being 0 causes short-circuiting, so (b = 5) never executes. b remains 1."
-      }
-    },
-    {
-      "topic": "pointers",
-      "code": "#include <stdio.h>\n\nint main() {\n    int arr[] = {10, 20, 30, 40};\n    int *p = arr + 1;\n    printf(\"%d\", p[2] - p[-1]);\n    return 0;\n}",
-      "options": [
-        "30",
-        "20",
-        "40",
-        "Tanımsız Davranış"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "p arr[1]'i (20) gösterir. p[2] *(p + 2) = arr[3] = 40'tır. p[-1] *(p - 1) = arr[0] = 10'dur. 40 - 10 = 30.",
-        "en": "p points to arr[1] (20). p[2] is arr[3] (40), and p[-1] is arr[0] (10). 40 - 10 = 30."
-      }
-    },
-    {
-      "topic": "arrays",
-      "code": "#include <stdio.h>\n\n#define COUNT(a) (sizeof(a) / sizeof((a)[0]))\n\nvoid check(int a[10]) {\n    printf(\"%d\", (int)COUNT(a) == 10);\n}\n\nint main() {\n    int arr[10];\n    check(arr);\n    return 0;\n}",
-      "options": [
-        "0 (Dizi fonksiyonda işaretçiye dönüştü)",
-        "1 (Boyut 10)",
-        "Derleme hatası",
-        "Tanımsız"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "Fonksiyon parametresi 'int a[10]' işaretçiye ('int *a') dönüşür. check içinde sizeof(a) işaretçi boyutunu (8 bayt) verir. 8/4 = 2 != 10 olduğundan 0 basılır.",
-        "en": "Array parameters decay to pointers. Inside check(), sizeof(a) yields pointer size (8 bytes), so COUNT(a) evaluates to 2 != 10, printing 0."
-      }
-    },
-    {
-      "topic": "scope",
-      "code": "#include <stdio.h>\n\nint a = 5;\n\nint main() {\n    int a = 10;\n    {\n        extern int a;\n        printf(\"%d \", a);\n    }\n    printf(\"%d\", a);\n    return 0;\n}",
-      "options": [
-        "5 10",
-        "10 10",
-        "5 5",
-        "Derleme hatası"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "Blok içindeki 'extern int a;' bildirimi yerel a'yı görmezden gelerek global kapsamdaki a'ya (5) başvurur. Blok çıkışında yerel a (10) basılır. Çıktı: 5 10.",
-        "en": "'extern int a;' inside the block links to the file-scope global variable (5). Outside the block, the local variable (10) is printed: 5 10."
-      }
-    },
-    {
-      "topic": "pointers",
-      "code": "#include <stdio.h>\n\nint main() {\n    int x = 5;\n    int *p1 = &x;\n    int *p2 = p1;\n    *p2 = 15;\n    printf(\"%d\", *p1);\n    return 0;\n}",
-      "options": [
-        "15",
-        "5",
-        "Adres",
-        "Tanımsız"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "p1 ve p2 aynı bellek adresini (&x) işaret eder (aliasing). p2 üzerinden yapılan değişiklik p1 dereference edildiğinde de görülür: 15.",
-        "en": "p1 and p2 point to the same memory location (&x). Modifying through *p2 updates x, which *p1 reads as 15."
-      }
-    },
-    {
-      "topic": "preprocessor",
-      "code": "#include <stdio.h>\n#define PRINT(s) printf(#s \" = %d\\n\", s)\n\nint main() {\n    int val = 42;\n    PRINT(val);\n    return 0;\n}",
-      "options": [
-        "val = 42",
-        "42 = 42",
-        "#val = 42",
-        "Derleme hatası"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "#s stringizing ile \"val\" olur. Bitişik string birleştirmesi ile format stringi \"val\" \" = %d\\n\" haline gelir. Çıktı: val = 42.",
-        "en": "#s stringizes parameter to \"val\". Adjacent string literals concatenate to \"val = %d\\n\", printing val = 42."
-      }
-    },
-    {
-      "topic": "arrays",
-      "code": "#include <stdio.h>\n\nint main() {\n    int arr[] = {[2] = 5, [0] = 1};\n    printf(\"%d %d %d\", arr[0], arr[1], arr[2]);\n    return 0;\n}",
-      "options": [
-        "1 0 5",
-        "5 0 1",
-        "1 5 0",
-        "Derleme hatası"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "C99 Belirlenmiş Başlatıcılar (Designated Initializers) özelliği ile elemanlar indeksleriyle başlatılabilir. Belirtilmeyen indeksler (arr[1]) otomatik olarak 0 olur. Çıktı: 1 0 5.",
-        "en": "C99 designated array initializers permit setting indices explicitly. Unmentioned elements (arr[1]) are zero-filled: 1 0 5."
-      }
-    },
-    {
-      "topic": "operators",
-      "code": "#include <stdio.h>\n\nint main() {\n    int a = 1, b = 2;\n    int c = a > b ? a : (a = 10, b = 20, a + b);\n    printf(\"%d %d\", c, a);\n    return 0;\n}",
-      "options": [
-        "30 10",
-        "2 1",
-        "30 1",
-        "Derleme hatası"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "a > b yanlış olduğundan iki nokta üst üsteden sonraki virgüllü ifade değerlendirilir: a=10, b=20 yapılır ve a + b = 30 değeri c'ye atanır. Çıktı: 30 10.",
-        "en": "a > b is false, evaluating the comma expression: a=10, b=20, and c receives 30. Output: 30 10."
-      }
-    },
-    {
-      "topic": "pointers",
-      "code": "#include <stdio.h>\n\nint main() {\n    int a = 10;\n    int * const p = &a;\n    *p = 20;\n    printf(\"%d\", *p);\n    return 0;\n}",
-      "options": [
-        "20",
-        "10",
-        "Derleme hatası",
-        "Tanımsız"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "'int * const p' sabit bir işaretçidir (constant pointer). p'nin tuttuğu adres değiştirilemez, ancak işaret ettiği değer (*p = 20) serbestçe değiştirilebilir.",
-        "en": "'int * const p' is a const pointer to mutable int. The address in p cannot change, but *p can be mutated: 20."
-      }
-    },
-    {
-      "topic": "structs",
-      "code": "#include <stdio.h>\n\nstruct Point { int x; int y; };\n\nint main() {\n    struct Point p1 = {10, 20};\n    struct Point p2 = p1;\n    p2.x = 99;\n    printf(\"%d %d\", p1.x, p2.x);\n    return 0;\n}",
-      "options": [
-        "10 99",
-        "99 99",
-        "10 20",
-        "Derleme hatası"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "C'de struct ataması yüzeysel kopyalama (shallow copy) yapar; tüm baytlar p2'ye kopyalanır. p2.x'in değiştirilmesi p1'i etkilemez. Çıktı: 10 99.",
-        "en": "Struct assignment copies all member bytes by value. Mutating p2.x does not alter p1.x. Output: 10 99."
-      }
-    },
-    {
-      "topic": "pointers",
-      "code": "#include <stdio.h>\n\nint main() {\n    int a[4] = {1, 2, 3, 4};\n    printf(\"%d\", (void*)a == (void*)&a);\n    return 0;\n}",
-      "options": [
-        "1",
-        "0",
-        "Derleme hatası",
-        "Tanımsız"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "a (ilk elemanın adresi) ile &a (tüm dizinin adresi) bellekte aynı byte konumuna işaret eder. Türleri farklı olsa da void* olarak karşılaştırıldığında adresler eşittir (1).",
-        "en": "Both 'a' and '&a' evaluate to the same starting memory address. Cast to void*, they are equal (1)."
-      }
-    },
-    {
-      "topic": "functions",
-      "code": "#include <stdio.h>\n\nint f(int a, int b) { return a * b; }\n\nint main() {\n    int (*op)(int, int) = &f;\n    printf(\"%d\", (*op)(3, 4));\n    return 0;\n}",
-      "options": [
-        "12",
-        "7",
-        "Derleme hatası",
-        "Tanımsız"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "C'de fonksiyon işaretçilerini tanımlarken '&f' ile 'f', çağırırken '(*op)' ile 'op' kullanmak tamamen eşdeğerdir. 3 * 4 = 12.",
-        "en": "In C, (*op)(3, 4) and op(3, 4) are completely equivalent function pointer call syntaxes: 12."
-      }
-    },
-    {
-      "topic": "bitwise",
-      "code": "#include <stdio.h>\n\nint main() {\n    int a = 1;\n    // 32-bit int üzerinde 32 bit sola kaydırma\n    int b = a << 32;\n    printf(\"%d\", b);\n    return 0;\n}",
-      "options": [
-        "Tanımsız Davranış (Undefined Behavior)",
-        "0",
-        "1",
-        "Derleme hatası"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "C standardına göre bir türün bit genişliğine eşit veya daha büyük miktarda kaydırma yapmak (32-bit int için << 32) kesin olarak Tanımsız Davranıştır (UB).",
-        "en": "Shifting by a count greater than or equal to the width of the operand is explicitly Undefined Behavior in C."
-      }
-    },
-    {
-      "topic": "undefined_behavior",
-      "code": "#include <stdio.h>\n#include <limits.h>\n\nint main() {\n    int x = INT_MAX;\n    printf(\"%d\", x + 1 < x);\n    return 0;\n}",
-      "options": [
-        "Tanımsız Davranış (Undefined Behavior)",
-        "1",
-        "0",
-        "Derleme hatası"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "C standardında işaretli tamsayı taşması (signed integer overflow) Tanımsız Davranıştır (UB). Derleyiciler x + 1 < x kontrolünü UB varsayarak tamamen optimize edebilir.",
-        "en": "Signed integer overflow invokes Undefined Behavior in C. Optimizers may assume it never occurs."
-      }
-    },
-    {
-      "topic": "operators",
-      "code": "#include <stdio.h>\n\nint main() {\n    int x = 2;\n    int y = x++ + ++x;\n    printf(\"%d\", y);\n    return 0;\n}",
-      "options": [
-        "Tanımsız Davranış (Undefined Behavior)",
-        "6",
-        "7",
-        "8"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "Aynı ifadede aralarında bir sequence point olmadan bir skaler değişkeni birden fazla kez değiştirmek (x++ ve ++x) C standardına göre Tanımsız Davranıştır.",
-        "en": "Modifying a scalar variable more than once between sequence points without synchronization is Undefined Behavior."
-      }
-    },
-    {
-      "topic": "undefined_behavior",
-      "code": "#include <stdio.h>\n\nint main() {\n    int x = 1;\n    x = x++;\n    printf(\"%d\", x);\n    return 0;\n}",
-      "options": [
-        "Tanımsız Davranış (Undefined Behavior)",
-        "1",
-        "2",
-        "Derleme hatası"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "x = x++ ifadesinde x değişkeni hem atanmakta hem de artırılmaktadır. İki yan etki arasında sequence point bulunmadığından tanımsız davranıştır.",
-        "en": "x = x++ attempts unsequenced modification and assignment to the same scalar variable, which is Undefined Behavior."
-      }
-    },
-    {
-      "topic": "sizeof_types",
-      "code": "#include <stdio.h>\n\nint main() {\n    int i = 2;\n    int a = sizeof(int[i++]);\n    printf(\"%d\", i);\n    return 0;\n}",
-      "options": [
-        "3 (C99 VLA kuralı)",
-        "2 (sizeof yan etki üretmez)",
-        "Derleme hatası",
-        "Tanımsız"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "C99 standardında VLA (Variable Length Array) türlerinin boyutu derleme zamanında bilinemez; bu nedenle VLA içeren sizeof ifadeleri çalışma anında değerlendirilir ve i++ çalışır: i = 3.",
-        "en": "In C99+, if sizeof operand is a Variable Length Array, the expression IS evaluated at runtime. i increments to 3."
-      }
-    },
-    {
-      "topic": "structs",
-      "code": "#include <stdio.h>\n\nunion Test {\n    unsigned int x;\n    unsigned char bytes[4];\n};\n\nint main() {\n    union Test t = { .x = 1 };\n    printf(\"%s\", t.bytes[0] == 1 ? \"Little-Endian\" : \"Big-Endian\");\n    return 0;\n}",
-      "options": [
-        "Little-Endian (x86/ARM yaygın mimarilerde)",
-        "Big-Endian",
-        "Tanımsız",
-        "Hata"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "Little-endian sistemlerde en düşük anlamlı bayt (LSB) en düşük adreste saklanır. 1 tamsayısının ilk baytı 1 ise sistem Little-Endian'dır (x86 ve modern ARM işlemciler).",
-        "en": "In little-endian architectures, the least significant byte is stored at the lowest address. bytes[0] == 1 indicates Little-Endian."
-      }
-    },
-    {
-      "topic": "pointers",
-      "code": "#include <stdio.h>\n\nint main() {\n    int val = 0xAA;\n    unsigned char *p = (unsigned char*)&val;\n    printf(\"%u\", *p);\n    return 0;\n}",
-      "options": [
-        "170",
-        "0",
-        "Hata",
-        "Tanımsız"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "C standardında char* ve unsigned char* strict aliasing kuralından muaftır ve ham bellek baytlarını incelemek için kullanılabilir. 0xAA = 170.",
-        "en": "Character pointers are explicitly exempt from strict aliasing rules. 0xAA equals decimal 170."
-      }
-    },
-    {
-      "topic": "structs",
-      "code": "#include <stdio.h>\n\nstruct Empty {};\n\nint main() {\n    printf(\"%d\", (int)sizeof(struct Empty) >= 0);\n    return 0;\n}",
-      "options": [
-        "1 (Standart C'de boş struct yasaktır, uzantı olarak 0 veya 1)",
-        "0",
-        "Her derleyicide hata",
-        "Tanımsız"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "ISO C standardında boş struct yasaktır (constraint violation). Ancak GCC ve Clang bunu uzantı olarak kabul eder (sizeof 0 verirken C++'ta 1 verir). Karşılaştırma >= 0 her zaman doğrudur.",
-        "en": "Empty structs are constraint violations in ISO C, but supported as compiler extensions (GCC yields sizeof 0, C++ yields 1). >= 0 evaluates to 1."
-      }
-    },
-    {
-      "topic": "strings",
-      "code": "#include <stdio.h>\n#include <string.h>\n\nint main() {\n    char str[] = \"ArenaC\\0Python\";\n    printf(\"%lu %lu\", strlen(str), sizeof(str));\n    return 0;\n}",
-      "options": [
-        "6 14",
-        "6 6",
-        "12 14",
-        "14 14"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "strlen() ilk '\\0' karakterine kadar sayar (6). sizeof() ise tüm dizi baytlarını ('ArenaC\\0Python\\0' = 14) verir. Çıktı: 6 14.",
-        "en": "strlen stops at the embedded '\\0' (6). sizeof measures the full initialized array length including the trailing null (14). Output: 6 14."
-      }
-    },
-    {
-      "topic": "pointers",
-      "code": "#include <stdio.h>\n\nint main() {\n    int arr[2][2] = {{1, 2}, {3, 4}};\n    int *p = (int*)arr;\n    printf(\"%d\", *(p + 3));\n    return 0;\n}",
-      "options": [
-        "4",
-        "3",
-        "2",
-        "Tanımsız"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "C'de çok boyutlu diziler bellekte satır öncelikli (row-major) olarak bitişik saklanır. (int*)arr diziyi düz bir bellek bloğu olarak görür: index 3 arr[1][1] = 4'tür.",
-        "en": "Multi-dimensional arrays are stored contiguously in row-major order. Pointer offset +3 reaches arr[1][1] = 4."
-      }
-    },
-    {
-      "topic": "structs",
-      "code": "#include <stdio.h>\n\nstruct A {\n    char c;\n    double d;\n};\n\nint main() {\n    printf(\"%lu\", sizeof(struct A));\n    return 0;\n}",
-      "options": [
-        "16 (veya hizalamaya göre 9'dan büyük)",
-        "9",
-        "8",
-        "12"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "double üyesi genellikle 8 baytlık hizalama gerektirir. 1 baytlık char'dan sonra 7 bayt dolgu (padding) eklenir: 1 + 7 + 8 = 16 bayt.",
-        "en": "double typically requires 8-byte alignment. 7 padding bytes are placed after char 'c', yielding 16 bytes."
-      }
-    },
-    {
-      "topic": "memory",
-      "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *p = (int*)malloc(sizeof(int));\n    *p = 10;\n    p = (int*)malloc(sizeof(int));\n    *p = 20;\n    printf(\"%d (bellek sızıntısı ile)\", *p);\n    free(p);\n    return 0;\n}",
-      "options": [
-        "20 (bellek sızıntısı ile)",
-        "10",
-        "Çökme",
-        "Tanımsız"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "p işaretçisine yeni malloc adresi atanmadan önce eski bellek bloğu free() edilmemiştir. Eski 10 değeri bellekte kaybolur (memory leak). Yeni bellek 20 değerini basar.",
-        "en": "Reassigning pointer p without freeing the first allocation causes a memory leak. *p prints 20."
-      }
-    },
-    {
-      "topic": "pointers",
-      "code": "#include <stdio.h>\n\nint main() {\n    char *c[] = {\"ENTER\", \"NEW\", \"POINT\", \"FIRST\"};\n    char **cp[] = {c + 3, c + 2, c + 1, c};\n    char ***cpp = cp;\n    printf(\"%s\", **++cpp);\n    return 0;\n}",
-      "options": [
-        "POINT",
-        "NEW",
-        "ENTER",
-        "FIRST"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "++cpp işaretçiyi cp[1]'e götürür. cp[1] c + 2'yi tutar (*++cpp = c + 2). İkinci dereference c[2] string'i olan \"POINT\"'i verir.",
-        "en": "++cpp points to cp[1] (storing c + 2). Dereferencing twice accesses c[2], yielding \"POINT\"."
-      }
-    },
-    {
-      "topic": "preprocessor",
-      "code": "#include <stdio.h>\n\n#define STR(x) #x\n#define XSTR(x) STR(x)\n#define NUM 42\n\nint main() {\n    printf(\"%s %s\", STR(NUM), XSTR(NUM));\n    return 0;\n}",
-      "options": [
-        "NUM 42",
-        "42 42",
-        "NUM NUM",
-        "Derleme hatası"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "# operatörü parametreyi doğrudan string yapar (STR(NUM) -> \"NUM\"). XSTR gibi aracı bir makro kullanıldığında ise önce parametre genişletilir (NUM -> 42), sonra string yapılır (\"42\"). Çıktı: NUM 42.",
-        "en": "Direct stringizing (#) prevents macro expansion (STR(NUM) -> \"NUM\"). Two-level expansion with XSTR expands NUM to 42 first, then stringizes to \"42\". Output: NUM 42."
-      }
+     "tr": "Notların toplamını",
+     "en": "The sum of the grades"
     }
-  ],
-  "expert": [
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "total++ notu değil 1'i ekler, yani 50 ve üstü notları sayar. Toplam için total += grades[i] gerekirdi.",
+    "en": "total++ adds 1 rather than the grade, so it counts grades of 50 or more. A sum would need total += grades[i]."
+   }
+  },
+  {
+   "id": "b-logic-toggle",
+   "topic": "logic",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int light = 0;\n    for (int press = 1; press <= 5; press++) {\n        light = !light;\n    }\n    printf(\"%d\", light);\n    return 0;\n}",
+   "options": [
+    "1",
+    "0",
+    "5",
+    "-5"
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "Her basış ışığı tersine çevirir. Tek sayıda basınca açık (1) kalır.",
+    "en": "Each press flips the light. An odd number of presses leaves it on (1)."
+   }
+  },
+  {
+   "id": "b-logic-discount",
+   "topic": "logic",
+   "kind": "fill",
+   "code": "#include <stdio.h>\n\nint main() {\n    int basket = 200;\n    if (basket >= 200) {\n        basket = ___;\n    }\n    printf(\"%d\", basket);\n    return 0;\n}",
+   "question": {
+    "tr": "200 lira ve üstü alışverişte 50 lira indirim var. 200 liralık sepet için 150 yazması için boşluğa ne gelmeli?",
+    "en": "Orders of 200 or more get 50 off. What goes in the blank so a 200 basket prints 150?"
+   },
+   "options": [
+    "50 - basket",
+    "50",
+    "basket - 50",
+    "basket / 50"
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "Yeni sepet, eski sepetten 50 eksiktir. Çıkarmada sıra önemlidir: 50 - basket -150 verirdi.",
+    "en": "The new basket is the old one minus 50. Order matters in subtraction: 50 - basket would give -150."
+   }
+  },
+  {
+   "id": "b-logic-order",
+   "topic": "logic",
+   "kind": "reason",
+   "code": "// 1: people++;\n// 2: if (people < 5)\n// 3: close_door();",
+   "question": {
+    "tr": "Asansör en çok 5 kişi alıyor. Doğru sıra hangisi?",
+    "en": "The lift takes at most 5 people. Which order of steps is right?"
+   },
+   "options": [
     {
-      "topic": "undefined_behavior",
-      "code": "#include <stdio.h>\n\nint main() {\n    int a[] = {1, 2, 3, 4};\n    int *p = a;\n    printf(\"%d\", *(p++) + *(++p));\n    return 0;\n}",
-      "options": [
-        "Tanımsız Davranış (Undefined Behavior)",
-        "4",
-        "5",
-        "6"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "+ operatörünün sol ve sağ terimleri arasında bir sequence point yoktur. p işaretçisinin aynı ifadede aralarında sıralama olmadan birden fazla kez değiştirilmesi C standardına göre Tanımsız Davranıştır.",
-        "en": "There is no sequence point between the operands of addition. Modifying pointer p multiple times unsequenced is Undefined Behavior."
-      }
+     "tr": "Önce 3, sonra 1, sonra 2",
+     "en": "3 first, then 1, then 2"
     },
     {
-      "topic": "undefined_behavior",
-      "code": "#include <stdio.h>\n\nint main() {\n    int a[5] = {0};\n    int i = 1;\n    a[i] = i++;\n    printf(\"%d\", a[1]);\n    return 0;\n}",
-      "options": [
-        "Tanımsız Davranış (Undefined Behavior)",
-        "1",
-        "2",
-        "Derleme hatası"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "a[i] indeksinin hesaplanması ile i++ yan etkisi arasında bir sequence point yoktur. i hem okunup indeks olarak kullanılmakta hem de artırılmaktadır; bu C standardında unsequenced modification / UB'dir.",
-        "en": "Evaluating index 'i' in a[i] and modifying 'i' with i++ are unsequenced with respect to each other, resulting in Undefined Behavior."
-      }
+     "tr": "Önce 1, sonra 3, sonra 2",
+     "en": "1 first, then 3, then 2"
     },
     {
-      "topic": "loops",
-      "code": "#include <stdio.h>\n\nint main() {\n    int count = 0;\n    int n = 5;\n    switch (n % 2) {\n        case 0: do { count++;\n        case 1:      count++;\n                } while (--n > 0);\n    }\n    printf(\"%d\", count);\n    return 0;\n}",
-      "options": [
-        "6",
-        "5",
-        "10",
-        "Derleme hatası"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "Duff's Device tekniğidir: switch ve do-while iç içe geçmiştir. n=5 (5%2=1) olduğundan case 1'e atlar, count 1 artar. do-while kontrolünde --n 4 olur (>0). Sonraki turlarda gövde baştan akar (case 0 ve 1 her tur 2 artırır). Toplam: 1 + 2 + 2 + 1 = 6.",
-        "en": "This is Duff's Device: interleaving a switch and do-while. The initial jump to case 1 increments count once, and subsequent loop iterations increment count twice per step, totaling 6."
-      }
+     "tr": "Önce 1, sonra 2, sonra 3",
+     "en": "1 first, then 2, then 3"
     },
     {
-      "topic": "variables",
-      "code": "#include <stdio.h>\n\nint main() {\n    // volatile anahtar kelimesi derleyici optimizasyonunu nasıl etkiler?\n    volatile int flag = 1;\n    int x = flag;\n    int y = flag;\n    printf(\"%d\", x == y);\n    return 0;\n}",
-      "options": [
-        "1 (ancak derleyicinin bellek okumalarını önbelleğe almasını/silmesini engeller)",
-        "0",
-        "Derleme hatası",
-        "Tanımsız"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "volatile niteleyicisi, derleyiciye bu değişkenin donanım veya başka bir thread tarafından her an değiştirilebileceğini bildirir. Derleyici okumaları CPU yazmacında önbelleğe alamaz; her seferinde gerçek bellek adresinden okumak zorundadır.",
-        "en": "volatile tells the compiler that the variable may change unexpectedly (e.g. hardware/interrupts). The compiler is forbidden from caching or eliding reads from memory."
-      }
-    },
-    {
-      "topic": "operators",
-      "code": "#include <stdio.h>\n\nint f(int a, int b) { return a - b; }\n\nint main() {\n    int i = 1;\n    printf(\"%d\", f(i++, i++));\n    return 0;\n}",
-      "options": [
-        "Belirlenmemiştir (Unspecified Order of Evaluation)",
-        "1",
-        "-1",
-        "0"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "C standardında fonksiyon parametrelerinin soldan sağa mı yoksa sağdan sola mı değerlendirileceği belirlenmemiştir (unspecified order). Derleyiciye göre f(1, 2) veya f(2, 1) olabilir.",
-        "en": "The evaluation order of function arguments in C is unspecified. It is up to the compiler whether arguments evaluate left-to-right or right-to-left."
-      }
-    },
-    {
-      "topic": "variables",
-      "code": "#include <stdio.h>\n\nint main() {\n    char c = 200;\n    if (c == 200) {\n        printf(\"ESIT\");\n    } else {\n        printf(\"FARKLI\");\n    }\n    return 0;\n}",
-      "options": [
-        "Platforma / Derleyiciye bağlı (signed char ise FARKLI)",
-        "Her zaman ESIT",
-        "Her zaman FARKLI",
-        "Derleme hatası"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "C standardında düz 'char' türünün signed mı yoksa unsigned mı olduğu platforma/derleyiciye bağlıdır (implementation-defined). x86'da varsayılan signed char'dır ve 200 taşarak -56 olur; int'e terfide -56 != 200 olduğundan FARKLI basılır.",
-        "en": "Whether plain 'char' is signed or unsigned is implementation-defined. On platforms where char is signed, 200 overflows to -56, which does not equal 200 when promoted to int."
-      }
-    },
-    {
-      "topic": "pointers",
-      "code": "#include <stdio.h>\n\nint main() {\n    const int a = 10;\n    int *p = (int*)&a;\n    *p = 50;\n    printf(\"%d\", a);\n    return 0;\n}",
-      "options": [
-        "Tanımsız Davranış (Undefined Behavior)",
-        "50",
-        "10",
-        "Derleme hatası"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "Orijinal olarak 'const' olarak tanımlanmış bir nesnenin const niteleyicisini cast ile kaldırıp üzerine yazmak C standardında kesin olarak Tanımsız Davranıştır (UB). Nesne salt okunur bellekte olabilir.",
-        "en": "Modifying an object originally defined as const by casting away its constness is Undefined Behavior in C."
-      }
-    },
-    {
-      "topic": "bitwise",
-      "code": "#include <stdio.h>\n\nint main() {\n    int x = -1;\n    // C'de negatif işaretli sayıların sağa kaydırılması:\n    printf(\"%d\", (x >> 1) == -1);\n    return 0;\n}",
-      "options": [
-        "Uygulamaya bağlı (Implementation-defined: genellikle aritmetik shift ile 1 döner)",
-        "Her zaman 0",
-        "Tanımsız Davranış",
-        "Derleme hatası"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "Negatif işaretli tamsayıların sağa kaydırılması C standardında uygulamaya bağlıdır (implementation-defined). Çoğu modern derleyici aritmetik shift yaparak işaret bitini korur (-1 kalır ve 1 basar), ancak mantıksal shift yapan sistemler de geçerlidir.",
-        "en": "Right-shifting a negative signed integer is implementation-defined in C. Most systems perform arithmetic shift (preserving sign bits, resulting in -1), but logical shift is also permitted."
-      }
-    },
-    {
-      "topic": "functions",
-      "code": "#include <stdio.h>\n\nint f(int a, int b) { return a + b; }\n\nint main() {\n    printf(\"%d\", (***f)(2, 3));\n    return 0;\n}",
-      "options": [
-        "5",
-        "Derleme hatası",
-        "Adres",
-        "Tanımsız"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "C dilinde bir fonksiyon adı otomatik olarak işaretçiye dönüştüğü ve dereference edilen fonksiyon işaretçisi tekrar fonksiyona dönüştüğü için (***f)(2, 3) ile f(2, 3) tamamen geçerli ve eşdeğerdir: 5.",
-        "en": "Function pointer dereferencing decays right back to a function pointer. Therefore (*f), (**f), and (***f) are completely equivalent to f(2, 3), yielding 5."
-      }
-    },
-    {
-      "topic": "sizeof_types",
-      "code": "#include <stdio.h>\n\nint main() {\n    int n = 5;\n    // C99 VLA (Variable Length Array) ve sizeof kuralı:\n    sizeof(int[n++]);\n    printf(\"%d\", n);\n    return 0;\n}",
-      "options": [
-        "6 (VLA boyutu için n++ çalıştırılır)",
-        "5 (sizeof yan etki üretmez)",
-        "Derleme hatası",
-        "Tanımsız Davranış"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "ISO C99 §6.5.3.4p2 maddesine göre: sizeof normalde ifadeleri derleme zamanında tip tespiti için kullanır ve yan etkilerini ÇALIŞTIRMAZ. ANCAK operand bir VLA türü ise, dizi boyutunun çalışma anında hesaplanması zorunlu olduğundan n++ ÇALIŞTIRILIR! n = 6 olur.",
-        "en": "Per ISO C99 §6.5.3.4p2: sizeof is usually unevaluated, EXCEPT when the operand is a Variable Length Array (VLA). In that case, the size expression IS evaluated at runtime, incrementing n to 6."
-      }
-    },
-    {
-      "topic": "scope",
-      "code": "#include <stdio.h>\n\n// Dosya kapsamında aynı değişkenin birden fazla bildirimi:\nint x;\nint x;\nint x = 10;\n\nint main() {\n    printf(\"%d\", x);\n    return 0;\n}",
-      "options": [
-        "10 (C'de geçerli 'tentative definition', C++'ta derleme hatası)",
-        "Derleme hatası",
-        "0",
-        "Tanımsız"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "C dilinde dosya kapsamındaki başlatıcısız bildirimler 'deneme bildirimi' (tentative definition) kabul edilir ve tek bir başlatıcı ile birleşebilir. C'de tamamen geçerlidir; C++'ta ise yeniden tanımlama hatasıdır.",
-        "en": "In C, file-scope uninitialized declarations are 'tentative definitions' that merge with a single initializer. This is valid in C, but a redefinition error in C++."
-      }
-    },
-    {
-      "topic": "undefined_behavior",
-      "code": "#include <stdio.h>\n\nint main() {\n    float f = 5.0f;\n    int *p = (int*)&f;\n    printf(\"%d\", *p != 0);\n    return 0;\n}",
-      "options": [
-        "Tanımsız Davranış (Strict Aliasing ihlali)",
-        "1",
-        "0",
-        "Derleme hatası"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "ISO C Strict Aliasing kuralına göre, bir nesnenin belleğine uyumsuz bir türün işaretçisi üzerinden erişmek (float nesnesini int* ile dereference etmek) Tanımsız Davranıştır (UB). Derleyiciler bu iki işaretçinin çakışmayacağını varsayarak kod üretir.",
-        "en": "Dereferencing a float through an int* pointer violates the C Strict Aliasing Rule, which is Undefined Behavior."
-      }
-    },
-    {
-      "topic": "pointers",
-      "code": "#include <stdio.h>\n\nint main() {\n    int a = 0x12345678;\n    char *p = (char*)&a;\n    printf(\"0x%x\", (unsigned char)*p);\n    return 0;\n}",
-      "options": [
-        "0x78 (Little-Endian) veya 0x12 (Big-Endian)",
-        "0x12345678",
-        "0x34",
-        "Tanımsız"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "x86/ARM gibi Little-Endian mimarilerde en düşük anlamlı bayt (0x78) ilk adreste saklanır. Big-Endian mimarilerde ise en yüksek anlamlı bayt (0x12) saklanır. char* ile nesne temsili incelemek standartça serbesttir.",
-        "en": "On little-endian systems, the least significant byte (0x78) is stored at the lowest address. Inspecting raw bytes via char* is standard-compliant."
-      }
-    },
-    {
-      "topic": "undefined_behavior",
-      "code": "#include <stdio.h>\n#include <limits.h>\n\nint main() {\n    int x = INT_MIN;\n    int y = -x;\n    printf(\"%d\", y > 0);\n    return 0;\n}",
-      "options": [
-        "Tanımsız Davranış (İşaretli taşma)",
-        "1",
-        "0",
-        "Derleme hatası"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "İkiye tümleyen sistemlerde |INT_MIN| değeri INT_MAX'tan 1 fazladır. Dolayısıyla -INT_MIN pozitif int olarak temsil edilemez ve işaretli taşmaya (signed overflow) yol açar; bu da C standardında tanımsız davranıştır.",
-        "en": "In two's complement, -INT_MIN exceeds INT_MAX by 1 and cannot be represented in a signed int. Negating INT_MIN causes signed overflow (Undefined Behavior)."
-      }
-    },
-    {
-      "topic": "undefined_behavior",
-      "code": "#include <stdio.h>\n\nint main() {\n    int x;\n    printf(\"%d\", x == x);\n    return 0;\n}",
-      "options": [
-        "Tanımsız / Belirsiz (Uninitialized Variable)",
-        "Her zaman 1",
-        "Her zaman 0",
-        "Derleme hatası"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "Başlatılmamış otomatik yerel değişkenlerin okunması tanımsız davranıştır veya belirsiz (indeterminate) değer döner; hatta bazı donanımlarda tuzak gösterimi (trap representation) tetikleyebilir.",
-        "en": "Reading an uninitialized local variable yields an indeterminate value and can be Undefined Behavior (or trap representation on certain architectures)."
-      }
-    },
-    {
-      "topic": "structs",
-      "code": "#include <stdio.h>\n\nstruct Packet {\n    int len;\n    char data[];\n};\n\nint main() {\n    printf(\"%d\", (int)sizeof(struct Packet) == (int)sizeof(int));\n    return 0;\n}",
-      "options": [
-        "1 (Esnek dizi boyuta dahil edilmez)",
-        "0",
-        "Derleme hatası",
-        "Tanımsız"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "C99 Esnek Dizi Üyesi (Flexible Array Member) kuralına göre, struct sonundaki char data[] üyesi sizeof(struct Packet) hesabına katılmaz; yalnızca önceki üyelerin boyutu ve hizalaması hesaplanır: 1.",
-        "en": "In C99+, the flexible array member at the end of a struct contributes zero size to sizeof(struct Packet). The comparison evaluates to 1."
-      }
-    },
-    {
-      "topic": "structs",
-      "code": "#include <stdio.h>\n\nstruct S {\n    int a;\n};\n\nint main() {\n    struct S s = { .a = 1, .a = 2 };\n    printf(\"%d\", s.a);\n    return 0;\n}",
-      "options": [
-        "2 (Son yazılan değer geçerlidir)",
-        "1",
-        "Derleme hatası",
-        "Tanımsız"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "C99 §6.7.8 maddesine göre belirlenmiş başlatıcı listesinde aynı üye birden fazla kez başlatılırsa, listenin en sonundaki başlatma geçerli olur. s.a = 2 yazdırılır.",
-        "en": "Per ISO C99 §6.7.8, if a designated initializer specifies the same member multiple times, the last initialization overrides earlier ones: 2."
-      }
-    },
-    {
-      "topic": "conditions",
-      "code": "#include <stdio.h>\n\nint main() {\n    double nan = 0.0 / 0.0;\n    if (nan == nan) {\n        printf(\"ESIT\");\n    } else {\n        printf(\"FARKLI\");\n    }\n    return 0;\n}",
-      "options": [
-        "FARKLI (NaN kendisine bile eşit değildir)",
-        "ESIT",
-        "Derleme hatası",
-        "Tanımsız"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "IEEE-754 kayan nokta standardında NaN (Not-a-Number) değeri benzersiz bir özelliğe sahiptir: Kendisi de dahil hiçbir değere eşit DEĞİLDİR (nan == nan her zaman false'tur). Çıktı: FARKLI.",
-        "en": "By IEEE-754 floating-point specification, NaN compares unequal to everything, including itself (nan == nan is false). Output: FARKLI."
-      }
-    },
-    {
-      "topic": "bitwise",
-      "code": "#include <stdio.h>\n\nint main() {\n    unsigned int x = 0x80000001;\n    // 32-bit dairesel sola döndürme (rotate left 1 bit):\n    unsigned int r = (x << 1) | (x >> 31);\n    printf(\"%u\", r);\n    return 0;\n}",
-      "options": [
-        "3",
-        "1",
-        "2",
-        "0"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "x = 1000...0001 ikilik düzenindedir. (x << 1) en soldaki biti dışarı atıp en sağı 0 yapar (000...0010). (x >> 31) ise en soldaki 1 bitini en sağa taşır (000...0001). Bitwise OR ile birleştiğinde 000...0011 yani 3 elde edilir.",
-        "en": "Circular bitwise rotation by 1 bit moves the MSB to the LSB position and shifts the rest left: (x << 1) | (x >> 31) evaluates to binary 11 = decimal 3."
-      }
-    },
-    {
-      "topic": "arrays",
-      "code": "#include <stdio.h>\n\nvoid f() {\n    int n = 5;\n    // C'de VLA (Variable Length Array) static olabilir mi?\n    // static int arr[n];\n}\n\nint main() {\n    printf(\"%d\", 1);\n    return 0;\n}",
-      "options": [
-        "VLA değişkenleri 'static' veya dosya kapsamında bildirilemez",
-        "Bildirilebilir",
-        "Derleyiciye bağlı",
-        "C99'da serbesttir"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "ISO C99 standardına göre Değişken Uzunluklu Diziler (VLA) yalnızca otomatik depolama süresine (automatic storage duration) sahip olabilir; static veya extern niteleyicisi alamazlar ve dosya kapsamında tanımlanamazlar.",
-        "en": "Variable Length Arrays (VLAs) in C99 must have automatic storage duration. Declaring a VLA as static or extern is a compile-time constraint violation."
-      }
-    },
-    {
-      "topic": "sizeof_types",
-      "code": "#include <stdio.h>\n\nint main() {\n    int x = 'AB';\n    printf(\"%d\", sizeof(x) == sizeof('A'));\n    return 0;\n}",
-      "options": [
-        "1 (Her ikisi de int türündedir)",
-        "0",
-        "Derleme hatası",
-        "Tanımsız"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "C dilinde hem tek karakter sabitleri ('A') hem de çoklu karakter sabitleri ('AB') int türündedir! Dolayısıyla her ikisinin de sizeof değeri sizeof(int)'tir ve birbirine eşittir (1).",
-        "en": "In C, both single-character literals ('A') and multi-character literals ('AB') have type 'int'. Both sizeof values equal sizeof(int), yielding 1."
-      }
-    },
-    {
-      "topic": "preprocessor",
-      "code": "#include <stdio.h>\n\n#define MERGE(a, b) a##b\n\nint main() {\n    int MERGE(count, 1) = 55;\n    printf(\"%d\", count1);\n    return 0;\n}",
-      "options": [
-        "55",
-        "count1",
-        "Hata",
-        "0"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "## operatörü count ve 1 belirteçlerini birleştirerek 'count1' değişken adını oluşturur. int count1 = 55 tanımlanmış olur ve 55 basılır.",
-        "en": "Token concatenation (##) merges count and 1 into identifier count1. 'int count1 = 55;' is compiled, printing 55."
-      }
-    },
-    {
-      "topic": "memory",
-      "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *p = (int*)malloc(sizeof(int) * 10);\n    // realloc(p, 0) C23 standardında Tanımsız Davranıştır (UB)\n    printf(\"%d\", p != NULL);\n    free(p);\n    return 0;\n}",
-      "options": [
-        "1 (veya bellek yetersizse 0)",
-        "Her zaman 0",
-        "Derleme hatası",
-        "Tanımsız"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "malloc başarıyla bellek tahsis ederse NULL olmayan bir adres döner (p != NULL doğrudur). C23 standardında realloc(p, 0) çağrısı UB yapılmıştır.",
-        "en": "malloc returns a non-null pointer upon successful allocation. Note that realloc(p, 0) is classified as Undefined Behavior in C23."
-      }
-    },
-    {
-      "topic": "memory",
-      "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    // malloc() tarafından dönen adresin hizalaması:\n    void *p = malloc(1);\n    printf(\"%d\", (size_t)p % sizeof(void*) == 0);\n    free(p);\n    return 0;\n}",
-      "options": [
-        "1 (malloc herhangi bir temel türe uygun maksimum hizalama garantisi verir)",
-        "0",
-        "Tanımsız",
-        "Derleme hatası"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "C standardı gereğince malloc(), 1 bayt bile ayrılsa, dönen işaretçinin herhangi bir temel veri türü (max_align_t) için uygun şekilde hizalanmış (suitably aligned) olacağını garanti eder.",
-        "en": "The C standard mandates that malloc returns a pointer suitably aligned for any fundamental object type (max_align_t)."
-      }
-    },
-    {
-      "topic": "operators",
-      "code": "#include <stdio.h>\n\nint main() {\n    short a = 32767;\n    short b = 1;\n    int c = a + b;\n    printf(\"%d\", c);\n    return 0;\n}",
-      "options": [
-        "32768",
-        "-32768 (taşma)",
-        "0",
-        "Tanımsız"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "Aritmetik işlemlerden önce int'ten küçük türler (short, char) tamsayı terfisine (integer promotion) uğrayarak 'int' türüne yükseltilir. 32767 + 1 işlemi 32-bit int üzerinde yapılır ve taşma olmadan 32768 üretir.",
-        "en": "Operands of type short undergo integer promotion to 'int' before arithmetic. The addition occurs in 32-bit int, yielding 32768 without overflow."
-      }
-    },
-    {
-      "topic": "pointer_arithmetic",
-      "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *p1 = (int*)malloc(10 * sizeof(int));\n    int *p2 = (int*)malloc(10 * sizeof(int));\n    // p2 - p1 farkı:\n    printf(\"%d\", p1 != NULL && p2 != NULL);\n    free(p1);\n    free(p2);\n    return 0;\n}",
-      "options": [
-        "1 (ancak p2 - p1 hesaplamak UB'dir)",
-        "0",
-        "Hata verir",
-        "Tanımsız"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "C standardına göre iki işaretçi arasında çıkarma (p2 - p1) YALNIZCA her iki işaretçi de aynı dizi nesnesinin elemanlarını gösteriyorsa geçerlidir. Farklı malloc bloklarını çıkarmak Tanımsız Davranıştır.",
-        "en": "Pointer subtraction is valid ONLY when both pointers point to elements of the same array object. Subtracting pointers across distinct allocations is Undefined Behavior."
-      }
-    },
-    {
-      "topic": "scope",
-      "code": "#include <stdio.h>\n\nint a = 1;\n\nvoid g() { printf(\"%d\", a); }\n\nvoid f() {\n    int a = 2;\n    g();\n}\n\nint main() {\n    f();\n    return 0;\n}",
-      "options": [
-        "1 (C statik/lexical kapsamlıdır)",
-        "2 (dinamik kapsam)",
-        "Derleme hatası",
-        "Tanımsız"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "C dili statik (lexical) kapsam kuralını benimser. g() fonksiyonu global a değişkenini (1) görür; f() içindeki yerel a değişkeni g'yi etkilemez. Çıktı: 1.",
-        "en": "C uses static (lexical) scoping. Function g resolves 'a' from its definition scope (global a = 1), ignoring local variable 'a' in f(). Output: 1."
-      }
-    },
-    {
-      "topic": "preprocessor",
-      "code": "#include <stdio.h>\n\n#define MIN(a, b) ((a) < (b) ? (a) : (b))\n\nint main() {\n    int x = 4, y = 3;\n    int m = MIN(x++, y);\n    printf(\"%d %d\", m, x);\n    return 0;\n}",
-      "options": [
-        "3 5",
-        "3 4",
-        "4 5",
-        "4 4"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "MIN(x++, y) açılımı: ((x++) < (y) ? (x++) : (y)). Karşılaştırmada 4 < 3 yanlıştır ve x 5 olur. Yanlış dal y (3) döner; dolayısıyla m=3 ve x=5 olur. Çıktı: 3 5.",
-        "en": "MIN(x++, y) expands to ((x++) < (y) ? (x++) : (y)). The test 4 < 3 is false, incrementing x to 5. The false branch returns y (3), so m = 3, x = 5."
-      }
-    },
-    {
-      "topic": "pointer_arithmetic",
-      "code": "#include <stdio.h>\n\nint main() {\n    int a = 5;\n    void *p = &a;\n    // GNU C uzantısı void* aritmetiğine 1 bayt adım olarak izin verir\n    // Standart ISO C'de void* aritmetiği geçersizdir\n    printf(\"%d\", (char*)p + 1 == (char*)p + 1);\n    return 0;\n}",
-      "options": [
-        "1",
-        "0",
-        "Hata",
-        "Tanımsız"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "Standart ISO C'de void türü tamamlanmamış bir tür olduğundan void* üzerinde işaretçi aritmetiği yasaktır; ancak char* türüne dönüştürüldüğünde 1 baytlık adımlarla ilerlemek tamamen standarttır.",
-        "en": "In standard ISO C, pointer arithmetic on void* is invalid because void has incomplete size. Casting to char* provides well-defined 1-byte stepping."
-      }
-    },
-    {
-      "topic": "bitwise",
-      "code": "#include <stdio.h>\n\nint main() {\n    unsigned int x = 0;\n    printf(\"%u\", ~x);\n    return 0;\n}",
-      "options": [
-        "UINT_MAX (tüm bitler 1)",
-        "0",
-        "-1",
-        "Tanımsız"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "unsigned türlerde bitwise NOT (~) tüm bitleri 1 yapar. Bu değer unsigned int türünün alabileceği en büyük değer olan UINT_MAX'tır (32-bitte 4294967295).",
-        "en": "Bitwise NOT on unsigned 0 sets all bits to 1, producing UINT_MAX."
-      }
-    },
-    {
-      "topic": "pointers",
-      "code": "#include <stdio.h>\n\nint main() {\n    int a = 10;\n    const int * const p = &a;\n    printf(\"%d\", *p);\n    return 0;\n}",
-      "options": [
-        "10",
-        "Derleme hatası",
-        "Adres",
-        "Tanımsız"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "'const int * const p' ifadesi hem işaretçinin gösterdiği değerin (*p) hem de işaretçinin tuttuğu adresin (p) sabit (immutable) olduğunu belirtir.",
-        "en": "'const int * const p' declares a const pointer to a const int. Both the pointer address and pointed-to value cannot be modified."
-      }
-    },
-    {
-      "topic": "arrays",
-      "code": "#include <stdio.h>\n\nvoid f(int (*p)[3]) {\n    printf(\"%d\", (*p)[1]);\n}\n\nint main() {\n    int matrix[2][3] = {{10, 20, 30}, {40, 50, 60}};\n    f(matrix);\n    return 0;\n}",
-      "options": [
-        "20",
-        "10",
-        "30",
-        "Derleme hatası"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "matrix fonksiyon parametresine iletildiğinde ilk satırına işaret eden bir işaretçiye (int (*)[3]) dönüşür. (*p)[1] ilk satırın 1. indeksindeki 20'yi verir.",
-        "en": "matrix decays into a pointer to an array of 3 ints (int (*)[3]). (*p)[1] accesses matrix[0][1] = 20."
-      }
-    },
-    {
-      "topic": "operators",
-      "code": "#include <stdio.h>\n\nint main() {\n    int a = 0, b = 0;\n    int res = (a = 1) && (b = a + 1);\n    printf(\"%d %d %d\", res, a, b);\n    return 0;\n}",
-      "options": [
-        "1 1 2",
-        "0 1 0",
-        "1 1 0",
-        "Tanımsız"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "&& operatörü iki terim arasında kesin bir sequence point garanti eder. Sol terim (a = 1) tamamlanmadan sağ terim (b = a + 1 = 2) çalışmaz. Her ikisi de doğru olduğundan res = 1 olur. Çıktı: 1 1 2.",
-        "en": "&& enforces a sequence point between operands. (a = 1) is sequenced before (b = a + 1), evaluating cleanly to 1 1 2."
-      }
-    },
-    {
-      "topic": "pointers",
-      "code": "#include <stdio.h>\n\nvoid inc(int **p) {\n    (**p)++;\n}\n\nint main() {\n    int x = 10;\n    int *ptr = &x;\n    inc(&ptr);\n    printf(\"%d\", x);\n    return 0;\n}",
-      "options": [
-        "11",
-        "10",
-        "Adres",
-        "Hata"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "**p ile x değişkenine iki seviyeli indirection ile ulaşılır ve (**p)++ ifadesi x'in değerini 10'dan 11'e artırır.",
-        "en": "Double pointer indirection **p accesses variable x directly, incrementing it from 10 to 11."
-      }
-    },
-    {
-      "topic": "pointers",
-      "code": "#include <stdio.h>\n\nint main() {\n    // C99 restrict anahtar sözcüğü:\n    // Derleyiciye işaretçinin bellek alanına başka hiçbir işaretçi ile erişilmeyeceğini taahhüt eder\n    int x = 10;\n    int * restrict p = &x;\n    printf(\"%d\", *p);\n    return 0;\n}",
-      "options": [
-        "10",
-        "Derleme hatası",
-        "0",
-        "Tanımsız"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "C99 ile eklenen 'restrict' anahtar sözcüğü, o nesneye yalnızca bu işaretçi üzerinden erişileceğini derleyiciye vaat eder. Bu sayede derleyici agresif yazmaç önbelleklemesi ve döngü vektörizasyonu yapabilir.",
-        "en": "The C99 'restrict' qualifier asserts that the pointed object is not aliased by any other pointer in that scope, enabling compiler optimizations."
-      }
-    },
-    {
-      "topic": "functions",
-      "code": "#include <stdio.h>\n\nint fact(int n) {\n    if (n <= 1) return 1;\n    return n * fact(n - 1);\n}\n\nint main() {\n    printf(\"%d\", fact(4));\n    return 0;\n}",
-      "options": [
-        "24",
-        "12",
-        "4",
-        "Stack overflow"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "Özyinelemeli faktöriyel çağrısı: 4 * 3 * 2 * 1 = 24. n <= 1 taban koşulunda durur.",
-        "en": "Recursive factorial computes 4 * 3 * 2 * 1 = 24."
-      }
-    },
-    {
-      "topic": "arrays",
-      "code": "#include <stdio.h>\n\nint main() {\n    // C99 Bileşik Sabit (Compound Literal):\n    int *p = (int[]){10, 20, 30};\n    printf(\"%d\", p[1]);\n    return 0;\n}",
-      "options": [
-        "20",
-        "10",
-        "Derleme hatası",
-        "Tanımsız"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "C99 ile gelen Bileşik Sabitler (Compound Literals) blok kapsamında isimsiz bir otomatik dizi tahsis eder. p[1] 20 değerini döner.",
-        "en": "C99 compound literals (int[]){10, 20, 30} allocate an unnamed automatic array in the current block, allowing p[1] to evaluate to 20."
-      }
-    },
-    {
-      "topic": "preprocessor",
-      "code": "#include <stdio.h>\n\n#define FOO 1\n\nint main() {\n#if FOO == 1\n    printf(\"A\");\n#elif FOO == 2\n    printf(\"B\");\n#else\n    printf(\"C\");\n#endif\n    return 0;\n}",
-      "options": [
-        "A",
-        "B",
-        "C",
-        "Derleme hatası"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "#if önişlemci koşulu derleme öncesinde FOO değerini kontrol eder. FOO 1 olduğu için A basılır; diğer kısımlar derleme çıktısına hiç dahil edilmez.",
-        "en": "Conditional compilation directive #if FOO == 1 evaluates to true, emitting printf(\"A\") and discarding all other branches."
-      }
-    },
-    {
-      "topic": "undefined_behavior",
-      "code": "#include <stdio.h>\n\nint main() {\n    int arr[3] = {10, 20, 30};\n    // Dizi sınırları dışına çıkma:\n    printf(\"%d\", arr[3] >= 0);\n    return 0;\n}",
-      "options": [
-        "Tanımsız Davranış (Undefined Behavior)",
-        "1",
-        "0",
-        "Her zaman hata"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "3 elemanlı dizinin geçerli indeksleri 0, 1 ve 2'dir. arr[3] ile sınır dışına (out-of-bounds) erişmek C standardında tanımsız davranıştır; çöp değer okuyabilir veya çökmeye yol açabilir.",
-        "en": "Valid indices for arr[3] are 0, 1, and 2. Accessing arr[3] is an out-of-bounds read and Undefined Behavior."
-      }
-    },
-    {
-      "topic": "scope",
-      "code": "#include <stdio.h>\n\nint main() {\n    int i = 0;\n    for (int i = 0; i < 2; i++) {\n        // döngü yerel i'si\n    }\n    printf(\"%d\", i);\n    return 0;\n}",
-      "options": [
-        "0",
-        "2",
-        "1",
-        "Derleme hatası"
-      ],
-      "answer": 0,
-      "explanation": {
-        "tr": "C99'da for döngüsü başlığında bildirilen 'int i' döngü bloğuyla sınırlıdır. Döngü bittiğinde dıştaki i değişkeni (değeri 0) etkilenmeden kalır.",
-        "en": "In C99, variables declared within the for loop clause are scoped to the loop. The outer 'i' remains 0."
-      }
+     "tr": "Önce 2, uygunsa 1, sonra 3",
+     "en": "2 first, 1 if allowed, then 3"
     }
-  ]
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "Önce yer var mı diye bakılır, sonra kişi alınır. Kontrol işlemden sonra yapılırsa altıncı kişi çoktan binmiş olur.",
+    "en": "Check for room first and let the person in after. If the check comes later, the sixth person is already inside."
+   }
+  },
+  {
+   "id": "b-logic-robot",
+   "topic": "logic",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int x = 0;\n    char moves[] = \"RRLRL\";\n    for (int i = 0; i < 5; i++) {\n        if (moves[i] == 'R') x++;\n        else x--;\n    }\n    printf(\"%d\", x);\n    return 0;\n}",
+   "options": [
+    "5",
+    "1",
+    "-1",
+    "3"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "Üç kez sağa, iki kez sola gidilir: 3 - 2 = 1.",
+    "en": "Three steps right and two left: 3 - 2 = 1."
+   }
+  },
+  {
+   "id": "b-logic-leap",
+   "topic": "logic",
+   "kind": "fill",
+   "code": "#include <stdio.h>\n\nint main() {\n    int years[] = {2024, 2023};\n    for (int i = 0; i < 2; i++) {\n        printf(\"%d\", years[i] % ___ == 0);\n    }\n    return 0;\n}",
+   "question": {
+    "tr": "2024 için 1, 2023 için 0 yazması gerekiyor. Boşluğa ne gelmeli?",
+    "en": "It should print 1 for 2024 and 0 for 2023. What goes in the blank?"
+   },
+   "options": [
+    "17",
+    "4",
+    "2023",
+    "5"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "2024, 4'e tam bölünür (4 * 506), 2023 bölünmez. Artık yıl kuralının ilk adımı budur.",
+    "en": "2024 divides evenly by 4 (4 * 506) and 2023 does not. This is the first step of the leap year rule."
+   }
+  },
+  {
+   "id": "b-logic-guess",
+   "topic": "logic",
+   "kind": "reason",
+   "code": "int low = 1;\nint high = 100;\n// ?",
+   "question": {
+    "tr": "1 ile 100 arasında bir sayı tuttum. En az tahminle bulmak için ilk soru ne olmalı?",
+    "en": "I picked a number from 1 to 100. Which first question finds it in the fewest guesses?"
+   },
+   "options": [
+    {
+     "tr": "Sayı 50'den büyük mü?",
+     "en": "Is it greater than 50?"
+    },
+    {
+     "tr": "Sayı 1 mi?",
+     "en": "Is it 1?"
+    },
+    {
+     "tr": "Sayı 100 mü?",
+     "en": "Is it 100?"
+    },
+    {
+     "tr": "Sayı 90'dan büyük mü?",
+     "en": "Is it greater than 90?"
+    }
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "50'yi sormak cevap ne olursa olsun ihtimallerin yarısını eler. Bu fikrin adı ikili arama ve en fazla 7 soruda sayıyı bulur.",
+    "en": "Asking about 50 removes half the options whatever the answer is. The idea is called binary search and needs at most 7 questions."
+   }
+  },
+  {
+   "id": "b-logic-lives",
+   "topic": "logic",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int lives = 3;\n    int hits = 5;\n    while (hits > 0 && lives > 0) {\n        lives--;\n        hits--;\n    }\n    printf(\"%d %d\", lives, hits);\n    return 0;\n}",
+   "options": [
+    "-2 0",
+    "0 0",
+    "3 5",
+    "0 2"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "Can bitince döngü durur. 3 darbe alınır, geriye 2 darbe kalır.",
+    "en": "The loop stops when lives run out. Three hits land and two remain."
+   }
+  },
+  {
+   "id": "b-logic-fizz",
+   "topic": "logic",
+   "kind": "fill",
+   "code": "#include <stdio.h>\n\nint main() {\n    int n = 1;\n    while (!(n % 3 == 0 ___ n % 5 == 0)) {\n        n++;\n    }\n    printf(\"%d\", n);\n    return 0;\n}",
+   "question": {
+    "tr": "Hem 3'e hem 5'e bölünen ilk sayıyı (15) bulmak için boşluğa ne gelmeli?",
+    "en": "What goes in the blank to find the first number divisible by both 3 and 5 (15)?"
+   },
+   "options": [
+    "||",
+    "!=",
+    ">",
+    "&&"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "İkisi birden isteniyorsa && gerekir. || olsaydı döngü 3'te dururdu.",
+    "en": "Both at once means &&. With || the loop would stop at 3."
+   }
+  },
+  {
+   "id": "b-logic-first",
+   "topic": "logic",
+   "kind": "reason",
+   "code": "int found = 0;\nfor (int i = 0; i < n; i++) {\n    if (bag[i] == key) found = 1;\n}\nif (found) printf(\"OK\");",
+   "question": {
+    "tr": "found değişkeni ne işe yarar?",
+    "en": "What is the found variable for?"
+   },
+   "options": [
+    {
+     "tr": "Aranan şey görüldü mü, onu hatırlar",
+     "en": "It remembers if the key was seen"
+    },
+    {
+     "tr": "Bulunan yerin sırasını tutar",
+     "en": "It stores the position found"
+    },
+    {
+     "tr": "Döngüyü erkenden durdurur",
+     "en": "It stops the loop early"
+    },
+    {
+     "tr": "Kaç tane bulunduğunu sayar",
+     "en": "It counts how many were found"
+    }
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "found bir bayraktır: bir kez kalkarsa kalkık kalır. Sayısını ya da yerini tutmaz, döngüyü de durdurmaz.",
+    "en": "found is a flag: once raised it stays raised. It holds no count or position and it does not stop the loop."
+   }
+  },
+  {
+   "id": "b-logic-change",
+   "topic": "logic",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int money = 87;\n    int fifty = money / 50;\n    money = money % 50;\n    int ten = money / 10;\n    printf(\"%d %d\", fifty, ten);\n    return 0;\n}",
+   "options": [
+    "1 3",
+    "1 4",
+    "0 8",
+    "1 8"
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "87 liradan bir ellilik çıkar, 37 kalır. 37'den üç onluk çıkar. Para üstü makineleri böyle çalışır.",
+    "en": "One fifty comes out of 87 and leaves 37, which gives three tens. Change machines work like this."
+   }
+  },
+  {
+   "id": "b-logic-xor",
+   "topic": "logic",
+   "kind": "reason",
+   "code": "if (left_switch != right_switch) {\n    lamp_on();\n}",
+   "question": {
+    "tr": "Koşul ne zaman doğru olur?",
+    "en": "When is this condition true?"
+   },
+   "options": [
+    {
+     "tr": "İki anahtar da açıkken",
+     "en": "When both switches are on"
+    },
+    {
+     "tr": "Her durumda",
+     "en": "In every case"
+    },
+    {
+     "tr": "Anahtarlardan yalnızca biri açıkken",
+     "en": "When exactly one switch is on"
+    },
+    {
+     "tr": "İki anahtar da kapalıyken",
+     "en": "When both switches are off"
+    }
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "İki değer farklıysa biri 1, öteki 0'dır. Merdiven başındaki ve sonundaki lamba anahtarları tam böyle çalışır.",
+    "en": "If the two values differ, one is 1 and the other is 0. Stair lights with a switch at each end work exactly like this."
+   }
+  },
+  {
+   "id": "b-logic-queue",
+   "topic": "logic",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int a = 1, b = 2, c = 3;\n    int first = a;\n    a = b;\n    b = c;\n    c = first;\n    printf(\"%d%d%d\", a, b, c);\n    return 0;\n}",
+   "options": [
+    "231",
+    "222",
+    "123",
+    "312"
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "Sıradaki ilk kişi en sona geçer, diğerleri birer adım öne kayar. first değişkeni olmasa 1 kaybolurdu.",
+    "en": "The first in line moves to the back and everyone else steps forward. Without first, the 1 would be lost."
+   }
+  }
+ ],
+ "intermediate": [
+  {
+   "id": "i-arr-index",
+   "topic": "arrays",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int a[] = {10, 20, 30, 40};\n    int i = 1;\n    printf(\"%d\", a[i + 1]);\n    return 0;\n}",
+   "old": "beginner:16",
+   "options": [
+    "30",
+    "20",
+    "40",
+    "21"
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "Dizi sayımı 0'dan başlar. a[2] üçüncü elemandır, yani 30. a[i] + 1 yazsaydık 21 olurdu.",
+    "en": "Arrays count from 0. a[2] is the third element, 30. Writing a[i] + 1 would give 21."
+   }
+  },
+  {
+   "id": "i-arr-zero",
+   "topic": "arrays",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int a[5] = {10, 20};\n    printf(\"%d %d\", a[1], a[2]);\n    return 0;\n}",
+   "old": "beginner:17",
+   "options": [
+    "20 0",
+    "10 20",
+    "20 10",
+    "20 20"
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "Başlangıç listesi kısa kalırsa kalan elemanlar 0 olur.",
+    "en": "When the initializer list is short, the remaining elements become 0."
+   }
+  },
+  {
+   "id": "i-arr-as-index",
+   "topic": "arrays",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int a[] = {2, 0, 3, 1};\n    printf(\"%d\", a[a[0]]);\n    return 0;\n}",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "0"
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "İçten dışa oku: a[0] = 2, sonra a[2] = 3.",
+    "en": "Read from the inside out: a[0] = 2, then a[2] = 3."
+   }
+  },
+  {
+   "id": "i-arr-shift",
+   "topic": "arrays",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int a[] = {1, 2, 3, 4};\n    for (int i = 0; i < 3; i++) {\n        a[i] = a[i + 1];\n    }\n    for (int i = 0; i < 4; i++) printf(\"%d\", a[i]);\n    return 0;\n}",
+   "options": [
+    "2340",
+    "2341",
+    "2344",
+    "1123"
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "Her eleman sağındakini alır. Son elemana dokunulmadığı için 4 iki kez görünür.",
+    "en": "Each element takes the one on its right. The last one is never touched, so 4 appears twice."
+   }
+  },
+  {
+   "id": "i-arr-spread",
+   "topic": "arrays",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int a[] = {1, 2, 3, 4};\n    for (int i = 1; i < 4; i++) {\n        a[i] = a[i - 1];\n    }\n    for (int i = 0; i < 4; i++) printf(\"%d\", a[i]);\n    return 0;\n}",
+   "options": [
+    "1234",
+    "1111",
+    "4123",
+    "1123"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "a[1], a[0]'ı alır ve 1 olur. a[2] de artık 1 olan a[1]'i alır. Değer domino gibi yayılır. Sağa kaydırmak için sondan başlamak gerekir.",
+    "en": "a[1] copies a[0] and becomes 1, then a[2] copies that 1, and so on like dominoes. To shift right you must start from the end."
+   }
+  },
+  {
+   "id": "i-arr-shift-right",
+   "topic": "arrays",
+   "kind": "fill",
+   "code": "#include <stdio.h>\n\nint main() {\n    int a[] = {1, 2, 3, 4};\n    for (___) {\n        a[i] = a[i - 1];\n    }\n    a[0] = 0;\n    for (int i = 0; i < 4; i++) printf(\"%d\", a[i]);\n    return 0;\n}",
+   "question": {
+    "tr": "Diziyi sağa kaydırıp 0123 yazdırmak için boşluğa ne gelmeli?",
+    "en": "What goes in the blank to shift the array right and print 0123?"
+   },
+   "options": [
+    "int i = 1; i < 3; i++",
+    "int i = 3; i > 1; i--",
+    "int i = 1; i < 4; i++",
+    "int i = 3; i > 0; i--"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "Sondan başlayınca her değer üzerine yazılmadan önce taşınmış olur.",
+    "en": "Starting from the end moves each value before it gets overwritten."
+   }
+  },
+  {
+   "id": "i-arr-last",
+   "topic": "arrays",
+   "kind": "fill",
+   "code": "#include <stdio.h>\n\nint main() {\n    int a[] = {5, 6, 7, 8};\n    int n = 4;\n    printf(\"%d\", a[___]);\n    return 0;\n}",
+   "question": {
+    "tr": "Dizinin son elemanını (8) yazdırmak için boşluğa ne gelmeli?",
+    "en": "What goes in the blank to print the last element (8)?"
+   },
+   "options": [
+    "n / 2",
+    "n - 1",
+    "n - 2",
+    "0"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "Numaralar 0'dan başladığı için 4 elemanlı dizinin son numarası 3'tür. a[n] dizinin dışına çıkardı.",
+    "en": "Numbering starts at 0, so the last index of 4 elements is 3. a[n] would fall outside the array."
+   }
+  },
+  {
+   "id": "i-arr-reverse",
+   "topic": "arrays",
+   "kind": "fill",
+   "code": "#include <stdio.h>\n\nint main() {\n    int a[] = {1, 2, 3, 4};\n    int n = 4;\n    for (int i = 0; i < ___; i++) {\n        int t = a[i];\n        a[i] = a[n - 1 - i];\n        a[n - 1 - i] = t;\n    }\n    for (int i = 0; i < n; i++) printf(\"%d\", a[i]);\n    return 0;\n}",
+   "question": {
+    "tr": "Diziyi ters çevirip 4321 yazdırmak için boşluğa ne gelmeli?",
+    "en": "What goes in the blank to reverse the array and print 4321?"
+   },
+   "options": [
+    "n - 1",
+    "n / 2",
+    "1",
+    "n"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "Yarıya kadar gitmek yeter. n'ye kadar gidersen her çifti iki kez takas eder, diziyi eski hâline döndürürsün.",
+    "en": "Going halfway is enough. Go all the way to n and you swap each pair twice, ending up where you started."
+   }
+  },
+  {
+   "id": "i-arr-dup",
+   "topic": "arrays",
+   "kind": "reason",
+   "code": "int flag = 0;\nfor (int i = 0; i < n; i++) {\n    for (int j = i + 1; j < n; j++) {\n        if (a[i] == a[j]) flag = 1;\n    }\n}",
+   "question": {
+    "tr": "Kod neyi kontrol eder?",
+    "en": "What does this code check?"
+   },
+   "options": [
+    {
+     "tr": "Dizi sıralı mı",
+     "en": "Whether the array is sorted"
+    },
+    {
+     "tr": "Dizi tersiyle aynı mı",
+     "en": "Whether it reads the same backwards"
+    },
+    {
+     "tr": "Bütün elemanlar eşit mi",
+     "en": "Whether all elements are equal"
+    },
+    {
+     "tr": "Tekrar eden eleman var mı",
+     "en": "Whether any element repeats"
+    }
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "j = i + 1'den başladığı için her çift bir kez karşılaştırılır. Tek bir eşit çift bile flag'i kaldırır.",
+    "en": "j starts at i + 1, so each pair is compared once. A single equal pair raises the flag."
+   }
+  },
+  {
+   "id": "i-arr-sorted",
+   "topic": "arrays",
+   "kind": "reason",
+   "code": "int ok = 1;\nfor (int i = 0; i < n - 1; i++) {\n    if (a[i] > a[i + 1]) ok = 0;\n}",
+   "question": {
+    "tr": "ok ne zaman 1 olarak kalır?",
+    "en": "When does ok stay 1?"
+   },
+   "options": [
+    {
+     "tr": "Dizi büyükten küçüğe sıralıysa",
+     "en": "If the array goes from large to small"
+    },
+    {
+     "tr": "Dizide tekrar yoksa",
+     "en": "If there are no repeats"
+    },
+    {
+     "tr": "İlk eleman en büyükse",
+     "en": "If the first element is the largest"
+    },
+    {
+     "tr": "Dizi küçükten büyüğe sıralıysa",
+     "en": "If the array goes from small to large"
+    }
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "Yan yana iki elemandan soldaki büyükse sıra bozulmuştur. Hiç böyle bir çift yoksa dizi sıralıdır.",
+    "en": "If the left one of two neighbours is larger, the order is broken. No such pair means the array is sorted."
+   }
+  },
+  {
+   "id": "i-arr-count",
+   "topic": "arrays",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int votes[] = {1, 2, 1, 3, 1, 2};\n    int count[4] = {0};\n    for (int i = 0; i < 6; i++) {\n        count[votes[i]]++;\n    }\n    printf(\"%d %d %d\", count[1], count[2], count[3]);\n    return 0;\n}",
+   "options": [
+    "6 6 6",
+    "3 2 1",
+    "3 3 0",
+    "1 2 3"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "Oyun kendisi sayacın numarası olur. Üç kişi 1'e, iki kişi 2'ye, bir kişi 3'e oy vermiş.",
+    "en": "Each vote is used as the index of a counter. Three people chose 1, two chose 2 and one chose 3."
+   }
+  },
+  {
+   "id": "i-arr-max-index",
+   "topic": "arrays",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int a[] = {4, 9, 2, 7};\n    int m = 0;\n    for (int i = 1; i < 4; i++) {\n        if (a[i] > a[m]) m = i;\n    }\n    printf(\"%d\", m);\n    return 0;\n}",
+   "options": [
+    "9",
+    "3",
+    "0",
+    "1"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "m değeri değil, yeri tutar. En büyük eleman 9 ve onun yeri 1.",
+    "en": "m stores the position, not the value. The largest element is 9 and it sits at index 1."
+   }
+  },
+  {
+   "id": "i-arr-avg",
+   "topic": "arrays",
+   "kind": "fill",
+   "code": "#include <stdio.h>\n\nint main() {\n    int a[] = {1, 2, 3, 4};\n    int sum = 0;\n    for (int i = 0; i < 4; i++) sum += a[i];\n    double avg = ___;\n    printf(\"%.1f\", avg);\n    return 0;\n}",
+   "question": {
+    "tr": "Ortalamanın 2.5 çıkması için boşluğa ne gelmeli?",
+    "en": "What goes in the blank so the average is 2.5?"
+   },
+   "options": [
+    "sum * 4",
+    "sum / 4.0",
+    "sum % 4",
+    "sum / 4"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "10 / 4 iki tamsayıdır ve 2 verir. 4.0 yazınca bölme ondalıklı yapılır.",
+    "en": "10 / 4 uses two ints and gives 2. With 4.0 the division keeps its fraction."
+   }
+  },
+  {
+   "id": "i-arr-2d",
+   "topic": "arrays",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int seats[2][3] = {{1, 0, 1}, {0, 0, 1}};\n    int empty = 0;\n    for (int r = 0; r < 2; r++)\n        for (int c = 0; c < 3; c++)\n            if (seats[r][c] == 0) empty++;\n    printf(\"%d\", empty);\n    return 0;\n}",
+   "options": [
+    "2",
+    "3",
+    "6",
+    "1"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "Sinema salonu gibi düşün: 0 boş, 1 dolu koltuk. İki satırda toplam üç tane 0 var.",
+    "en": "Think of a cinema: 0 is a free seat and 1 is taken. The two rows hold three zeros."
+   }
+  },
+  {
+   "id": "i-arr-diagonal",
+   "topic": "arrays",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int m[3][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};\n    int sum = 0;\n    for (int i = 0; i < 3; i++) sum += m[i][i];\n    printf(\"%d\", sum);\n    return 0;\n}",
+   "options": [
+    "15",
+    "45",
+    "6",
+    "12"
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "Satır ve sütun numarası aynı olan kutular köşegendir: 1 + 5 + 9 = 15.",
+    "en": "Cells whose row equals their column form the diagonal: 1 + 5 + 9 = 15."
+   }
+  },
+  {
+   "id": "i-arr-column",
+   "topic": "arrays",
+   "kind": "fill",
+   "code": "#include <stdio.h>\n\nint main() {\n    int m[3][3] = {{1, 2, 3}, {4, 5, 7}, {7, 8, 9}};\n    int sum = 0;\n    for (int i = 0; i < 3; i++) sum += ___;\n    printf(\"%d\", sum);\n    return 0;\n}",
+   "question": {
+    "tr": "Ortadaki sütunun toplamını (15) bulmak için boşluğa ne gelmeli?",
+    "en": "What goes in the blank to sum the middle column (15)?"
+   },
+   "options": [
+    "m[1][i]",
+    "m[i][2]",
+    "m[i][1]",
+    "m[0][i]"
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "Sütun sabit kalır (1), satır değişir (i): 2 + 5 + 8 = 15. m[1][i] orta satırı toplar ve 16 verirdi.",
+    "en": "The column stays fixed (1) while the row moves (i): 2 + 5 + 8 = 15. m[1][i] would sum the middle row and give 16."
+   }
+  },
+  {
+   "id": "i-str-char",
+   "topic": "strings",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    char name[] = \"ArenaC\";\n    printf(\"%c\", name[1]);\n    return 0;\n}",
+   "old": "beginner:38",
+   "options": [
+    "C",
+    "e",
+    "r",
+    "A"
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "String de bir dizidir ve sayım 0'dan başlar. 1 numaralı harf r'dir.",
+    "en": "A string is an array too and counting starts at 0. Letter number 1 is r."
+   }
+  },
+  {
+   "id": "i-str-len",
+   "topic": "strings",
+   "kind": "output",
+   "code": "#include <stdio.h>\n#include <string.h>\n\nint main() {\n    char word[] = \"kedi\";\n    printf(\"%d %d\", (int)strlen(word), (int)sizeof(word));\n    return 0;\n}",
+   "old": "intermediate:7",
+   "options": [
+    "4 4",
+    "5 5",
+    "4 5",
+    "5 4"
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "strlen görünen harfleri sayar. sizeof sondaki gizli bitiş işaretini ('\\0') de sayar.",
+    "en": "strlen counts the visible letters. sizeof also counts the hidden end marker ('\\0')."
+   }
+  },
+  {
+   "id": "i-str-cut",
+   "topic": "strings",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    char s[] = \"programlama\";\n    s[7] = '\\0';\n    printf(\"%s\", s);\n    return 0;\n}",
+   "old": "beginner:15",
+   "options": [
+    "programlama",
+    "programl",
+    "program",
+    "lama"
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "'\\0' string'in bittiği yerdir. 7 numaralı yere konunca ilk 7 harf görünür, gerisi bellekte dursa da yazılmaz.",
+    "en": "'\\0' marks where a string ends. Placed at index 7 it leaves the first 7 letters visible, even though the rest is still in memory."
+   }
+  },
+  {
+   "id": "i-str-count",
+   "topic": "strings",
+   "kind": "reason",
+   "code": "int n = 0;\nfor (int i = 0; s[i] != '\\0'; i++) {\n    if (s[i] == 'a') n++;\n}",
+   "question": {
+    "tr": "Bu kod n'de neyi bulur?",
+    "en": "What does this code find in n?"
+   },
+   "options": [
+    {
+     "tr": "İlk a harfinin yerini",
+     "en": "Where the first a is"
+    },
+    {
+     "tr": "Kaç tane a harfi olduğunu",
+     "en": "How many letters a there are"
+    },
+    {
+     "tr": "String'in uzunluğunu",
+     "en": "The length of the string"
+    },
+    {
+     "tr": "a olmayan harf sayısını",
+     "en": "How many letters are not a"
+    }
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "String'in sonuna kadar gidilir ve a görüldükçe n artar.",
+    "en": "It walks to the end of the string and bumps n for each a."
+   }
+  },
+  {
+   "id": "i-str-palin",
+   "topic": "strings",
+   "kind": "reason",
+   "code": "int ok = 1;\nint n = strlen(s);\nfor (int i = 0; i < n / 2; i++) {\n    if (s[i] != s[n - 1 - i]) ok = 0;\n}",
+   "question": {
+    "tr": "ok hangi kelime için 1 kalır?",
+    "en": "For which word does ok stay 1?"
+   },
+   "options": [
+    "masal",
+    "kitap",
+    "kayak",
+    "araba"
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "İlk harf sonuncuyla, ikinci harf sondan ikinciyle karşılaştırılır. kayak tersten de kayak okunur.",
+    "en": "The first letter is compared with the last, the second with the one before last. kayak reads the same backwards."
+   }
+  },
+  {
+   "id": "i-str-loop",
+   "topic": "strings",
+   "kind": "fill",
+   "code": "#include <stdio.h>\n\nint main() {\n    char s[] = \"zar\";\n    for (int i = 0; ___; i++) {\n        printf(\"%c\", s[i]);\n    }\n    return 0;\n}",
+   "question": {
+    "tr": "Kelimenin bütün harflerini yazıp durması için boşluğa ne gelmeli?",
+    "en": "What goes in the blank so it prints every letter and stops?"
+   },
+   "options": [
+    "s[i] != 'r'",
+    "i < 2",
+    "s[i] == '\\0'",
+    "s[i] != '\\0'"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "String'in bittiğini '\\0' söyler. Uzunluğu bilmesen de bu koşul her kelimede çalışır.",
+    "en": "'\\0' tells you the string is over. This condition works for any word even if you do not know its length."
+   }
+  },
+  {
+   "id": "i-str-upper",
+   "topic": "strings",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    char s[] = \"cok\";\n    for (int i = 0; s[i]; i++) {\n        s[i] = s[i] - 'a' + 'A';\n    }\n    printf(\"%s\", s);\n    return 0;\n}",
+   "options": [
+    "abc",
+    "cok",
+    "Cok",
+    "COK"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "s[i] - 'a' harfin alfabedeki sırasını verir. 'A' eklenince aynı sıradaki büyük harfe ulaşılır.",
+    "en": "s[i] - 'a' gives the letter's place in the alphabet. Adding 'A' lands on the capital letter at the same place."
+   }
+  },
+  {
+   "id": "i-str-caesar",
+   "topic": "strings",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    char s[] = \"abc\";\n    for (int i = 0; s[i]; i++) {\n        s[i] = s[i] + 1;\n    }\n    printf(\"%s\", s);\n    return 0;\n}",
+   "options": [
+    "abc",
+    "bcd",
+    "zab",
+    "abd"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "Her harf bir sonrakine kayar. Bu, bilinen en eski şifrelerden Sezar şifresinin en basit hâlidir.",
+    "en": "Every letter moves to the next one. This is the simplest form of the Caesar cipher, one of the oldest known ciphers."
+   }
+  },
+  {
+   "id": "i-str-decrypt",
+   "topic": "strings",
+   "kind": "fill",
+   "code": "#include <stdio.h>\n\nint main() {\n    char s[] = \"dbu\";\n    for (int i = 0; s[i]; i++) {\n        s[i] = s[i] ___ 1;\n    }\n    printf(\"%s\", s);\n    return 0;\n}",
+   "question": {
+    "tr": "\"dbu\" şifresini çözüp cat yazdırmak için boşluğa ne gelmeli?",
+    "en": "What goes in the blank to decrypt \"dbu\" and print cat?"
+   },
+   "options": [
+    "*",
+    "+",
+    "/",
+    "-"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "Şifrelerken 1 ileri gidildiyse çözerken 1 geri gidilir. Şifre çözmek, şifrelemenin tersini yapmaktır.",
+    "en": "If encryption moved 1 forward, decryption moves 1 back. Decrypting means undoing the encryption."
+   }
+  },
+  {
+   "id": "i-str-compare",
+   "topic": "strings",
+   "kind": "reason",
+   "code": "char a[] = \"elma\";\nchar b[] = \"elma\";\nif (/* ? */) printf(\"OK\");",
+   "question": {
+    "tr": "a ve b aynı kelimeyi tutuyor mu diye bakmanın doğru yolu hangisi?",
+    "en": "What is the right way to check that a and b hold the same word?"
+   },
+   "old": "intermediate:39",
+   "options": [
+    "strcmp(a, b) == 0",
+    "a == b",
+    "strcmp(a, b) == 1",
+    "a = b"
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "a == b kelimeleri değil, bellekteki adresleri karşılaştırır. strcmp harf harf bakar ve aynıysa 0 döndürür, yani fark yok der.",
+    "en": "a == b compares addresses in memory and ignores the letters. strcmp checks letter by letter and returns 0 when there is no difference."
+   }
+  },
+  {
+   "id": "i-str-digits",
+   "topic": "strings",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    char s[] = \"42\";\n    int n = 0;\n    for (int i = 0; s[i]; i++) {\n        n = n * 10 + (s[i] - '0');\n    }\n    printf(\"%d\", n + 1);\n    return 0;\n}",
+   "options": [
+    "7",
+    "421",
+    "53",
+    "43"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "Önce n = 4, sonra 4 * 10 + 2 = 42. Yazı artık gerçek bir sayıdır, 1 eklenince 43 olur.",
+    "en": "First n = 4, then 4 * 10 + 2 = 42. The text is now a real number, so adding 1 gives 43."
+   }
+  },
+  {
+   "id": "i-str-space",
+   "topic": "strings",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    char s[] = \"bir iki uc\";\n    int words = 1;\n    for (int i = 0; s[i]; i++) {\n        if (s[i] == ' ') words++;\n    }\n    printf(\"%d\", words);\n    return 0;\n}",
+   "options": [
+    "2",
+    "1",
+    "10",
+    "3"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "Kelime sayısı, boşluk sayısından bir fazladır. words bu yüzden 1'den başlar.",
+    "en": "There is one more word than there are spaces, which is why words starts at 1."
+   }
+  },
+  {
+   "id": "i-fn-copy",
+   "topic": "functions",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nvoid add_one(int n) {\n    n++;\n}\n\nint main() {\n    int x = 5;\n    add_one(x);\n    printf(\"%d\", x);\n    return 0;\n}",
+   "old": "beginner:27",
+   "options": [
+    "0",
+    "1",
+    "6",
+    "5"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "Fonksiyon x'in kopyasını alır ve kopyayı artırır. Asıl x yerinde durur.",
+    "en": "The function gets a copy of x and bumps the copy. The real x stays put."
+   }
+  },
+  {
+   "id": "i-fn-return",
+   "topic": "functions",
+   "kind": "fill",
+   "code": "#include <stdio.h>\n\nint add_one(int n) {\n    return n + 1;\n}\n\nint main() {\n    int x = 5;\n    ___;\n    printf(\"%d\", x);\n    return 0;\n}",
+   "question": {
+    "tr": "x'in 6 olması için boşluğa ne gelmeli?",
+    "en": "What goes in the blank so x becomes 6?"
+   },
+   "options": [
+    "x = add_one(6)",
+    "add_one(6)",
+    "add_one(x)",
+    "x = add_one(x)"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "Fonksiyon sonucu geri verir ama onu bir yere koymak senin işin. Sadece add_one(x) yazarsan sonuç çöpe gider.",
+    "en": "The function hands back a result and storing it is your job. Calling add_one(x) alone throws the result away."
+   }
+  },
+  {
+   "id": "i-fn-nested",
+   "topic": "functions",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint twice(int n) {\n    return n * 2;\n}\n\nint main() {\n    printf(\"%d\", twice(twice(3)));\n    return 0;\n}",
+   "options": [
+    "12",
+    "18",
+    "6",
+    "9"
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "İçteki çağrı önce çalışır: twice(3) = 6. Sonra twice(6) = 12.",
+    "en": "The inner call runs first: twice(3) = 6. Then twice(6) = 12."
+   }
+  },
+  {
+   "id": "i-fn-early",
+   "topic": "functions",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint check(int n) {\n    if (n > 10) return 1;\n    if (n > 5) return 2;\n    return 3;\n}\n\nint main() {\n    printf(\"%d\", check(12));\n    return 0;\n}",
+   "options": [
+    "123",
+    "3",
+    "2",
+    "1"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "return fonksiyonu o anda bitirir. İlk koşul doğru olduğu için ötekilere sıra gelmez.",
+    "en": "return ends the function on the spot. The first condition is true, so the others are never reached."
+   }
+  },
+  {
+   "id": "i-fn-prime",
+   "topic": "functions",
+   "kind": "reason",
+   "code": "int test(int n) {\n    for (int i = 2; i < n; i++) {\n        if (n % i == 0) return 0;\n    }\n    return 1;\n}",
+   "question": {
+    "tr": "Fonksiyon n için ne söyler? (n 2 veya daha büyük)",
+    "en": "What does the function say about n? (n is 2 or more)"
+   },
+   "options": [
+    {
+     "tr": "n'nin kaç böleni var",
+     "en": "How many divisors n has"
+    },
+    {
+     "tr": "n çift mi",
+     "en": "Whether n is even"
+    },
+    {
+     "tr": "n asal mı",
+     "en": "Whether n is prime"
+    },
+    {
+     "tr": "n tek mi",
+     "en": "Whether n is odd"
+    }
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "2'den n - 1'e kadar bir bölen bulunursa 0 döner. Hiç bulunmazsa sayı asaldır.",
+    "en": "If any divisor turns up between 2 and n - 1 it returns 0. If none does, the number is prime."
+   }
+  },
+  {
+   "id": "i-fn-mystery-abs",
+   "topic": "functions",
+   "kind": "reason",
+   "code": "int f(int n) {\n    if (n < 0) return -n;\n    return n;\n}",
+   "question": {
+    "tr": "f(n) neyi verir?",
+    "en": "What does f(n) return?"
+   },
+   "options": [
+    {
+     "tr": "n'nin mutlak değerini",
+     "en": "The absolute value of n"
+    },
+    {
+     "tr": "n'nin negatifini",
+     "en": "The negative of n"
+    },
+    {
+     "tr": "n'nin karesini",
+     "en": "The square of n"
+    },
+    {
+     "tr": "Her zaman 0 veya 1",
+     "en": "Always 0 or 1"
+    }
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "Negatifse işareti çevrilir, değilse olduğu gibi kalır. Yani sayının sıfıra uzaklığı.",
+    "en": "A negative number gets its sign flipped and others stay as they are. That is the distance from zero."
+   }
+  },
+  {
+   "id": "i-fn-clamp",
+   "topic": "functions",
+   "kind": "reason",
+   "code": "int volume(int v) {\n    if (v < 0) return 0;\n    if (v > 100) return 100;\n    return v;\n}",
+   "question": {
+    "tr": "volume(130) ne döndürür?",
+    "en": "What does volume(130) return?"
+   },
+   "options": [
+    "0",
+    "130",
+    "100",
+    "30"
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "Değer 0 ile 100 arasına sıkıştırılır. Ses düğmesini ne kadar çevirirsen çevir 100'ü geçmez.",
+    "en": "The value is squeezed between 0 and 100. Turn the knob as far as you like, it never passes 100."
+   }
+  },
+  {
+   "id": "i-fn-power",
+   "topic": "functions",
+   "kind": "fill",
+   "code": "#include <stdio.h>\n\nint power(int base, int exp) {\n    int result = ___;\n    for (int i = 0; i < exp; i++) {\n        result *= base;\n    }\n    return result;\n}\n\nint main() {\n    printf(\"%d\", power(2, 5));\n    return 0;\n}",
+   "question": {
+    "tr": "2'nin 5. kuvvetini (32) hesaplamak için boşluğa ne gelmeli?",
+    "en": "What goes in the blank to compute 2 to the power 5 (32)?"
+   },
+   "options": [
+    "exp",
+    "base",
+    "0",
+    "1"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "Çarpmada başlangıç değeri 1'dir. 0 ile başlarsan sonuç hep 0 kalır, base ile başlarsan bir fazla çarpmış olursun.",
+    "en": "A running product starts at 1. Start at 0 and it stays 0, start at base and you multiply once too often."
+   }
+  },
+  {
+   "id": "i-fn-static",
+   "topic": "scope",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nvoid hit() {\n    static int count = 0;\n    count++;\n    printf(\"%d\", count);\n}\n\nint main() {\n    hit();\n    hit();\n    hit();\n    return 0;\n}",
+   "old": "intermediate:18",
+   "options": [
+    "012",
+    "333",
+    "111",
+    "123"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "static değişken fonksiyon bitince silinmez, bir sonraki çağrıda kaldığı yerden devam eder.",
+    "en": "A static variable survives the end of the function and picks up where it left off on the next call."
+   }
+  },
+  {
+   "id": "i-fn-local",
+   "topic": "scope",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nvoid hit() {\n    int count = 0;\n    count++;\n    printf(\"%d\", count);\n}\n\nint main() {\n    hit();\n    hit();\n    hit();\n    return 0;\n}",
+   "options": [
+    "111",
+    "123",
+    "012",
+    "000"
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "count her çağrıda yeniden doğar ve 0'dan başlar. Hatırlaması için static olması gerekirdi.",
+    "en": "count is born again on every call and starts at 0. To remember, it would have to be static."
+   }
+  },
+  {
+   "id": "i-scope-shadow",
+   "topic": "scope",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int x = 5;\n    {\n        int x = 10;\n        x++;\n    }\n    printf(\"%d\", x);\n    return 0;\n}",
+   "old": "beginner:26",
+   "options": [
+    "6",
+    "10",
+    "11",
+    "5"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "İçerideki x, aynı adlı başka bir değişkendir ve süslü parantez kapanınca yok olur.",
+    "en": "The inner x is a different variable with the same name and it disappears when the brace closes."
+   }
+  },
+  {
+   "id": "i-scope-global",
+   "topic": "scope",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint total = 0;\n\nvoid earn(int n) {\n    total += n;\n}\n\nint main() {\n    earn(10);\n    earn(5);\n    printf(\"%d\", total);\n    return 0;\n}",
+   "options": [
+    "0",
+    "10",
+    "15",
+    "5"
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "total fonksiyonların dışında tanımlı olduğu için herkes aynı değişkeni görür.",
+    "en": "total is defined outside the functions, so everyone shares the same variable."
+   }
+  },
+  {
+   "id": "i-scope-who",
+   "topic": "scope",
+   "kind": "reason",
+   "code": "#include <stdio.h>\n\nint a = 1;\n\nvoid g() { printf(\"%d\", a); }\n\nvoid f() {\n    int a = 2;\n    g();\n}\n\nint main() {\n    f();\n    return 0;\n}",
+   "question": {
+    "tr": "g() neden 1 yazar?",
+    "en": "Why does g() print 1?"
+   },
+   "old": "expert:26",
+   "options": [
+    {
+     "tr": "a sabit bir değerdir",
+     "en": "a is a constant"
+    },
+    {
+     "tr": "g, f'den önce çalışır",
+     "en": "g runs before f"
+    },
+    {
+     "tr": "g yalnızca dıştaki a'yı görür",
+     "en": "g only sees the outer a"
+    },
+    {
+     "tr": "f'deki a hiç oluşmaz",
+     "en": "the a in f is never created"
+    }
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "Bir fonksiyon, onu çağıranın yerel değişkenlerini göremez. g yazıldığı yerden bakar ve dıştaki a'yı bulur.",
+    "en": "A function cannot see its caller's local variables. g looks from where it was written and finds the outer a."
+   }
+  },
+  {
+   "id": "i-loop-pairs",
+   "topic": "loops",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int n = 0;\n    for (int i = 0; i < 4; i++) {\n        for (int j = i + 1; j < 4; j++) {\n            n++;\n        }\n    }\n    printf(\"%d\", n);\n    return 0;\n}",
+   "options": [
+    "16",
+    "6",
+    "12",
+    "4"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "4 kişi birbiriyle birer kez tokalaşırsa kaç tokalaşma olur sorusu: 3 + 2 + 1 = 6.",
+    "en": "Four people each shake hands once with everyone else: 3 + 2 + 1 = 6 handshakes."
+   }
+  },
+  {
+   "id": "i-loop-digit-sum",
+   "topic": "loops",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int n = 482;\n    int sum = 0;\n    while (n > 0) {\n        sum += n % 10;\n        n /= 10;\n    }\n    printf(\"%d\", sum);\n    return 0;\n}",
+   "options": [
+    "284",
+    "12",
+    "14",
+    "482"
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "% 10 son basamağı alır, / 10 onu siler. 2 + 8 + 4 = 14.",
+    "en": "% 10 grabs the last digit and / 10 removes it. 2 + 8 + 4 = 14."
+   }
+  },
+  {
+   "id": "i-loop-reverse",
+   "topic": "loops",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int n = 123;\n    int r = 0;\n    while (n > 0) {\n        r = r * 10 + n % 10;\n        n /= 10;\n    }\n    printf(\"%d\", r);\n    return 0;\n}",
+   "options": [
+    "3210",
+    "321",
+    "123",
+    "6"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "r sırayla 3, 32, 321 olur. Her turda sola bir basamak yer açılır, son basamak oraya konur.",
+    "en": "r becomes 3, 32, 321. Each round makes room for one digit and drops the last digit in."
+   }
+  },
+  {
+   "id": "i-loop-two-ends",
+   "topic": "loops",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int left = 0, right = 9;\n    int steps = 0;\n    while (left < right) {\n        left++;\n        right -= 2;\n        steps++;\n    }\n    printf(\"%d\", steps);\n    return 0;\n}",
+   "options": [
+    "4",
+    "5",
+    "9",
+    "3"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "(1,7), (2,5), (3,3). Üçüncü adımda buluşurlar ve döngü biter.",
+    "en": "(1,7), (2,5), (3,3). They meet at the third step and the loop ends."
+   }
+  },
+  {
+   "id": "i-loop-while-post",
+   "topic": "loops",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int i = 3;\n    while (i--) {\n        printf(\"%d\", i);\n    }\n    return 0;\n}",
+   "old": "beginner:8",
+   "options": [
+    "210",
+    "321",
+    "21",
+    "3210"
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "Koşulda eski değer kontrol edilir, içeride azalmış değer yazılır. i 1 iken koşul doğrudur ve 0 yazılır.",
+    "en": "The condition checks the old value and the body prints the reduced one. When i is 1 the check passes and 0 is printed."
+   }
+  },
+  {
+   "id": "i-loop-inner-break",
+   "topic": "loops",
+   "kind": "reason",
+   "code": "for (int i = 0; i < 3; i++) {\n    for (int j = 0; j < 3; j++) {\n        if (j == 1) break;\n        printf(\"*\");\n    }\n}",
+   "question": {
+    "tr": "break hangi döngüyü bitirir?",
+    "en": "Which loop does break end?"
+   },
+   "options": [
+    {
+     "tr": "Yalnızca dıştaki döngüyü",
+     "en": "Only the outer loop"
+    },
+    {
+     "tr": "Bütün programı",
+     "en": "The whole program"
+    },
+    {
+     "tr": "İki döngüyü birden",
+     "en": "Both loops"
+    },
+    {
+     "tr": "Yalnızca içteki döngüyü",
+     "en": "Only the inner loop"
+    }
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "break en yakın döngüden çıkarır. Dış döngü 3 kez dönmeye devam eder ve toplam 3 yıldız yazılır.",
+    "en": "break leaves the nearest loop. The outer loop still runs 3 times, so 3 stars are printed."
+   }
+  },
+  {
+   "id": "i-loop-times-table",
+   "topic": "loops",
+   "kind": "fill",
+   "code": "#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 3; i++) {\n        printf(\"%d \", ___);\n    }\n    return 0;\n}",
+   "question": {
+    "tr": "7 çarpım tablosunun ilk üçünü (7 14 21) yazması için boşluğa ne gelmeli?",
+    "en": "What goes in the blank to print the first three multiples of 7 (7 14 21)?"
+   },
+   "options": [
+    "i % 7",
+    "i * 7",
+    "7",
+    "i + 7"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "i sırayla 1, 2, 3 olur ve her biri 7 ile çarpılır.",
+    "en": "i goes 1, 2, 3 and each one is multiplied by 7."
+   }
+  },
+  {
+   "id": "i-cond-fall",
+   "topic": "conditions",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int level = 2;\n    int gold = 0;\n    switch (level) {\n        case 3: gold += 100;\n        case 2: gold += 50;\n        case 1: gold += 10;\n    }\n    printf(\"%d\", gold);\n    return 0;\n}",
+   "old": "beginner:9",
+   "options": [
+    "10",
+    "60",
+    "50",
+    "160"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "break olmadığı için case 2'den girip aşağı akar: 50 + 10. Burada bilerek yapılmış, üst seviye alt seviyelerin ödülünü de alıyor.",
+    "en": "There is no break, so it enters at case 2 and falls down: 50 + 10. Here it is on purpose: higher levels also get the lower rewards."
+   }
+  },
+  {
+   "id": "i-op-short",
+   "topic": "operators",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int a = 0;\n    int b = 5;\n    if (a && ++b) {\n        printf(\"X\");\n    }\n    printf(\"%d\", b);\n    return 0;\n}",
+   "old": "beginner:6",
+   "options": [
+    "X6",
+    "6",
+    "5",
+    "X5"
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "a yanlış olunca sonuç belli olur ve && sağ tarafa hiç bakmaz. ++b çalışmaz.",
+    "en": "Once a is false the answer is settled and && never looks at the right side. ++b does not run."
+   }
+  },
+  {
+   "id": "i-op-guard",
+   "topic": "operators",
+   "kind": "reason",
+   "code": "if (n != 0 && total / n > 10) {\n    printf(\"OK\");\n}",
+   "question": {
+    "tr": "n != 0 kontrolü neden başa yazılmış?",
+    "en": "Why is the n != 0 check written first?"
+   },
+   "options": [
+    {
+     "tr": "n 0 iken bölme yapılmasın diye",
+     "en": "So the division is skipped when n is 0"
+    },
+    {
+     "tr": "Kod daha kısa olsun diye",
+     "en": "To make the code shorter"
+    },
+    {
+     "tr": "total sıfırlanmasın diye",
+     "en": "So total is not reset"
+    },
+    {
+     "tr": "Sıranın bir önemi yok",
+     "en": "The order does not matter"
+    }
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "&& soldan sağa çalışır ve sol yanlışsa durur. Bu sıra sıfıra bölmeyi engeller, ters yazılsa program çökerdi.",
+    "en": "&& works left to right and stops when the left is false. This order prevents division by zero, and reversing it would crash."
+   }
+  },
+  {
+   "id": "i-op-range",
+   "topic": "operators",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int x = 10;\n    if (1 < x < 5) {\n        printf(\"IN\");\n    } else {\n        printf(\"OUT\");\n    }\n    return 0;\n}",
+   "old": "advanced:13",
+   "options": [
+    "1",
+    "IN",
+    "OUT",
+    "10"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "Matematikteki gibi okunmaz. Önce 1 < 10 hesaplanır ve 1 çıkar, sonra 1 < 5 doğru olur. Doğrusu: 1 < x && x < 5.",
+    "en": "It does not read like maths. 1 < 10 gives 1 first and then 1 < 5 is true. The right way is 1 < x && x < 5."
+   }
+  },
+  {
+   "id": "i-struct-sum",
+   "topic": "structs",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nstruct Item {\n    int price;\n    int count;\n};\n\nint main() {\n    struct Item tea = {15, 4};\n    printf(\"%d\", tea.price * tea.count);\n    return 0;\n}",
+   "old": "beginner:39",
+   "options": [
+    "15",
+    "60",
+    "19",
+    "4"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "struct, birbiriyle ilgili bilgileri tek pakette toplar. 15 liralık çaydan 4 tane: 60.",
+    "en": "A struct keeps related facts in one package. Four teas at 15 each make 60."
+   }
+  },
+  {
+   "id": "i-struct-copy",
+   "topic": "structs",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nstruct Point { int x; int y; };\n\nint main() {\n    struct Point p = {10, 20};\n    struct Point q = p;\n    q.x = 99;\n    printf(\"%d %d\", p.x, q.x);\n    return 0;\n}",
+   "old": "advanced:23",
+   "options": [
+    "10 99",
+    "99 99",
+    "99 10",
+    "10 10"
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "q = p bütün paketi kopyalar. Kopyadaki değişiklik asıl pakete dokunmaz.",
+    "en": "q = p copies the whole package. Changing the copy leaves the original alone."
+   }
+  },
+  {
+   "id": "i-logic-second",
+   "topic": "logic",
+   "kind": "reason",
+   "code": "int first = a[0], second = -1;\nfor (int i = 1; i < 3; i++) {\n    if (a[i] > first) {\n        second = first;\n        first = a[i];\n    }\n}",
+   "question": {
+    "tr": "Hangi dizi için second doğru sonucu (ikinci en büyük) verMEZ?",
+    "en": "For which array does second NOT give the second largest value?"
+   },
+   "options": [
+    "{1, 5, 9}",
+    "{5, 1, 9}",
+    "{2, 3, 4}",
+    "{9, 5, 7}"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "En büyük baştaysa koşul hiç doğru olmaz ve second -1 kalır. Eksik olan, first'ten küçük ama second'dan büyük sayıları yakalayan bir else if.",
+    "en": "If the largest comes first the condition is never true and second stays -1. What is missing is an else if for values between second and first."
+   }
+  },
+  {
+   "id": "i-logic-password",
+   "topic": "logic",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int secret = 742;\n    int tries[] = {111, 742, 555, 742};\n    int used = 0;\n    for (int i = 0; i < 4; i++) {\n        used++;\n        if (tries[i] == secret) break;\n    }\n    printf(\"%d\", used);\n    return 0;\n}",
+   "options": [
+    "3",
+    "2",
+    "1",
+    "4"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "İkinci denemede şifre tutar ve break ile çıkılır.",
+    "en": "The second try matches and break leaves the loop."
+   }
+  },
+  {
+   "id": "i-logic-lock",
+   "topic": "logic",
+   "kind": "fill",
+   "code": "#include <stdio.h>\n\nint main() {\n    int wrong = 0;\n    for (int i = 0; i < 3; i++) {\n        wrong++;\n        if (___) {\n            printf(\"LOCKED\");\n        }\n    }\n    return 0;\n}",
+   "question": {
+    "tr": "Üç yanlış denemeden sonra hesap kilitlenmeli (LOCKED). Boşluğa ne gelmeli?",
+    "en": "The account must lock after three wrong tries (LOCKED). What goes in the blank?"
+   },
+   "options": [
+    "wrong > 3",
+    "wrong >= 2",
+    "wrong == 3",
+    "i == 3"
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "wrong sırayla 1, 2, 3 olur ve kilit üçüncüde devreye girer. >= 2 iki kez yazardı, i ise 3'e hiç ulaşmaz.",
+    "en": "wrong goes 1, 2, 3 and the lock kicks in on the third. >= 2 would print twice, and i never reaches 3."
+   }
+  },
+  {
+   "id": "i-logic-gcd-table",
+   "topic": "logic",
+   "kind": "reason",
+   "code": "#include <stdio.h>\n\nint main() {\n    int a = 12, b = 18;\n    int d = a;\n    while (a % d != 0 || b % d != 0) {\n        d--;\n    }\n    printf(\"%d\", d);\n    return 0;\n}",
+   "question": {
+    "tr": "Kod ekrana ne yazar?",
+    "en": "What does the code print?"
+   },
+   "options": [
+    "2",
+    "12",
+    "6",
+    "36"
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "d 12'den aşağı iner ve ikisini de bölen ilk sayıda durur. Bu, en büyük ortak bölendir.",
+    "en": "d walks down from 12 and stops at the first number that divides both. That is the greatest common divisor."
+   }
+  },
+  {
+   "id": "i-logic-streak",
+   "topic": "logic",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int days[] = {1, 1, 0, 1, 1, 1, 0};\n    int now = 0, best = 0;\n    for (int i = 0; i < 7; i++) {\n        if (days[i]) now++;\n        else now = 0;\n        if (now > best) best = now;\n    }\n    printf(\"%d\", best);\n    return 0;\n}",
+   "options": [
+    "0",
+    "5",
+    "2",
+    "3"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "Gün kaçırılınca sayaç sıfırlanır, en iyi seri best içinde kalır. En uzun kesintisiz seri 3 gün.",
+    "en": "Missing a day resets the counter while best keeps the record. The longest unbroken run is 3 days."
+   }
+  },
+  {
+   "id": "i-logic-early-return",
+   "topic": "logic",
+   "kind": "reason",
+   "code": "int find(int *a, int n, int key) {\n    for (int i = 0; i < n; i++) {\n        if (a[i] == key) return i;\n        else return -1;\n    }\n    return -1;\n}",
+   "question": {
+    "tr": "Fonksiyon aranan sayı yoksa -1 vermeli. Hata nerede?",
+    "en": "The function should give -1 when the key is missing. What is wrong?"
+   },
+   "options": [
+    {
+     "tr": "Döngü bir eleman fazla dönüyor",
+     "en": "The loop runs one element too far"
+    },
+    {
+     "tr": "-1 yerine 0 döndürmesi gerekiyor",
+     "en": "It should return 0 instead of -1"
+    },
+    {
+     "tr": "Bulunca değil, bulamayınca devam ediyor",
+     "en": "It continues only when it finds nothing"
+    },
+    {
+     "tr": "Yalnızca ilk elemana bakıp çıkıyor",
+     "en": "It leaves after checking the first element"
+    }
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "else return -1 daha ilk turda fonksiyonu bitirir. \"Yok\" diyebilmek için bütün elemanlara bakmış olmak gerekir.",
+    "en": "else return -1 ends the function in the very first round. You can only say \"not here\" after looking at every element."
+   }
+  }
+ ],
+ "advanced": [
+  {
+   "id": "a-ptr-write",
+   "topic": "pointers",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int a = 10;\n    int *p = &a;\n    *p = 25;\n    printf(\"%d\", a);\n    return 0;\n}",
+   "old": "beginner:12",
+   "options": [
+    "35",
+    "10",
+    "0",
+    "25"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "p, a'nın adresini tutar. *p = 25 demek \"o adresteki kutuya 25 koy\" demektir, o kutu da a'dır.",
+    "en": "p holds the address of a. *p = 25 means \"put 25 in the box at that address\", and that box is a."
+   }
+  },
+  {
+   "id": "a-ptr-alias",
+   "topic": "pointers",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int x = 5;\n    int *p = &x;\n    int *q = p;\n    *q = 15;\n    printf(\"%d\", *p);\n    return 0;\n}",
+   "old": "advanced:18",
+   "options": [
+    "15",
+    "20",
+    "0",
+    "5"
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "p ve q aynı adresi gösterir. Birinden yapılan değişikliği öteki de görür, çünkü ortada tek bir x var.",
+    "en": "p and q point at the same address. A change through one is seen through the other because there is only one x."
+   }
+  },
+  {
+   "id": "a-ptr-retarget",
+   "topic": "pointers",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int a = 1, b = 2;\n    int *p = &a;\n    p = &b;\n    *p = 9;\n    printf(\"%d %d\", a, b);\n    return 0;\n}",
+   "options": [
+    "1 2",
+    "9 2",
+    "9 9",
+    "1 9"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "p = &b işaretçinin yönünü değiştirir. Sonraki yazma b'ye gider, a olduğu gibi kalır.",
+    "en": "p = &b changes where the pointer aims. The next write goes to b and a stays as it was."
+   }
+  },
+  {
+   "id": "a-ptr-value-copy",
+   "topic": "pointers",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int a = 1, b = 2;\n    int *p = &a, *q = &b;\n    *p = *q;\n    b = 7;\n    printf(\"%d %d\", a, b);\n    return 0;\n}",
+   "options": [
+    "2 2",
+    "2 7",
+    "1 7",
+    "7 7"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "*p = *q adresi değil değeri kopyalar, a 2 olur. İşaretçiler hâlâ farklı kutuları gösterdiği için b'nin 7 olması a'yı etkilemez.",
+    "en": "*p = *q copies the value, so a becomes 2. The pointers still aim at different boxes, so b turning 7 does not affect a."
+   }
+  },
+  {
+   "id": "a-ptr-swap",
+   "topic": "pointers",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nvoid swap(int *x, int *y) {\n    int temp = *x;\n    *x = *y;\n    *y = temp;\n}\n\nint main() {\n    int a = 10, b = 20;\n    swap(&a, &b);\n    printf(\"%d %d\", a, b);\n    return 0;\n}",
+   "old": "intermediate:21",
+   "options": [
+    "20 10",
+    "10 20",
+    "10 10",
+    "20 20"
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "Fonksiyona adresler verildiği için asıl değişkenlere ulaşır ve onları takas eder.",
+    "en": "The function receives addresses, so it reaches the real variables and swaps them."
+   }
+  },
+  {
+   "id": "a-ptr-call",
+   "topic": "pointers",
+   "kind": "fill",
+   "code": "#include <stdio.h>\n\nvoid bonus(int *s) {\n    *s += 5;\n}\n\nint main() {\n    int score = 10;\n    ___;\n    printf(\"%d\", score);\n    return 0;\n}",
+   "question": {
+    "tr": "Puanın 15 olması için fonksiyon nasıl çağrılmalı?",
+    "en": "How should the function be called so the score becomes 15?"
+   },
+   "options": [
+    "bonus(score)",
+    "bonus(&score)",
+    "bonus(*score)",
+    "*bonus(score)"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "Fonksiyon bir adres bekliyor. & işareti \"değişkenin adresi\" demektir.",
+    "en": "The function expects an address and & means \"the address of the variable\"."
+   }
+  },
+  {
+   "id": "a-ptr-why",
+   "topic": "pointers",
+   "kind": "reason",
+   "code": "void swap(int x, int y) {\n    int t = x;\n    x = y;\n    y = t;\n}",
+   "question": {
+    "tr": "Bu fonksiyon neden işe yaramaz?",
+    "en": "Why does this function not work?"
+   },
+   "options": [
+    {
+     "tr": "t değişkeni gereksizdir",
+     "en": "The t variable is not needed"
+    },
+    {
+     "tr": "Yalnızca kopyaları takas eder",
+     "en": "It only swaps copies"
+    },
+    {
+     "tr": "x ve y aynı kutudadır",
+     "en": "x and y share one box"
+    },
+    {
+     "tr": "Bir şey döndürmesi yasaktır",
+     "en": "It is not allowed to return"
+    }
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "x ve y, çağıranın değişkenlerinin kopyasıdır. Takas kopyalar üzerinde olur ve fonksiyon bitince kaybolur. Çözüm adres göndermek.",
+    "en": "x and y are copies of the caller's variables. The swap happens on the copies and vanishes when the function ends. Passing addresses fixes it."
+   }
+  },
+  {
+   "id": "a-ptr-step",
+   "topic": "pointers",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int a[] = {10, 20, 30};\n    int *p = a;\n    p++;\n    printf(\"%d\", *p);\n    return 0;\n}",
+   "options": [
+    "20",
+    "30",
+    "11",
+    "10"
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "p++ bir bayt değil, bir eleman ileri gider. Artık ikinci elemanı gösterir.",
+    "en": "p++ moves by one element, not by one byte. It now points at the second one."
+   }
+  },
+  {
+   "id": "a-ptr-paren",
+   "topic": "pointers",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int a[] = {10, 20, 30};\n    int *p = a;\n    (*p)++;\n    printf(\"%d %d\", a[0], *p);\n    return 0;\n}",
+   "old": "intermediate:1",
+   "options": [
+    "10 20",
+    "20 20",
+    "11 11",
+    "11 20"
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "Parantez önce kutuyu açtırır, sonra içindeki sayıyı artırır. İşaretçi yerinden oynamaz.",
+    "en": "The parentheses open the box first and then bump the number inside. The pointer itself does not move."
+   }
+  },
+  {
+   "id": "a-ptr-index",
+   "topic": "pointers",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int a[] = {10, 20, 30, 40, 50};\n    int *p = &a[2];\n    printf(\"%d %d\", p[1], *(p - 1));\n    return 0;\n}",
+   "old": "intermediate:5",
+   "options": [
+    "40 10",
+    "20 40",
+    "30 10",
+    "40 20"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "p artık 30'u gösteriyor. p[1] bir sonraki (40), p - 1 bir önceki (20) elemandır.",
+    "en": "p points at 30. p[1] is the next element (40) and p - 1 is the one before (20)."
+   }
+  },
+  {
+   "id": "a-ptr-distance",
+   "topic": "pointers",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int a[5] = {1, 2, 3, 4, 5};\n    int *p = &a[4];\n    int *q = &a[1];\n    printf(\"%d\", (int)(p - q));\n    return 0;\n}",
+   "old": "intermediate:3",
+   "options": [
+    "4",
+    "5",
+    "3",
+    "12"
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "İki işaretçinin farkı aradaki eleman sayısıdır: 4 - 1 = 3.",
+    "en": "The difference of two pointers is the number of elements between them: 4 - 1 = 3."
+   }
+  },
+  {
+   "id": "a-ptr-walk",
+   "topic": "pointers",
+   "kind": "reason",
+   "code": "int mystery(char *s) {\n    char *p = s;\n    while (*p) p++;\n    return p - s;\n}",
+   "question": {
+    "tr": "Fonksiyon neyi hesaplar?",
+    "en": "What does the function compute?"
+   },
+   "options": [
+    {
+     "tr": "Boşluk sayısını",
+     "en": "The number of spaces"
+    },
+    {
+     "tr": "Harflerin toplamını",
+     "en": "The sum of the letters"
+    },
+    {
+     "tr": "String'in uzunluğunu",
+     "en": "The length of the string"
+    },
+    {
+     "tr": "Son harfin kodunu",
+     "en": "The code of the last letter"
+    }
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "p, bitiş işaretine kadar yürür. Başlangıçtan ne kadar uzaklaştığı string'in uzunluğudur. strlen de özünde budur.",
+    "en": "p walks until the end marker. How far it got from the start is the length. strlen is the same idea."
+   }
+  },
+  {
+   "id": "a-ptr-null",
+   "topic": "pointers",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int *p = NULL;\n    if (p && *p > 0) {\n        printf(\"YES\");\n    } else {\n        printf(\"NO\");\n    }\n    return 0;\n}",
+   "old": "intermediate:34",
+   "options": [
+    "YES",
+    "NO",
+    "NULL",
+    "0"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "p boş olduğu için && sağ tarafa hiç bakmaz ve *p okunmaz. Bu kontrol çökmeyi önler.",
+    "en": "p is empty, so && never looks at the right side and *p is not read. This check prevents a crash."
+   }
+  },
+  {
+   "id": "a-ptr-double",
+   "topic": "pointers",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nvoid move(int **pp, int *target) {\n    *pp = target;\n}\n\nint main() {\n    int x = 1, y = 2;\n    int *p = &x;\n    move(&p, &y);\n    *p = 9;\n    printf(\"%d %d\", x, y);\n    return 0;\n}",
+   "old": "advanced:11",
+   "options": [
+    "9 9",
+    "1 9",
+    "1 2",
+    "9 2"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "p'nin kendisini değiştirmek için p'nin adresi gerekir. Fonksiyondan sonra p, y'yi gösterir ve 9 oraya yazılır.",
+    "en": "To change p itself you need the address of p. After the call p aims at y, so 9 is written there."
+   }
+  },
+  {
+   "id": "a-ptr-local-copy",
+   "topic": "pointers",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nvoid move(int *p, int *target) {\n    p = target;\n}\n\nint main() {\n    int x = 1, y = 2;\n    int *p = &x;\n    move(p, &y);\n    *p = 9;\n    printf(\"%d %d\", x, y);\n    return 0;\n}",
+   "old": "advanced:10",
+   "options": [
+    "9 2",
+    "1 2",
+    "1 9",
+    "9 9"
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "Fonksiyon işaretçinin kopyasını alır ve kopyayı döndürür. Dışarıdaki p hâlâ x'i gösterir.",
+    "en": "The function gets a copy of the pointer and re-aims the copy. The p outside still points at x."
+   }
+  },
+  {
+   "id": "a-ptr-sum",
+   "topic": "pointers",
+   "kind": "fill",
+   "code": "#include <stdio.h>\n\nint main() {\n    int a[] = {10, 20, 30};\n    int sum = 0;\n    for (int *p = a; p < a + 3; p++) {\n        sum += ___;\n    }\n    printf(\"%d\", sum);\n    return 0;\n}",
+   "question": {
+    "tr": "Dizinin toplamını (60) bulmak için boşluğa ne gelmeli?",
+    "en": "What goes in the blank to sum the array (60)?"
+   },
+   "options": [
+    "(p - a)",
+    "p[0] / 2",
+    "a[0]",
+    "*p"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "p adrestir, *p o adresteki sayıdır. Toplanması gereken sayının kendisi.",
+    "en": "p is an address and *p is the number stored there. The number is what we want to add."
+   }
+  },
+  {
+   "id": "a-ptr-func",
+   "topic": "pointers",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint add(int a, int b) { return a + b; }\nint mul(int a, int b) { return a * b; }\n\nint main() {\n    int (*op)(int, int) = add;\n    int r = op(2, 3);\n    op = mul;\n    printf(\"%d %d\", r, op(2, 3));\n    return 0;\n}",
+   "old": "intermediate:20",
+   "options": [
+    "6 5",
+    "5 6",
+    "6 6",
+    "5 5"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "op bir fonksiyonu gösterir. Hangi fonksiyonu gösteriyorsa çağrı ona gider. Hesap makinesi tuşları gibi.",
+    "en": "op points at a function and the call goes wherever it aims, like the operation keys on a calculator."
+   }
+  },
+  {
+   "id": "a-mem-basic",
+   "topic": "memory",
+   "kind": "output",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int *box = malloc(sizeof(int));\n    if (box == NULL) return 1;\n    *box = 42;\n    int copy = *box;\n    free(box);\n    printf(\"%d\", copy);\n    return 0;\n}",
+   "options": [
+    "0",
+    "24",
+    "42",
+    "4"
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "malloc yer kiralar, free yeri geri verir. copy ayrı bir değişken olduğu için kira bitse de 42'yi tutar.",
+    "en": "malloc rents space and free gives it back. copy is its own variable, so it keeps 42 after the lease ends."
+   }
+  },
+  {
+   "id": "a-mem-size",
+   "topic": "memory",
+   "kind": "reason",
+   "code": "int *a = /* ? */;",
+   "question": {
+    "tr": "5 tamsayılık yer ayırmanın doğru yolu hangisi?",
+    "en": "Which one reserves room for 5 ints?"
+   },
+   "options": [
+    "malloc(5 + sizeof(int))",
+    "malloc(sizeof(5))",
+    "malloc(5)",
+    "malloc(5 * sizeof(int))"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "malloc eleman sayısı değil bayt sayısı ister. Bir int genelde 4 bayt olduğu için 5 tanesi 20 bayt tutar.",
+    "en": "malloc wants bytes, not a number of elements. An int is usually 4 bytes, so five of them take 20."
+   }
+  },
+  {
+   "id": "a-mem-leak",
+   "topic": "memory",
+   "kind": "reason",
+   "code": "void greet() {\n    char *text = malloc(100);\n    strcpy(text, \"hello\");\n    puts(text);\n}",
+   "question": {
+    "tr": "Bu fonksiyon 1000 kez çağrılırsa ne olur?",
+    "en": "What happens if this function is called 1000 times?"
+   },
+   "options": [
+    {
+     "tr": "Bellek fonksiyon bitince kendiliğinden döner",
+     "en": "Memory returns by itself when it ends"
+    },
+    {
+     "tr": "İkinci çağrıda program derlenmez",
+     "en": "The second call does not compile"
+    },
+    {
+     "tr": "text her seferinde aynı yeri kullanır",
+     "en": "text uses the same spot every time"
+    },
+    {
+     "tr": "Ayrılan bellek birikir, hiç geri verilmez",
+     "en": "Memory piles up and is never returned"
+    }
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "Her çağrı 100 bayt ayırır ama free yok. Fonksiyon bitince adres unutulur, yer kiralı kalır. Buna bellek sızıntısı denir.",
+    "en": "Each call reserves 100 bytes and never calls free. The address is forgotten when the function ends but the space stays rented. This is a memory leak."
+   }
+  },
+  {
+   "id": "a-mem-owner",
+   "topic": "memory",
+   "kind": "reason",
+   "code": "int *p = malloc(sizeof(int));\n// 1: free(p);\n// 2: printf(\"%d\", *p);\n// 3: *p = 5;",
+   "question": {
+    "tr": "Hangi satır sırası güvenlidir?",
+    "en": "Which order of lines is safe?"
+   },
+   "options": [
+    "3, 2, 1",
+    "3, 1, 2",
+    "2, 3, 1",
+    "1, 3, 2"
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "Önce doldur, sonra kullan, en son geri ver. Geri verilen ya da henüz doldurulmamış bir kutudan okumak hatadır.",
+    "en": "Fill it, use it, then give it back. Reading a box that was returned or never filled is a bug."
+   }
+  },
+  {
+   "id": "a-mem-list",
+   "topic": "memory",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nstruct Node {\n    int value;\n    struct Node *next;\n};\n\nint main() {\n    struct Node c = {3, NULL};\n    struct Node b = {2, &c};\n    struct Node a = {1, &b};\n    int sum = 0;\n    for (struct Node *p = &a; p != NULL; p = p->next) {\n        sum = sum * 10 + p->value;\n    }\n    printf(\"%d\", sum);\n    return 0;\n}",
+   "old": "intermediate:23",
+   "options": [
+    "123",
+    "1",
+    "321",
+    "6"
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "Bağlı liste define avına benzer: her düğüm sonrakinin yerini söyler. Sırayla 1, 12, 123 olur.",
+    "en": "A linked list is like a treasure hunt where each node tells you where the next one is. The value becomes 1, 12, 123."
+   }
+  },
+  {
+   "id": "a-mem-list-skip",
+   "topic": "memory",
+   "kind": "fill",
+   "code": "#include <stdio.h>\n\nstruct Node {\n    int value;\n    struct Node *next;\n};\n\nint main() {\n    struct Node c = {3, NULL};\n    struct Node b = {2, &c};\n    struct Node a = {1, &b};\n    a.next = ___;\n    for (struct Node *p = &a; p != NULL; p = p->next) {\n        printf(\"%d\", p->value);\n    }\n    return 0;\n}",
+   "question": {
+    "tr": "Ortadaki düğümü listeden çıkarıp 13 yazdırmak için boşluğa ne gelmeli?",
+    "en": "What goes in the blank to remove the middle node and print 13?"
+   },
+   "options": [
+    "c.next",
+    "NULL",
+    "b.next",
+    "&b"
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "a artık b'yi atlayıp b'nin gösterdiği yere, yani c'ye bağlanır. Zincirden halka çıkarmak bu kadar basittir.",
+    "en": "a skips b and links to where b was pointing, which is c. Taking a link out of a chain is that simple."
+   }
+  },
+  {
+   "id": "a-mem-list-push",
+   "topic": "memory",
+   "kind": "fill",
+   "code": "#include <stdio.h>\n\nstruct Node {\n    int value;\n    struct Node *next;\n};\n\nint main() {\n    struct Node b = {2, NULL};\n    struct Node a = {1, &b};\n    struct Node *head = &a;\n    struct Node fresh = {0, NULL};\n    fresh.next = ___;\n    head = &fresh;\n    for (struct Node *p = head; p != NULL; p = p->next) {\n        printf(\"%d\", p->value);\n    }\n    return 0;\n}",
+   "question": {
+    "tr": "Yeni düğümü listenin başına ekleyip 012 yazdırmak için boşluğa ne gelmeli?",
+    "en": "What goes in the blank to put the new node at the front and print 012?"
+   },
+   "options": [
+    "NULL",
+    "head->next",
+    "&b",
+    "head"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "Yeni düğüm önce eski başı gösterir, sonra head yeni düğüme çevrilir. Sıra ters olsaydı eski liste kaybolurdu.",
+    "en": "The new node first points at the old head and then head moves to it. The other order would lose the old list."
+   }
+  },
+  {
+   "id": "a-struct-ptr",
+   "topic": "structs",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nstruct Player { int hp; int level; };\n\nvoid hurt(struct Player *p, int damage) {\n    p->hp -= damage;\n}\n\nint main() {\n    struct Player hero = {100, 1};\n    hurt(&hero, 30);\n    printf(\"%d\", hero.hp);\n    return 0;\n}",
+   "options": [
+    "100",
+    "30",
+    "70",
+    "130"
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "Adres gönderildiği için asıl oyuncunun canı azalır. p->hp, (*p).hp demenin kısa yoludur.",
+    "en": "The address was passed, so the real player loses health. p->hp is short for (*p).hp."
+   }
+  },
+  {
+   "id": "a-struct-copy-fn",
+   "topic": "structs",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nstruct Player { int hp; int level; };\n\nvoid hurt(struct Player p, int damage) {\n    p.hp -= damage;\n}\n\nint main() {\n    struct Player hero = {100, 1};\n    hurt(hero, 30);\n    printf(\"%d\", hero.hp);\n    return 0;\n}",
+   "options": [
+    "70",
+    "100",
+    "30",
+    "0"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "struct da kopyalanarak gönderilir. Hasarı kopya alır, asıl kahramanın canı 100 kalır.",
+    "en": "Structs are passed by copy as well. The copy takes the damage and the real hero stays at 100."
+   }
+  },
+  {
+   "id": "a-struct-array",
+   "topic": "structs",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nstruct Student { char *name; int grade; };\n\nint main() {\n    struct Student list[] = {{\"Ali\", 60}, {\"Ece\", 90}, {\"Can\", 75}};\n    int best = 0;\n    for (int i = 1; i < 3; i++) {\n        if (list[i].grade > list[best].grade) best = i;\n    }\n    printf(\"%s\", list[best].name);\n    return 0;\n}",
+   "options": [
+    "90",
+    "Can",
+    "Ece",
+    "Ali"
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "best en yüksek notun yerini tutar. Yer bilinince aynı kişinin adına da ulaşılır.",
+    "en": "best keeps the position of the highest grade. Once you have the position you can reach that person's name too."
+   }
+  },
+  {
+   "id": "a-struct-in-rect",
+   "topic": "structs",
+   "kind": "fill",
+   "code": "#include <stdio.h>\n\nstruct Point { int x, y; };\nstruct Box { int left, top, right, bottom; };\n\nint main() {\n    struct Point p = {3, 4};\n    struct Box b = {0, 0, 10, 5};\n    int inside = p.x >= b.left && p.x <= b.right &&\n                 p.y >= b.top && ___;\n    printf(\"%d\", inside);\n    return 0;\n}",
+   "question": {
+    "tr": "Nokta kutunun içindeyse 1 yazmalı. Boşluğa ne gelmeli?",
+    "en": "It must print 1 when the point is inside the box. What goes in the blank?"
+   },
+   "options": [
+    "p.y <= b.bottom",
+    "p.y >= b.bottom",
+    "p.y > b.right",
+    "p.x == b.bottom"
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "Dört kenar için dört koşul gerekir, eksik olan alt kenar. Oyunlardaki tıklama ve çarpışma kontrolünün temeli budur.",
+    "en": "Four sides need four conditions and the bottom one is missing. Click and collision checks in games start here."
+   }
+  },
+  {
+   "id": "a-enum-next",
+   "topic": "structs",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nenum Light { RED, YELLOW, GREEN };\n\nint main() {\n    enum Light now = GREEN;\n    for (int i = 0; i < 4; i++) {\n        now = (now + 1) % 3;\n    }\n    printf(\"%d\", now);\n    return 0;\n}",
+   "old": "intermediate:25",
+   "options": [
+    "1",
+    "6",
+    "0",
+    "2"
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "enum isimlere 0, 1, 2 sayılarını verir. GREEN = 2'den başlayıp 4 adım: 0, 1, 2, 0.",
+    "en": "enum gives the names 0, 1, 2. Starting at GREEN = 2 and taking 4 steps: 0, 1, 2, 0."
+   }
+  },
+  {
+   "id": "a-rec-fact",
+   "topic": "recursion",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint f(int n) {\n    if (n <= 1) return 1;\n    return n * f(n - 1);\n}\n\nint main() {\n    printf(\"%d\", f(4));\n    return 0;\n}",
+   "old": "expert:35",
+   "options": [
+    "4",
+    "24",
+    "10",
+    "12"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "4 * 3 * 2 * 1 = 24. Her çağrı işi biraz küçültüp kendine devreder, 1'e gelince geri dönülür.",
+    "en": "4 * 3 * 2 * 1 = 24. Each call shrinks the job and hands it to itself, then unwinds at 1."
+   }
+  },
+  {
+   "id": "a-rec-after",
+   "topic": "recursion",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nvoid walk(int n) {\n    if (n == 0) return;\n    walk(n - 1);\n    printf(\"%d\", n);\n}\n\nint main() {\n    walk(3);\n    return 0;\n}",
+   "old": "intermediate:29",
+   "options": [
+    "0123",
+    "123",
+    "321",
+    "3"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "Yazma işi çağrıdan sonra geldiği için önce en dibe inilir, sayılar dönüş yolunda yazılır.",
+    "en": "Printing comes after the call, so it dives to the bottom first and writes on the way back."
+   }
+  },
+  {
+   "id": "a-rec-before",
+   "topic": "recursion",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nvoid walk(int n) {\n    if (n == 0) return;\n    printf(\"%d\", n);\n    walk(n - 1);\n}\n\nint main() {\n    walk(3);\n    return 0;\n}",
+   "options": [
+    "3210",
+    "333",
+    "321",
+    "123"
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "Yazma işi çağrıdan önce geldiği için sayılar inerken yazılır.",
+    "en": "Printing comes before the call, so it writes on the way down."
+   }
+  },
+  {
+   "id": "a-rec-sum",
+   "topic": "recursion",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint f(int n) {\n    if (n == 0) return 0;\n    return n + f(n - 1);\n}\n\nint main() {\n    printf(\"%d\", f(5));\n    return 0;\n}",
+   "options": [
+    "10",
+    "120",
+    "15",
+    "5"
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "5 + 4 + 3 + 2 + 1 + 0 = 15.",
+    "en": "5 + 4 + 3 + 2 + 1 + 0 = 15."
+   }
+  },
+  {
+   "id": "a-rec-stop",
+   "topic": "recursion",
+   "kind": "reason",
+   "code": "int f(int n) {\n    return n + f(n - 1);\n}",
+   "question": {
+    "tr": "f(3) çağrılırsa ne olur?",
+    "en": "What happens when f(3) is called?"
+   },
+   "options": [
+    {
+     "tr": "0 olunca kendisi durur",
+     "en": "It stops by itself at 0"
+    },
+    {
+     "tr": "3 döndürür",
+     "en": "It returns 3"
+    },
+    {
+     "tr": "Hiç durmadan kendini çağırır",
+     "en": "It keeps calling itself"
+    },
+    {
+     "tr": "6 döndürür",
+     "en": "It returns 6"
+    }
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "Durma koşulu yok. Bilgisayar 0'da durman gerektiğini tahmin edemez, bellek dolana kadar devam eder.",
+    "en": "There is no stopping condition. The computer cannot guess that you wanted to stop at 0 and goes on until memory runs out."
+   }
+  },
+  {
+   "id": "a-rec-base",
+   "topic": "recursion",
+   "kind": "fill",
+   "code": "#include <stdio.h>\n\nint power(int b, int e) {\n    if (e == 0) return ___;\n    return b * power(b, e - 1);\n}\n\nint main() {\n    printf(\"%d\", power(3, 4));\n    return 0;\n}",
+   "question": {
+    "tr": "Üs alma fonksiyonunun 3 üssü 4 için 81 vermesi için boşluğa ne gelmeli?",
+    "en": "What goes in the blank so 3 to the power 4 gives 81?"
+   },
+   "options": [
+    "1",
+    "e",
+    "b",
+    "0"
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "Her sayının 0. kuvveti 1'dir. 0 döndürülseydi bütün çarpım 0 olurdu.",
+    "en": "Any number to the power 0 is 1. Returning 0 would turn the whole product into 0."
+   }
+  },
+  {
+   "id": "a-rec-count",
+   "topic": "recursion",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint digits(int n) {\n    if (n < 10) return 1;\n    return 1 + digits(n / 10);\n}\n\nint main() {\n    printf(\"%d\", digits(90210));\n    return 0;\n}",
+   "options": [
+    "4",
+    "9",
+    "5",
+    "12"
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "Her çağrı bir basamak siler ve 1 ekler. Tek basamak kalınca durur.",
+    "en": "Each call removes a digit and adds 1. It stops when a single digit is left."
+   }
+  },
+  {
+   "id": "a-rec-mystery",
+   "topic": "recursion",
+   "kind": "reason",
+   "code": "int f(int a, int b) {\n    if (b == 0) return 0;\n    return a + f(a, b - 1);\n}",
+   "question": {
+    "tr": "f(a, b) neyi hesaplar? (b sıfır veya daha büyük)",
+    "en": "What does f(a, b) compute? (b is zero or more)"
+   },
+   "options": [
+    {
+     "tr": "a eksi b",
+     "en": "a minus b"
+    },
+    {
+     "tr": "a çarpı b",
+     "en": "a times b"
+    },
+    {
+     "tr": "a üssü b",
+     "en": "a to the power b"
+    },
+    {
+     "tr": "a artı b",
+     "en": "a plus b"
+    }
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "a sayısı b kez toplanır. Çarpma işleminin ta kendisi.",
+    "en": "a is added b times, which is exactly what multiplication means."
+   }
+  },
+  {
+   "id": "a-alg-bubble",
+   "topic": "algorithms",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int a[] = {5, 1, 4, 2};\n    for (int i = 0; i < 3; i++) {\n        if (a[i] > a[i + 1]) {\n            int t = a[i];\n            a[i] = a[i + 1];\n            a[i + 1] = t;\n        }\n    }\n    for (int i = 0; i < 4; i++) printf(\"%d\", a[i]);\n    return 0;\n}",
+   "options": [
+    "1245",
+    "1425",
+    "1452",
+    "5142"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "Tek turda 5 yan yana takaslarla en sona taşınır, gerisi tam sıralanmaz. Kabarcık sıralama bu turu tekrarlar.",
+    "en": "In one pass 5 is carried to the end by neighbour swaps and the rest is not fully sorted. Bubble sort repeats this pass."
+   }
+  },
+  {
+   "id": "a-alg-bubble-desc",
+   "topic": "algorithms",
+   "kind": "fill",
+   "code": "#include <stdio.h>\n\nint main() {\n    int a[] = {3, 1, 4, 2};\n    for (int k = 0; k < 3; k++) {\n        for (int i = 0; i < 3; i++) {\n            if (a[i] ___ a[i + 1]) {\n                int t = a[i];\n                a[i] = a[i + 1];\n                a[i + 1] = t;\n            }\n        }\n    }\n    for (int i = 0; i < 4; i++) printf(\"%d\", a[i]);\n    return 0;\n}",
+   "question": {
+    "tr": "Büyükten küçüğe (4321) sıralamak için boşluğa ne gelmeli?",
+    "en": "What goes in the blank to sort from large to small (4321)?"
+   },
+   "options": [
+    "==",
+    ">",
+    "<",
+    ">="
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "Soldaki küçükse yer değiştirir, böylece küçükler sağa kayar. Sıralamanın yönünü tek bir işaret belirler.",
+    "en": "If the left one is smaller they swap, so small values drift right. A single sign decides the direction."
+   }
+  },
+  {
+   "id": "a-alg-binary-steps",
+   "topic": "algorithms",
+   "kind": "reason",
+   "code": "while (low <= high) {\n    int mid = (low + high) / 2;\n    if (a[mid] == key) return mid;\n    if (a[mid] < key) low = mid + 1;\n    else high = mid - 1;\n}",
+   "question": {
+    "tr": "Sıralı 1000 kayıtta ikili arama en fazla kaç adım atar?",
+    "en": "At most how many steps does binary search take on 1000 sorted records?"
+   },
+   "options": [
+    "10",
+    "500",
+    "1000",
+    "100"
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "Her adımda kalan kayıtların yarısı elenir: 1000, 500, 250... 10 adımda biter. Telefon rehberini ortadan açmak gibi.",
+    "en": "Each step throws away half of what is left: 1000, 500, 250 and so on. It ends within 10 steps, like opening a phone book in the middle."
+   }
+  },
+  {
+   "id": "a-alg-binary-need",
+   "topic": "algorithms",
+   "kind": "reason",
+   "code": "int find(int *a, int n, int key);\n// ortadan başlar, her adımda yarısını eler",
+   "question": {
+    "tr": "İkili arama hangi dizide güvenle çalışır?",
+    "en": "On which array does binary search work reliably?"
+   },
+   "options": [
+    "{5, 8, 1, 3}",
+    "{8, 1, 5, 3}",
+    "{3, 1, 8, 5}",
+    "{1, 3, 5, 8}"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "Hangi yarının eleneceğine karar verebilmek için dizinin sıralı olması gerekir.",
+    "en": "The array must be sorted, otherwise you cannot tell which half to drop."
+   }
+  },
+  {
+   "id": "a-alg-gcd",
+   "topic": "algorithms",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int a = 48, b = 18;\n    while (b != 0) {\n        int r = a % b;\n        a = b;\n        b = r;\n    }\n    printf(\"%d\", a);\n    return 0;\n}",
+   "options": [
+    "0",
+    "18",
+    "6",
+    "2"
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "(48,18), (18,12), (12,6), (6,0). Kalan 0 olunca a en büyük ortak bölendir. Öklid bu yöntemi 2300 yıl önce yazdı.",
+    "en": "(48,18), (18,12), (12,6), (6,0). When the remainder is 0, a is the greatest common divisor. Euclid wrote this down about 2300 years ago."
+   }
+  },
+  {
+   "id": "a-alg-two-sum",
+   "topic": "algorithms",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int a[] = {1, 3, 4, 6, 9};\n    int i = 0, j = 4;\n    while (a[i] + a[j] != 10) {\n        if (a[i] + a[j] > 10) j--;\n        else i++;\n    }\n    printf(\"%d %d\", a[i], a[j]);\n    return 0;\n}",
+   "options": [
+    "0 4",
+    "3 7",
+    "4 6",
+    "1 9"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "En küçük ve en büyükle başlanır. 1 + 9 zaten 10 olduğu için döngü hiç dönmez. 4 + 6 da 10 eder ama sıra ona gelmez.",
+    "en": "It starts with the smallest and the largest. 1 + 9 is already 10, so the loop never runs. 4 + 6 also works but is never reached."
+   }
+  },
+  {
+   "id": "a-alg-insert",
+   "topic": "algorithms",
+   "kind": "reason",
+   "code": "int x = a[i];\nint j = i - 1;\nwhile (j >= 0 && a[j] > x) {\n    a[j + 1] = a[j];\n    j--;\n}\na[j + 1] = x;",
+   "question": {
+    "tr": "Bu parça neyi yapar? (a dizisinin ilk i elemanı sıralı)",
+    "en": "What does this piece do? (the first i elements of a are sorted)"
+   },
+   "options": [
+    {
+     "tr": "Diziyi ters çevirir",
+     "en": "It reverses the array"
+    },
+    {
+     "tr": "x'i dizinin en başına koyar",
+     "en": "It puts x at the very front"
+    },
+    {
+     "tr": "x'i sıralı kısımda yerine koyar",
+     "en": "It puts x in its place in the sorted part"
+    },
+    {
+     "tr": "x'ten büyükleri siler",
+     "en": "It deletes everything above x"
+    }
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "Büyükler birer adım sağa kayar, açılan boşluğa x girer. Elindeki iskambil kâğıtlarını dizmek gibi.",
+    "en": "Larger ones step right and x drops into the gap, just like sorting playing cards in your hand."
+   }
+  },
+  {
+   "id": "a-alg-prime-limit",
+   "topic": "algorithms",
+   "kind": "fill",
+   "code": "#include <stdio.h>\n\nint prime(int n) {\n    for (int i = 2; ___; i++) {\n        if (n % i == 0) return 0;\n    }\n    return 1;\n}\n\nint main() {\n    printf(\"%d%d\", prime(49), prime(47));\n    return 0;\n}",
+   "question": {
+    "tr": "Asal kontrolünde gereksiz denemeleri kesmek için hangi koşul yazılır? (49 için 0, 47 için 1 vermeli)",
+    "en": "Which condition cuts needless tries in a prime check? (must give 0 for 49 and 1 for 47)"
+   },
+   "options": [
+    "i < 5",
+    "i * i <= n",
+    "i * i < n",
+    "i <= n"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "Bir sayının köküne kadar bölen yoksa sonrasında da yoktur. Eşitlik şart, yoksa 49 = 7 * 7 gözden kaçar.",
+    "en": "If there is no divisor up to the square root, there is none after it. Equality matters, or 49 = 7 * 7 slips through."
+   }
+  },
+  {
+   "id": "a-alg-fib",
+   "topic": "algorithms",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int a = 0, b = 1;\n    for (int i = 0; i < 6; i++) {\n        int next = a + b;\n        a = b;\n        b = next;\n    }\n    printf(\"%d\", a);\n    return 0;\n}",
+   "options": [
+    "21",
+    "8",
+    "5",
+    "13"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "a sırayla 1, 1, 2, 3, 5, 8 olur. Her sayı önceki ikisinin toplamıdır.",
+    "en": "a becomes 1, 1, 2, 3, 5, 8. Each number is the sum of the previous two."
+   }
+  },
+  {
+   "id": "a-alg-which-fast",
+   "topic": "algorithms",
+   "kind": "reason",
+   "code": "for (int i = 0; i < n; i++) {\n    for (int j = 0; j < n; j++) {\n        work();\n    }\n}",
+   "question": {
+    "tr": "n iki katına çıkınca bu kodun işi yaklaşık kaç kat artar?",
+    "en": "If n doubles, by how much does the work grow, roughly?"
+   },
+   "options": [
+    {
+     "tr": "4 kat",
+     "en": "4 times"
+    },
+    {
+     "tr": "n kat",
+     "en": "n times"
+    },
+    {
+     "tr": "2 kat",
+     "en": "2 times"
+    },
+    {
+     "tr": "Değişmez",
+     "en": "It stays the same"
+    }
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "İş n * n kadardır. n iki katına çıkınca 2 * 2 = 4 kat olur. Program büyük veride yavaşladığında ilk bakılacak yer iç içe döngülerdir.",
+    "en": "The work is n * n, so doubling n gives 2 * 2 = 4 times as much. Nested loops are the first place to look when a program slows down."
+   }
+  },
+  {
+   "id": "a-bit-and-odd",
+   "topic": "bitwise",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    for (int n = 4; n <= 7; n++) {\n        printf(\"%d\", n & 1);\n    }\n    return 0;\n}",
+   "old": "beginner:20",
+   "options": [
+    "0101",
+    "4567",
+    "1010",
+    "0011"
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "n & 1 yalnızca son bite bakar. Tek sayıların son biti 1'dir.",
+    "en": "n & 1 only looks at the last bit. Odd numbers end with a 1 bit."
+   }
+  },
+  {
+   "id": "a-bit-shift",
+   "topic": "bitwise",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int x = 5;\n    printf(\"%d %d\", x << 1, x >> 1);\n    return 0;\n}",
+   "old": "beginner:21",
+   "options": [
+    "51 5",
+    "6 4",
+    "10 2",
+    "10 3"
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "Sola kaydırmak 2 ile çarpar, sağa kaydırmak 2'ye böler ve küsuratı atar.",
+    "en": "Shifting left multiplies by 2, shifting right divides by 2 and drops the fraction."
+   }
+  },
+  {
+   "id": "a-bit-flags",
+   "topic": "bitwise",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nenum { READ = 4, WRITE = 2, RUN = 1 };\n\nint main() {\n    int perms = 0;\n    perms = perms | READ;\n    perms = perms | RUN;\n    printf(\"%d\", perms);\n    return 0;\n}",
+   "options": [
+    "4",
+    "1",
+    "7",
+    "5"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "Her izin ayrı bir bittir ve | onları aynı sayıda toplar: 4 + 1 = 5. Linux'taki chmod 755 izinleri de böyle çalışır.",
+    "en": "Each permission is its own bit and | gathers them in one number: 4 + 1 = 5. chmod 755 on Linux works the same way."
+   }
+  },
+  {
+   "id": "a-bit-has-flag",
+   "topic": "bitwise",
+   "kind": "fill",
+   "code": "#include <stdio.h>\n\nenum { READ = 4, WRITE = 2, RUN = 1 };\n\nint main() {\n    int perms = 6;\n    printf(\"%d\", ___);\n    return 0;\n}",
+   "question": {
+    "tr": "Yazma izni var mı diye bakıp 1 yazdırmak için boşluğa ne gelmeli?",
+    "en": "What goes in the blank to test for write permission and print 1?"
+   },
+   "options": [
+    "perms == WRITE",
+    "(perms & WRITE) != 0",
+    "(perms & RUN) != 0",
+    "(perms | WRITE)"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "& yalnızca ortak bitleri bırakır. Sonuç 0 değilse o izin vardır. == ise yalnızca tek izin varken tutardı.",
+    "en": "& keeps only the shared bits. If the result is not 0, the permission is there. == would only match when it is the single one."
+   }
+  },
+  {
+   "id": "a-bit-xor-twice",
+   "topic": "bitwise",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int secret = 25;\n    int key = 7;\n    int hidden = secret ^ key;\n    printf(\"%d\", hidden ^ key);\n    return 0;\n}",
+   "options": [
+    "25",
+    "32",
+    "7",
+    "30"
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "Aynı anahtarla iki kez XOR yapmak başa döndürür. Basit şifrelemelerin temeli budur.",
+    "en": "XOR with the same key twice brings you back. Simple encryption is built on this."
+   }
+  },
+  {
+   "id": "a-bit-popcount",
+   "topic": "bitwise",
+   "kind": "reason",
+   "code": "int f(unsigned n) {\n    int c = 0;\n    while (n) {\n        c += n & 1;\n        n >>= 1;\n    }\n    return c;\n}",
+   "question": {
+    "tr": "Fonksiyon neyi sayar?",
+    "en": "What does the function count?"
+   },
+   "options": [
+    {
+     "tr": "Bölenleri",
+     "en": "The divisors"
+    },
+    {
+     "tr": "Basamakları",
+     "en": "The decimal digits"
+    },
+    {
+     "tr": "0 olan bitleri",
+     "en": "The bits that are 0"
+    },
+    {
+     "tr": "1 olan bitleri",
+     "en": "The bits that are 1"
+    }
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "Son bit 1 ise c artar, sonra sayı bir bit sağa kayar. Sayı bitene kadar her bite tek tek bakılır.",
+    "en": "If the last bit is 1, c grows, then the number shifts right. Every bit is inspected until none is left."
+   }
+  },
+  {
+   "id": "a-logic-invariant",
+   "topic": "logic",
+   "kind": "reason",
+   "code": "int x = 0, y = 10;\nwhile (x < 10) {\n    x++;\n    y--;\n}",
+   "question": {
+    "tr": "Her turun sonunda hangisi hep doğrudur?",
+    "en": "Which statement is always true at the end of each round?"
+   },
+   "options": [
+    "x == y",
+    "x * y == 10",
+    "x < y",
+    "x + y == 10"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "Biri 1 artarken öteki 1 azalır, toplam değişmez. Hiç değişmeyen bir şey bulmak, bir döngünün doğru çalıştığını kanıtlamanın en güçlü yoludur.",
+    "en": "One grows by 1 as the other drops by 1, so the sum never changes. Finding what stays fixed is the strongest way to prove a loop is right."
+   }
+  },
+  {
+   "id": "a-logic-stack",
+   "topic": "logic",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int stack[5], top = 0;\n    stack[top++] = 1;\n    stack[top++] = 2;\n    top--;\n    stack[top++] = 3;\n    while (top > 0) printf(\"%d\", stack[--top]);\n    return 0;\n}",
+   "options": [
+    "123",
+    "31",
+    "321",
+    "13"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "Yığın, üst üste konan tabaklar gibidir. 2 konur ve alınır, 3 konur. Sonra üstten alta: 3, 1.",
+    "en": "A stack is like a pile of plates. 2 goes on and comes off, then 3 goes on. From the top down: 3, 1."
+   }
+  },
+  {
+   "id": "a-logic-brackets",
+   "topic": "logic",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    char s[] = \"(())(\";\n    int open = 0;\n    for (int i = 0; s[i]; i++) {\n        if (s[i] == '(') open++;\n        else open--;\n    }\n    printf(\"%d\", open);\n    return 0;\n}",
+   "options": [
+    "0",
+    "1",
+    "3",
+    "5"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "Açılan artırır, kapanan azaltır. Sonuç 0 değilse kapanmamış parantez vardır. Derleyiciler de buna benzer bir sayım yapar.",
+    "en": "Opening adds one and closing removes one. A result other than 0 means something was left open. Compilers do a similar count."
+   }
+  },
+  {
+   "id": "a-logic-majority",
+   "topic": "logic",
+   "kind": "reason",
+   "code": "int pick = 0, power = 0;\nfor (int i = 0; i < 5; i++) {\n    if (power == 0) pick = a[i];\n    if (a[i] == pick) power++;\n    else power--;\n}\nprintf(\"%d\", pick);",
+   "question": {
+    "tr": "Kod {2, 2, 1, 2, 3} dizisi için ne yazar?",
+    "en": "What does the code print for {2, 2, 1, 2, 3}?"
+   },
+   "options": [
+    "3",
+    "2",
+    "1",
+    "0"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "Aynı oy güç katar, farklı oy güç düşürür. Oyların yarısından fazlasını alan aday sonunda ayakta kalır. Boyer-Moore oylaması olarak bilinir.",
+    "en": "A matching vote adds power and a different one removes it. A candidate with more than half the votes survives. This is known as Boyer-Moore voting."
+   }
+  },
+  {
+   "id": "a-logic-state",
+   "topic": "logic",
+   "kind": "reason",
+   "code": "int unlocked = 0;\nvoid on_event(char e) {\n    if (e == 'c') unlocked = 1;           // coin\n    if (e == 'p' && unlocked) {           // push\n        enter();\n        unlocked = 0;\n    }\n}",
+   "question": {
+    "tr": "Turnike hangi durumda kişiyi içeri alır?",
+    "en": "When does the turnstile let a person in?"
+   },
+   "options": [
+    {
+     "tr": "Jeton atılıp sonra itilince",
+     "en": "After a coin and then a push"
+    },
+    {
+     "tr": "Her itişte",
+     "en": "On every push"
+    },
+    {
+     "tr": "İtilip sonra jeton atılınca",
+     "en": "After a push and then a coin"
+    },
+    {
+     "tr": "Her jetonda",
+     "en": "On every coin"
+    }
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "Jeton kilidi açar, itme hem geçirir hem yeniden kilitler. Bu yapıya durum makinesi denir, oyunlarda ve ağ protokollerinde çok kullanılır.",
+    "en": "A coin unlocks it, a push lets you through and locks it again. This is a state machine, common in games and network protocols."
+   }
+  },
+  {
+   "id": "a-logic-queue",
+   "topic": "logic",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int queue[5], head = 0, tail = 0;\n    queue[tail++] = 1;\n    queue[tail++] = 2;\n    head++;\n    queue[tail++] = 3;\n    while (head < tail) printf(\"%d\", queue[head++]);\n    return 0;\n}",
+   "options": [
+    "13",
+    "32",
+    "123",
+    "23"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "Kuyrukta ilk gelen ilk çıkar, banka sırası gibi. 1 çıkar, 3 sona eklenir, kalanlar sırayla 2 ve 3.",
+    "en": "In a queue the first in is the first out, like a line at the bank. 1 leaves, 3 joins the end, and 2 then 3 remain."
+   }
+  },
+  {
+   "id": "a-logic-wrap",
+   "topic": "logic",
+   "kind": "fill",
+   "code": "#include <stdio.h>\n\nint main() {\n    int x = 19;\n    x = ___;\n    printf(\"%d\", x);\n    return 0;\n}",
+   "question": {
+    "tr": "Yılan ekranın sağından çıkınca soldan (0) girmeli. Genişlik 20 ise boşluğa ne gelmeli?",
+    "en": "When the snake leaves on the right it must come back on the left (0). The width is 20. What goes in the blank?"
+   },
+   "options": [
+    "(x + 1) / 20",
+    "(x + 1) % 20",
+    "x % 20",
+    "x + 1 % 20"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "20 % 20 = 0. Parantez olmazsa önce 1 % 20 hesaplanır ve sonuç 20 olur, yani yılan ekrandan çıkar.",
+    "en": "20 % 20 = 0. Without parentheses 1 % 20 is computed first and the result is 20, so the snake leaves the screen."
+   }
+  }
+ ],
+ "expert": [
+  {
+   "id": "e-lockers",
+   "topic": "logic",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int open[11] = {0};\n    for (int s = 1; s <= 10; s++)\n        for (int d = s; d <= 10; d += s)\n            open[d] = !open[d];\n    for (int d = 1; d <= 10; d++)\n        if (open[d]) printf(\"%d \", d);\n    return 0;\n}",
+   "options": [
+    "2 4 6 8 10",
+    "1 3 5 7 9",
+    "2 3 5 7",
+    "1 4 9"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "Her dolap, bölen sayısı kadar çevrilir. Bölen sayısı yalnızca kare sayılarda tek olduğu için onlar açık kalır.",
+    "en": "Each locker is flipped once per divisor. Only square numbers have an odd number of divisors, so they stay open."
+   }
+  },
+  {
+   "id": "e-josephus",
+   "topic": "logic",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int alive = 0;\n    for (int n = 2; n <= 5; n++) {\n        alive = (alive + 2) % n;\n    }\n    printf(\"%d\", alive + 1);\n    return 0;\n}",
+   "options": [
+    "4",
+    "3",
+    "1",
+    "5"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "alive sırayla 0, 2, 0, 2 olur, 1 eklenince 3. Çemberdeki 5 kişiden her ikincinin çıktığı Josephus oyununda son kalan 3. kişidir.",
+    "en": "alive goes 0, 2, 0, 2 and adding 1 gives 3. In the Josephus game with 5 people, removing every second one, person 3 is the last standing."
+   }
+  },
+  {
+   "id": "e-knights",
+   "topic": "logic",
+   "kind": "reason",
+   "code": "for (char g = 'A'; g <= 'C'; g++) {\n    int truths = (g == 'B') + (g != 'B') + (g != 'C');\n    if (truths == 1) printf(\"%c\", g);\n}",
+   "question": {
+    "tr": "Üç sanıktan tam olarak biri doğru söylüyor. A: \"B suçlu.\" B: \"Ben suçsuzum.\" C: \"Ben suçsuzum.\" Suçlu kim?",
+    "en": "Exactly one of three suspects tells the truth. A: \"B did it.\" B: \"I am innocent.\" C: \"I am innocent.\" Who did it?"
+   },
+   "options": [
+    "AB",
+    "A",
+    "B",
+    "C"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "A ile B zıt şeyler söylüyor, ikisinden biri mutlaka doğru. O hâlde C yalan söylüyor ve suçlu odur. Kod da bütün ihtimalleri deneyip aynı sonuca varır.",
+    "en": "A and B contradict each other, so one of them is right. That makes C the liar and the culprit. The code tries every option and reaches the same answer."
+   }
+  },
+  {
+   "id": "e-water-jugs",
+   "topic": "logic",
+   "kind": "reason",
+   "code": "// Yalnızca doldurma, boşaltma ve\n// birinden ötekine aktarma serbest.\nint small = 3, big = 5;",
+   "question": {
+    "tr": "3 ve 5 litrelik kaplarla hangi miktar ölçülemez?",
+    "en": "With a 3 litre and a 5 litre jug, which amount cannot be measured?"
+   },
+   "options": [
+    "9",
+    "4",
+    "7",
+    "1"
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "İki kap toplam 8 litre alır, 9 litre hiçbir şekilde sığmaz. 1'den 8'e kadar her miktar ise ölçülebilir, çünkü 3 ve 5'in ortak böleni yalnızca 1'dir.",
+    "en": "The two jugs hold 8 litres together, so 9 can never fit. Every amount from 1 to 8 works because 3 and 5 share no divisor other than 1."
+   }
+  },
+  {
+   "id": "e-collatz",
+   "topic": "logic",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int n = 6, steps = 0;\n    while (n != 1) {\n        n = (n % 2 == 0) ? n / 2 : 3 * n + 1;\n        steps++;\n    }\n    printf(\"%d\", steps);\n    return 0;\n}",
+   "options": [
+    "16",
+    "8",
+    "3",
+    "6"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "6, 3, 10, 5, 16, 8, 4, 2, 1. Toplam 8 adım. Bu kuralın her sayıda 1'e vardığını bugüne kadar kimse kanıtlayamadı.",
+    "en": "6, 3, 10, 5, 16, 8, 4, 2, 1. That is 8 steps. Nobody has proven yet that this rule reaches 1 for every number."
+   }
+  },
+  {
+   "id": "e-swap-no-temp",
+   "topic": "logic",
+   "kind": "reason",
+   "code": "a = a + b;\nb = a - b;\na = a - b;",
+   "question": {
+    "tr": "a = 4, b = 9 iken bu üç satırdan sonra ne olur?",
+    "en": "With a = 4 and b = 9, what do we get after these three lines?"
+   },
+   "options": [
+    "a = 13, b = 4",
+    "a = 9, b = 9",
+    "a = 4, b = 9",
+    "a = 9, b = 4"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "a = 13, sonra b = 13 - 9 = 4, sonra a = 13 - 4 = 9. Üçüncü değişken olmadan takas. Büyük sayılarda taşabileceği için gerçek kodda temp tercih edilir.",
+    "en": "a = 13, then b = 13 - 9 = 4, then a = 13 - 4 = 9. A swap without a third variable. It can overflow with big numbers, so real code prefers temp."
+   }
+  },
+  {
+   "id": "e-robot-turn",
+   "topic": "logic",
+   "kind": "fill",
+   "code": "#include <stdio.h>\n\nint main() {\n    int dir = 0;\n    dir = ___;\n    printf(\"%d\", dir);\n    return 0;\n}",
+   "question": {
+    "tr": "Yön 0 kuzey, 1 doğu, 2 güney, 3 batı. Kuzeye bakan robotun sola dönüp batıya (3) bakması için boşluğa ne gelmeli?",
+    "en": "Directions are 0 north, 1 east, 2 south, 3 west. What goes in the blank so a robot facing north turns left to west (3)?"
+   },
+   "options": [
+    "dir - 1",
+    "(dir + 1) % 4",
+    "(dir - 1) % 4",
+    "(dir + 3) % 4"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "Sola bir dönüş, sağa üç dönüşle aynıdır. C'de -1 % 4 sonucu 3 değil -1 olduğu için dir - 1 işe yaramaz.",
+    "en": "One turn left equals three turns right. In C, -1 % 4 is -1 and not 3, so dir - 1 does not work."
+   }
+  },
+  {
+   "id": "e-game-of-21",
+   "topic": "logic",
+   "kind": "reason",
+   "code": "int stones = 21;\nint take = stones % 4;",
+   "question": {
+    "tr": "Sırayla 1, 2 veya 3 taş alınıyor, son taşı alan kazanıyor. 21 taşla başlayan ilk hamlede kaç taş almalı?",
+    "en": "Players take 1, 2 or 3 stones in turn and whoever takes the last one wins. With 21 stones, how many should the first player take?"
+   },
+   "options": [
+    "4",
+    "3",
+    "1",
+    "2"
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "Rakibe hep 4'ün katı bırakırsan kazanırsın: o k alırsa sen 4 - k alırsın. 21'den 1 alınca 20 kalır.",
+    "en": "Always leave a multiple of 4 and you win: if the opponent takes k, you take 4 - k. Taking 1 from 21 leaves 20."
+   }
+  },
+  {
+   "id": "e-ladder",
+   "topic": "logic",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int ways[6] = {1, 1};\n    for (int i = 2; i < 6; i++) {\n        ways[i] = ways[i - 1] + ways[i - 2];\n    }\n    printf(\"%d\", ways[5]);\n    return 0;\n}",
+   "options": [
+    "5",
+    "10",
+    "6",
+    "8"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "5 basamağı birer ya da ikişer çıkmanın yolları: 1, 1, 2, 3, 5, 8. Her basamağa ya bir ya iki alttakinden gelinir, ikisini toplarsın.",
+    "en": "Ways to climb 5 steps taking one or two at a time: 1, 1, 2, 3, 5, 8. You reach each step from one or two below, so you add the two."
+   }
+  },
+  {
+   "id": "e-parity-proof",
+   "topic": "logic",
+   "kind": "reason",
+   "code": "int n = 7;\nwhile (n != 0) {\n    n -= 2;\n}",
+   "question": {
+    "tr": "Bu döngü biter mi?",
+    "en": "Does this loop end?"
+   },
+   "options": [
+    {
+     "tr": "Evet, 4 turda",
+     "en": "Yes, in 4 rounds"
+    },
+    {
+     "tr": "Hayır, 0'ın üstünden atlar",
+     "en": "No, it jumps over 0"
+    },
+    {
+     "tr": "Evet, 3 turda",
+     "en": "Yes, in 3 rounds"
+    },
+    {
+     "tr": "Evet, 7 turda",
+     "en": "Yes, in 7 rounds"
+    }
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "Tek sayıdan 2 çıkınca hep tek kalır: 7, 5, 3, 1, -1. 0'a hiç denk gelmez. n > 0 yazmak bu yüzden daha güvenlidir.",
+    "en": "Subtracting 2 from an odd number keeps it odd: 7, 5, 3, 1, -1. It never lands on 0, which is why n > 0 is safer."
+   }
+  },
+  {
+   "id": "e-password-rule",
+   "topic": "logic",
+   "kind": "reason",
+   "code": "int up = 0, dig = 0, n = 0;\nfor (; s[n]; n++) {\n    if (isupper(s[n])) up++;\n    if (isdigit(s[n])) dig++;\n}\nint ok = n >= 4 && up >= 1 && dig >= 2;",
+   "question": {
+    "tr": "Hangi parola bu kontrolden geçer?",
+    "en": "Which password passes this check?"
+   },
+   "options": [
+    "aB12",
+    "abc12",
+    "A12",
+    "ABCD"
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "En az 4 karakter, 1 büyük harf ve 2 rakam gerekir. A12 kısa kalır, abc12'de büyük harf, ABCD'de rakam yok.",
+    "en": "It needs at least 4 characters, 1 capital and 2 digits. A12 is too short, abc12 has no capital and ABCD has no digits."
+   }
+  },
+  {
+   "id": "e-demorgan",
+   "topic": "logic",
+   "kind": "reason",
+   "code": "if (age >= 18 && (member || ticket)) {\n    let_in();\n}",
+   "question": {
+    "tr": "Hangisi bu koşulun tam tersidir?",
+    "en": "Which one is the exact opposite of this condition?"
+   },
+   "options": [
+    "age < 18 || (!member || !ticket)",
+    "age <= 18 || (!member && !ticket)",
+    "age < 18 && (!member || !ticket)",
+    "age < 18 || (!member && !ticket)"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "Tersini alırken && ile || yer değiştirir, her parça da tersine döner. >= işaretinin tersi < olur, <= değil.",
+    "en": "Negating swaps && and || and flips every part. The opposite of >= is <, not <=."
+   }
+  },
+  {
+   "id": "e-kadane",
+   "topic": "algorithms",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int a[] = {2, -5, 3, 4, -1, 2};\n    int cur = 0, best = 0;\n    for (int i = 0; i < 6; i++) {\n        cur += a[i];\n        if (cur < 0) cur = 0;\n        if (cur > best) best = cur;\n    }\n    printf(\"%d\", best);\n    return 0;\n}",
+   "options": [
+    "7",
+    "5",
+    "9",
+    "8"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "Toplam eksiye düşünce geçmişi bırakıp yeniden başlanır. En kazançlı kesintisiz parça 3 + 4 - 1 + 2 = 8. Adı Kadane algoritması.",
+    "en": "When the sum drops below zero, it forgets the past and starts fresh. The best unbroken stretch is 3 + 4 - 1 + 2 = 8. This is Kadane's algorithm."
+   }
+  },
+  {
+   "id": "e-profit",
+   "topic": "algorithms",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int p[] = {7, 2, 6, 1, 4};\n    int low = p[0], best = 0;\n    for (int i = 1; i < 5; i++) {\n        if (p[i] - low > best) best = p[i] - low;\n        if (p[i] < low) low = p[i];\n    }\n    printf(\"%d\", best);\n    return 0;\n}",
+   "options": [
+    "3",
+    "6",
+    "4",
+    "5"
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "Önce al, sonra sat kuralı var. 2'den alıp 6'ya satmak 4 kazandırır. 7 - 1 = 6 olmaz, çünkü 7 daha önce geliyor.",
+    "en": "You must buy before you sell. Buying at 2 and selling at 6 earns 4. 7 - 1 = 6 is impossible because 7 comes first."
+   }
+  },
+  {
+   "id": "e-binary-mid",
+   "topic": "algorithms",
+   "kind": "fill",
+   "code": "#include <stdio.h>\n\nint main() {\n    int a[] = {1, 3, 5, 7, 9, 11};\n    int lo = 0, hi = 5, pos = -1;\n    for (int guard = 0; guard < 20 && lo <= hi; guard++) {\n        int mid = (lo + hi) / 2;\n        if (a[mid] == 9) { pos = mid; break; }\n        if (a[mid] < 9) ___;\n        else hi = mid - 1;\n    }\n    printf(\"%d\", pos);\n    return 0;\n}",
+   "question": {
+    "tr": "İkili aramanın 9'u 4. sırada bulması için boşluğa ne gelmeli?",
+    "en": "What goes in the blank so binary search finds 9 at index 4?"
+   },
+   "options": [
+    "hi = mid - 1",
+    "lo = mid + 1",
+    "lo = lo - 1",
+    "hi = mid + 1"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "Ortadaki 9'dan küçükse cevap sağdadır, sol sınır ortanın bir sağına taşınır.",
+    "en": "If the middle is below 9, the answer is on the right, so the left limit moves just past the middle."
+   }
+  },
+  {
+   "id": "e-binary-first",
+   "topic": "algorithms",
+   "kind": "reason",
+   "code": "int find(int *a, int n, int key) {\n    int lo = 0, hi = n;\n    while (lo < hi) {\n        int mid = (lo + hi) / 2;\n        if (a[mid] < key) lo = mid + 1;\n        else hi = mid;\n    }\n    return lo;\n}",
+   "question": {
+    "tr": "Fonksiyon {1, 4, 4, 4, 9} içinde 4 için ne döndürür?",
+    "en": "What does the function return for 4 in {1, 4, 4, 4, 9}?"
+   },
+   "options": [
+    "3",
+    "1",
+    "2",
+    "4"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "Eşitlikte durmaz, sola doğru aramayı sürdürür. Bu yüzden 4'ün ilk geçtiği yeri verir.",
+    "en": "It does not stop at a match and keeps searching to the left, so it returns the first place where 4 appears."
+   }
+  },
+  {
+   "id": "e-unique",
+   "topic": "algorithms",
+   "kind": "reason",
+   "code": "int n = 1;\nfor (int i = 1; i < 5; i++) {\n    if (a[i] != a[n - 1]) {\n        a[n] = a[i];\n        n++;\n    }\n}",
+   "question": {
+    "tr": "Kod sıralı {1, 1, 2, 3, 3} dizisi için n'yi kaç yapar?",
+    "en": "What does n become for the sorted array {1, 1, 2, 3, 3}?"
+   },
+   "options": [
+    "2",
+    "3",
+    "5",
+    "4"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "Son saklanandan farklı olan her değer öne yazılır. Geriye 1, 2, 3 kalır. Ek dizi kullanmadan tekrarlar temizlenir.",
+    "en": "Every value that differs from the last kept one is written to the front. 1, 2, 3 remain, and no extra array was needed."
+   }
+  },
+  {
+   "id": "e-merge",
+   "topic": "algorithms",
+   "kind": "reason",
+   "code": "int i = 0, j = 0, k = 0;\nwhile (i < n && j < m) {\n    if (a[i] <= b[j]) c[k++] = a[i++];\n    else c[k++] = b[j++];\n}\nwhile (i < n) c[k++] = a[i++];\nwhile (j < m) c[k++] = b[j++];",
+   "question": {
+    "tr": "Bu parça ne yapar? (a ve b sıralı)",
+    "en": "What does this piece do? (a and b are sorted)"
+   },
+   "options": [
+    {
+     "tr": "İki diziyi karşılaştırır",
+     "en": "It compares the two arrays"
+    },
+    {
+     "tr": "a'yı b'nin sonuna ekler",
+     "en": "It appends a to the end of b"
+    },
+    {
+     "tr": "Ortak elemanları bulur",
+     "en": "It finds the common elements"
+    },
+    {
+     "tr": "İki diziyi sıralı biçimde birleştirir",
+     "en": "It joins both arrays in sorted order"
+    }
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "İki sıralı kart destesinin üstündeki kartlardan küçük olanı al, bitene kadar tekrarla. Birleştirmeli sıralamanın kalbi budur.",
+    "en": "Take the smaller of the two top cards from two sorted decks and repeat. This is the heart of merge sort."
+   }
+  },
+  {
+   "id": "e-sieve",
+   "topic": "algorithms",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int gone[20] = {0};\n    int count = 0;\n    for (int i = 2; i < 20; i++) {\n        if (gone[i]) continue;\n        count++;\n        for (int j = i * i; j < 20; j += i) gone[j] = 1;\n    }\n    printf(\"%d\", count);\n    return 0;\n}",
+   "options": [
+    "10",
+    "8",
+    "9",
+    "18"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "Eratosthenes kalburu: her asalın katları elenir. 20'den küçük asallar 2, 3, 5, 7, 11, 13, 17, 19.",
+    "en": "The sieve of Eratosthenes crosses out the multiples of each prime. The primes below 20 are 2, 3, 5, 7, 11, 13, 17, 19."
+   }
+  },
+  {
+   "id": "e-prefix",
+   "topic": "algorithms",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int a[] = {3, 1, 4, 1, 5};\n    int sum[6] = {0};\n    for (int i = 0; i < 5; i++) sum[i + 1] = sum[i] + a[i];\n    printf(\"%d\", sum[4] - sum[1]);\n    return 0;\n}",
+   "options": [
+    "6",
+    "5",
+    "9",
+    "10"
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "sum[4] ilk dört elemanın toplamı (9), sum[1] ilk elemandır (3). Farkı 1 + 4 + 1 = 6. Böylece istenen aralığın toplamı tek çıkarmayla bulunur.",
+    "en": "sum[4] is the total of the first four (9) and sum[1] is the first one (3). The difference is 1 + 4 + 1 = 6, so any range takes one subtraction."
+   }
+  },
+  {
+   "id": "e-window",
+   "topic": "algorithms",
+   "kind": "reason",
+   "code": "int sum = a[0] + a[1] + a[2];\nint best = sum;\nfor (int i = 3; i < 5; i++) {\n    sum += a[i] - a[i - 3];\n    if (sum > best) best = sum;\n}\nprintf(\"%d\", best);",
+   "question": {
+    "tr": "Kod {4, 1, 2, 6, 3} için ne yazar?",
+    "en": "What does the code print for {4, 1, 2, 6, 3}?"
+   },
+   "options": [
+    "11",
+    "9",
+    "16",
+    "7"
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "Yan yana 3 elemanın en büyük toplamı aranır. Pencere kayarken yeni gelen eklenir, çıkan çıkarılır: 7, 9, 11.",
+    "en": "It looks for the largest sum of 3 neighbours. As the window slides, the new one is added and the old one removed: 7, 9, 11."
+   }
+  },
+  {
+   "id": "e-anagram",
+   "topic": "algorithms",
+   "kind": "reason",
+   "code": "int same(char *s, char *t) {\n    int c[256] = {0};\n    for (; *s; s++) c[(unsigned char)*s]++;\n    for (; *t; t++) c[(unsigned char)*t]--;\n    for (int i = 0; i < 256; i++)\n        if (c[i] != 0) return 0;\n    return 1;\n}",
+   "question": {
+    "tr": "Fonksiyon hangi çift için 1 döndürür?",
+    "en": "For which pair does the function return 1?"
+   },
+   "options": [
+    "\"kas\", \"kasa\"",
+    "\"ab\", \"abb\"",
+    "\"kasa\", \"saka\"",
+    "\"kasa\", \"kase\""
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "İlk kelimenin harfleri sayacı artırır, ikincininkiler azaltır. Hepsi sıfırlanırsa iki kelime aynı harflerden oluşuyordur.",
+    "en": "Letters of the first word raise the counters and those of the second lower them. If all end at zero, the words use the same letters."
+   }
+  },
+  {
+   "id": "e-greedy-fail",
+   "topic": "algorithms",
+   "kind": "reason",
+   "code": "int coins[] = {4, 3, 1};\nint left = 6, used = 0;\nfor (int i = 0; i < 3; i++) {\n    while (left >= coins[i]) {\n        left -= coins[i];\n        used++;\n    }\n}",
+   "question": {
+    "tr": "Madeni paralar 1, 3 ve 4. \"Hep en büyüğü al\" yöntemi 6 için kaç para kullanır, en iyisi kaçtır?",
+    "en": "Coins are 1, 3 and 4. How many coins does \"always take the largest\" use for 6, and what is the best?"
+   },
+   "options": [
+    {
+     "tr": "2 kullanır, en iyisi 2",
+     "en": "Uses 2, the best is 2"
+    },
+    {
+     "tr": "3 kullanır, en iyisi 2",
+     "en": "Uses 3, the best is 2"
+    },
+    {
+     "tr": "6 kullanır, en iyisi 2",
+     "en": "Uses 6, the best is 2"
+    },
+    {
+     "tr": "2 kullanır, en iyisi 1",
+     "en": "Uses 2, the best is 1"
+    }
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "Açgözlü yöntem 4 + 1 + 1 alır. Oysa 3 + 3 yeter. Her adımda en iyi görüneni seçmek her zaman en iyi sonucu vermez.",
+    "en": "The greedy way takes 4 + 1 + 1 while 3 + 3 is enough. Picking what looks best at each step does not always give the best result."
+   }
+  },
+  {
+   "id": "e-coin-dp",
+   "topic": "algorithms",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int best[7] = {0};\n    for (int m = 1; m <= 6; m++) {\n        best[m] = best[m - 1] + 1;\n        if (m >= 3 && best[m - 3] + 1 < best[m]) best[m] = best[m - 3] + 1;\n        if (m >= 4 && best[m - 4] + 1 < best[m]) best[m] = best[m - 4] + 1;\n    }\n    printf(\"%d\", best[6]);\n    return 0;\n}",
+   "options": [
+    "1",
+    "2",
+    "6",
+    "3"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "Küçük tutarların en iyi çözümü saklanır ve büyükler onlardan kurulur. 6 için 3 + 3 yani 2 para. Bu yöntemin adı dinamik programlama.",
+    "en": "The best answers for small amounts are stored and larger ones are built from them. For 6 it is 3 + 3, two coins. This is dynamic programming."
+   }
+  },
+  {
+   "id": "e-partition",
+   "topic": "algorithms",
+   "kind": "fill",
+   "code": "#include <stdio.h>\n\nint main() {\n    int a[] = {5, -2, 7, -8};\n    int n = 0;\n    for (int i = 0; i < 4; i++) {\n        if (a[i] < 0) {\n            int t = a[i];\n            a[i] = a[n];\n            a[n] = t;\n            ___;\n        }\n    }\n    printf(\"%d %d %d\", n, a[0], a[1]);\n    return 0;\n}",
+   "question": {
+    "tr": "Negatifleri başa toplayıp n = 2 bulmak için boşluğa ne gelmeli?",
+    "en": "What goes in the blank to gather negatives at the front and get n = 2?"
+   },
+   "options": [
+    "i++",
+    "n += 2",
+    "n = i",
+    "n++"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "n, negatiflerin nereye kadar dolduğunu gösterir. Her yeni negatif oraya konur ve sınır bir adım ilerler.",
+    "en": "n marks how far the negatives reach. Each new one goes there and the border moves one step."
+   }
+  },
+  {
+   "id": "e-stable-choice",
+   "topic": "algorithms",
+   "kind": "reason",
+   "code": "int records[1000000];\nint key = 42;",
+   "question": {
+    "tr": "1 milyon kayıtta bir kez arama yapılacak ve dizi sırasız. En mantıklısı hangisi?",
+    "en": "You need to search 1 million unsorted records exactly once. What makes the most sense?"
+   },
+   "options": [
+    {
+     "tr": "Sıralamadan ikili arama yapmak",
+     "en": "Binary search without sorting"
+    },
+    {
+     "tr": "Diziyi ters çevirip aramak",
+     "en": "Reverse the array, then search"
+    },
+    {
+     "tr": "Önce sıralayıp sonra ikili arama",
+     "en": "Sort first, then binary search"
+    },
+    {
+     "tr": "Baştan sona tek tek bakmak",
+     "en": "Look at each one from start to end"
+    }
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "Sıralamak, bir kez taramaktan daha pahalıdır. Aynı dizide defalarca arama yapılacaksa sıralama kendini amorti eder.",
+    "en": "Sorting costs more than scanning once. If you were to search the same array many times, sorting would pay off."
+   }
+  },
+  {
+   "id": "e-hanoi",
+   "topic": "recursion",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint moves(int n) {\n    if (n == 0) return 0;\n    return 2 * moves(n - 1) + 1;\n}\n\nint main() {\n    printf(\"%d\", moves(5));\n    return 0;\n}",
+   "options": [
+    "10",
+    "31",
+    "16",
+    "25"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "Hanoi kuleleri: 1, 3, 7, 15, 31. n disk için 2 üssü n, eksi 1 hamle gerekir. 64 disk saniyede bir hamleyle yaklaşık 585 milyar yıl sürer.",
+    "en": "Towers of Hanoi: 1, 3, 7, 15, 31. n disks need 2 to the n minus 1 moves. 64 disks at one move per second would take about 585 billion years."
+   }
+  },
+  {
+   "id": "e-binary-print",
+   "topic": "recursion",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nvoid bits(int n) {\n    if (n > 1) bits(n / 2);\n    printf(\"%d\", n % 2);\n}\n\nint main() {\n    bits(13);\n    return 0;\n}",
+   "options": [
+    "1101",
+    "13",
+    "0011",
+    "1011"
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "En dıştaki basamak en derin çağrıda yazılır. 13 = 8 + 4 + 1, yani 1101.",
+    "en": "The leading digit is printed by the deepest call. 13 = 8 + 4 + 1, which is 1101."
+   }
+  },
+  {
+   "id": "e-fib-calls",
+   "topic": "recursion",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint calls = 0;\n\nint fib(int n) {\n    calls++;\n    if (n < 2) return n;\n    return fib(n - 1) + fib(n - 2);\n}\n\nint main() {\n    fib(5);\n    printf(\"%d\", calls);\n    return 0;\n}",
+   "options": [
+    "15",
+    "10",
+    "5",
+    "8"
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "Her çağrı iki yeni çağrı doğurur ve aynı hesaplar tekrar tekrar yapılır. fib(5) için 15 çağrı, fib(30) için 2 milyondan fazla çağrı gerekir.",
+    "en": "Each call spawns two more and the same work is repeated. fib(5) needs 15 calls and fib(30) needs more than 2 million."
+   }
+  },
+  {
+   "id": "e-fib-memo",
+   "topic": "recursion",
+   "kind": "fill",
+   "code": "#include <stdio.h>\n\nint calls = 0;\nint memo[10];\n\nint fib(int n) {\n    calls++;\n    if (n < 2) return n;\n    if (___) return memo[n];\n    memo[n] = fib(n - 1) + fib(n - 2);\n    return memo[n];\n}\n\nint main() {\n    fib(5);\n    printf(\"%d\", calls);\n    return 0;\n}",
+   "question": {
+    "tr": "Tekrar hesaplamayı önleyip 9 çağrıda bitirmek için boşluğa ne gelmeli?",
+    "en": "What goes in the blank to avoid repeated work and finish in 9 calls?"
+   },
+   "options": [
+    "memo[n] == 0",
+    "memo[n] != 0",
+    "n == 0",
+    "calls > 9"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "Cevap daha önce bulunduysa saklanan değer kullanılır. Bir kez hesapla, not al, sonra oku.",
+    "en": "If the answer was already found, the stored value is used. Compute once, write it down, then read it."
+   }
+  },
+  {
+   "id": "e-rec-reverse",
+   "topic": "recursion",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nvoid rev(char *s) {\n    if (*s == '\\0') return;\n    rev(s + 1);\n    printf(\"%c\", *s);\n}\n\nint main() {\n    rev(\"net\");\n    return 0;\n}",
+   "options": [
+    "net",
+    "ten",
+    "nnn",
+    "t"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "Önce kelimenin sonuna inilir, harfler dönüş yolunda yazılır.",
+    "en": "It dives to the end of the word first and prints the letters on the way back."
+   }
+  },
+  {
+   "id": "e-rec-power-fast",
+   "topic": "recursion",
+   "kind": "reason",
+   "code": "long f(long b, int n) {\n    if (n == 0) return 1;\n    long half = f(b, n / 2);\n    if (n % 2) return half * half * b;\n    return half * half;\n}",
+   "question": {
+    "tr": "f(2, 16) çağrılınca n 0 olmadan önce f kaç kez çalışır?",
+    "en": "When f(2, 16) is called, how many times does f run before n becomes 0?"
+   },
+   "options": [
+    "5",
+    "8",
+    "4",
+    "16"
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "n her seferinde yarıya iner: 16, 8, 4, 2, 1. Tek tek çarpmak 16 adım isterdi. Şifreleme kütüphaneleri dev üsleri bu fikirle hesaplar.",
+    "en": "n halves every time: 16, 8, 4, 2, 1. Multiplying one by one would take 16 steps. Cryptography libraries raise numbers to huge powers with this idea."
+   }
+  },
+  {
+   "id": "e-rec-paths",
+   "topic": "recursion",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint paths(int r, int c) {\n    if (r == 1 || c == 1) return 1;\n    return paths(r - 1, c) + paths(r, c - 1);\n}\n\nint main() {\n    printf(\"%d\", paths(3, 3));\n    return 0;\n}",
+   "options": [
+    "6",
+    "3",
+    "9",
+    "4"
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "3x3 tahtada sol üstten sağ alta yalnızca sağa ve aşağı giderek 6 yol vardır. Her kareye üstten ya da soldan gelinir.",
+    "en": "On a 3x3 board there are 6 ways from the top left to the bottom right moving only right and down. You enter each cell from above or from the left."
+   }
+  },
+  {
+   "id": "e-rec-subset",
+   "topic": "recursion",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint ways(int *a, int n, int target) {\n    if (target == 0) return 1;\n    if (n == 0 || target < 0) return 0;\n    return ways(a + 1, n - 1, target - a[0]) + ways(a + 1, n - 1, target);\n}\n\nint main() {\n    int a[] = {1, 2, 3};\n    printf(\"%d\", ways(a, 3, 3));\n    return 0;\n}",
+   "options": [
+    "1",
+    "6",
+    "2",
+    "3"
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "Her sayı için iki seçenek denenir: al ya da alma. 3'e ulaşan seçimler {1, 2} ve {3}.",
+    "en": "Each number is tried both ways: take it or leave it. The choices that reach 3 are {1, 2} and {3}."
+   }
+  },
+  {
+   "id": "e-rec-mutual",
+   "topic": "recursion",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint odd(int n);\n\nint even(int n) {\n    if (n == 0) return 1;\n    return odd(n - 1);\n}\n\nint odd(int n) {\n    if (n == 0) return 0;\n    return even(n - 1);\n}\n\nint main() {\n    printf(\"%d%d\", even(4), even(7));\n    return 0;\n}",
+   "options": [
+    "00",
+    "11",
+    "10",
+    "01"
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "İki fonksiyon topu birbirine atar. 4'ten başlayınca 0'a even'da varılır (1), 7'den başlayınca odd'da varılır (0).",
+    "en": "The two functions pass the ball back and forth. From 4 you reach 0 inside even (1) and from 7 you reach it inside odd (0)."
+   }
+  },
+  {
+   "id": "e-bit-pow2",
+   "topic": "bitwise",
+   "kind": "reason",
+   "code": "if ((n & (n - 1)) == 0) {\n    printf(\"%d \", n);\n}",
+   "question": {
+    "tr": "Koşul hangi sayılar için doğrudur? (n > 0)",
+    "en": "For which numbers is the condition true? (n > 0)"
+   },
+   "old": "intermediate:26",
+   "options": [
+    {
+     "tr": "Bütün çift sayılar",
+     "en": "All even numbers"
+    },
+    {
+     "tr": "1, 2, 4, 8 gibi 2'nin kuvvetleri",
+     "en": "Powers of 2 such as 1, 2, 4, 8"
+    },
+    {
+     "tr": "Bütün tek sayılar",
+     "en": "All odd numbers"
+    },
+    {
+     "tr": "Yalnızca 1 ve 2",
+     "en": "Only 1 and 2"
+    }
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "2'nin kuvvetlerinde tek bir 1 biti vardır. 1 çıkarınca o bit söner, altındakiler yanar ve ortak bit kalmaz.",
+    "en": "Powers of 2 have a single 1 bit. Subtracting 1 turns it off and lights the ones below, so no bit is shared."
+   }
+  },
+  {
+   "id": "e-bit-single",
+   "topic": "bitwise",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int a[] = {4, 7, 4, 9, 7};\n    int x = 0;\n    for (int i = 0; i < 5; i++) x ^= a[i];\n    printf(\"%d\", x);\n    return 0;\n}",
+   "options": [
+    "4",
+    "9",
+    "31",
+    "0"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "Aynı sayının XOR'u kendini yok eder. Çiftler silinir ve yalnız kalan 9 ortaya çıkar.",
+    "en": "XOR of a number with itself cancels out. The pairs vanish and the lonely 9 is left."
+   }
+  },
+  {
+   "id": "e-bit-clear",
+   "topic": "bitwise",
+   "kind": "fill",
+   "code": "#include <stdio.h>\n\nenum { READ = 4, WRITE = 2, RUN = 1 };\n\nint main() {\n    int perms = 7;\n    perms = perms & ___;\n    printf(\"%d\", perms);\n    return 0;\n}",
+   "question": {
+    "tr": "Yalnızca yazma iznini kaldırıp 5 yazdırmak için boşluğa ne gelmeli?",
+    "en": "What goes in the blank to remove only the write permission and print 5?"
+   },
+   "options": [
+    "RUN",
+    "WRITE",
+    "!WRITE",
+    "~WRITE"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "~WRITE, yazma biti dışında bütün bitleri 1 olan bir maskedir. & ile yalnızca o bit söner.",
+    "en": "~WRITE is a mask with every bit set except the write bit. With & only that bit goes dark."
+   }
+  },
+  {
+   "id": "e-bit-subsets",
+   "topic": "bitwise",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int w[] = {1, 3, 5};\n    int count = 0;\n    for (int mask = 0; mask < 8; mask++) {\n        int sum = 0;\n        for (int i = 0; i < 3; i++)\n            if (mask & (1 << i)) sum += w[i];\n        if (sum <= 4) count++;\n    }\n    printf(\"%d\", count);\n    return 0;\n}",
+   "options": [
+    "7",
+    "3",
+    "8",
+    "4"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "Üç eşyanın 8 farklı seçimi 0'dan 7'ye sayılarla gezilir. 4'ü aşmayanlar: hiçbiri, {1}, {3}, {1, 3}.",
+    "en": "The 8 possible picks of three items are visited as the numbers 0 to 7. Those not above 4 are: none, {1}, {3} and {1, 3}."
+   }
+  },
+  {
+   "id": "e-bit-pack",
+   "topic": "bitwise",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int r = 1, g = 2, b = 3;\n    int color = (r << 8) | (g << 4) | b;\n    printf(\"%d\", (color >> 4) & 15);\n    return 0;\n}",
+   "options": [
+    "18",
+    "3",
+    "1",
+    "2"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "Üç küçük sayı tek sayıya paketlenir. Sağa 4 kaydırıp son 4 biti alınca ortadaki, yani g geri gelir.",
+    "en": "Three small numbers are packed into one. Shift right by 4 and keep the last 4 bits, and the middle one, g, comes back."
+   }
+  },
+  {
+   "id": "e-list-reverse",
+   "topic": "pointers",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nstruct Node { int v; struct Node *next; };\n\nint main() {\n    struct Node c = {3, NULL}, b = {2, &c}, a = {1, &b};\n    struct Node *prev = NULL, *cur = &a;\n    while (cur) {\n        struct Node *next = cur->next;\n        cur->next = prev;\n        prev = cur;\n        cur = next;\n    }\n    for (; prev; prev = prev->next) printf(\"%d\", prev->v);\n    return 0;\n}",
+   "options": [
+    "321",
+    "3",
+    "123",
+    "1"
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "Her düğümün oku geriye çevrilir. next önceden saklanmazsa listenin kalanı kaybolur.",
+    "en": "Each node's arrow is turned backwards. Without saving next first, the rest of the list would be lost."
+   }
+  },
+  {
+   "id": "e-list-cycle",
+   "topic": "pointers",
+   "kind": "reason",
+   "code": "while (fast && fast->next) {\n    slow = slow->next;\n    fast = fast->next->next;\n    if (slow == fast) return 1;\n}\nreturn 0;",
+   "question": {
+    "tr": "slow ile fast ne zaman buluşur?",
+    "en": "When do slow and fast meet?"
+   },
+   "options": [
+    {
+     "tr": "Listede döngü varsa",
+     "en": "If the list has a cycle"
+    },
+    {
+     "tr": "Listenin tam ortasında",
+     "en": "Exactly in the middle of the list"
+    },
+    {
+     "tr": "Listede tekrar eden değer varsa",
+     "en": "If a value repeats in the list"
+    },
+    {
+     "tr": "Liste sıralıysa",
+     "en": "If the list is sorted"
+    }
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "Dairesel pistte hızlı koşan yavaşa tur bindirir. Düz yolda ise hızlı olan sona varır ve hiç buluşmazlar.",
+    "en": "On a circular track the fast runner laps the slow one. On a straight road the fast one reaches the end and they never meet."
+   }
+  },
+  {
+   "id": "e-list-middle",
+   "topic": "pointers",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nstruct Node { int v; struct Node *next; };\n\nint main() {\n    struct Node e = {5, NULL}, d = {4, &e}, c = {3, &d}, b = {2, &c}, a = {1, &b};\n    struct Node *slow = &a, *fast = &a;\n    while (fast && fast->next) {\n        slow = slow->next;\n        fast = fast->next->next;\n    }\n    printf(\"%d\", slow->v);\n    return 0;\n}",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "fast iki, slow bir adım atar. fast sona varınca slow tam ortadadır. Listenin uzunluğunu bilmek gerekmez.",
+    "en": "fast takes two steps and slow takes one. When fast reaches the end, slow is in the middle, with no need to know the length."
+   }
+  },
+  {
+   "id": "e-ptr-filter",
+   "topic": "pointers",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    char s[] = \"a1b2c3\";\n    char *w = s;\n    for (char *r = s; *r; r++) {\n        if (*r >= 'a') *w++ = *r;\n    }\n    *w = '\\0';\n    printf(\"%s\", s);\n    return 0;\n}",
+   "options": [
+    "a1b2c3",
+    "123",
+    "abc",
+    "abc2c3"
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "r okur, w yazar. Yalnızca harfler öne kopyalanır ve sonuna bitiş işareti konur. Ek bellek gerekmez.",
+    "en": "r reads and w writes. Only letters are copied to the front and an end marker closes the string. No extra memory is needed."
+   }
+  },
+  {
+   "id": "e-ptr-grid",
+   "topic": "pointers",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int grid[12];\n    for (int i = 0; i < 12; i++) grid[i] = i;\n    int cols = 4;\n    int *row = grid + 2 * cols;\n    printf(\"%d\", row[1]);\n    return 0;\n}",
+   "options": [
+    "8",
+    "3",
+    "6",
+    "9"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "Tek boyutlu bir dizi 4 sütunlu tablo gibi kullanılıyor. 2. satır 8'de başlar, 1. sütunu 9'dur. Ekran görüntüleri de bellekte böyle durur.",
+    "en": "A flat array is used as a table with 4 columns. Row 2 starts at 8 and its column 1 is 9. Screen images sit in memory the same way."
+   }
+  },
+  {
+   "id": "e-ptr-callback",
+   "topic": "pointers",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint is_even(int n) { return n % 2 == 0; }\nint is_big(int n) { return n > 4; }\n\nint count(int *a, int n, int (*test)(int)) {\n    int c = 0;\n    for (int i = 0; i < n; i++) c += test(a[i]);\n    return c;\n}\n\nint main() {\n    int a[] = {1, 2, 3, 4, 5, 6};\n    printf(\"%d %d\", count(a, 6, is_even), count(a, 6, is_big));\n    return 0;\n}",
+   "options": [
+    "3 2",
+    "2 3",
+    "6 6",
+    "3 4"
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "Sayma işi tek yerde yazılır, kural dışarıdan verilir. Çiftler 3 tane, 4'ten büyükler 2 tane.",
+    "en": "The counting is written once and the rule comes from outside. There are 3 even numbers and 2 above 4."
+   }
+  },
+  {
+   "id": "e-mem-grow",
+   "topic": "memory",
+   "kind": "reason",
+   "code": "if (count == capacity) {\n    capacity *= 2;\n    data = grow(data, capacity);\n}\ndata[count++] = value;",
+   "question": {
+    "tr": "Dizi dolunca neden 1 değil de 2 katı kadar büyütülür?",
+    "en": "Why does a full array grow to double its size instead of by 1?"
+   },
+   "options": [
+    {
+     "tr": "Bellek hiç boşa gitmez",
+     "en": "No memory is ever wasted"
+    },
+    {
+     "tr": "Kopyalama çok daha seyrek olur",
+     "en": "Copying happens far less often"
+    },
+    {
+     "tr": "Dizi sıralı kalır",
+     "en": "The array stays sorted"
+    },
+    {
+     "tr": "1 büyütmek C'de yasaktır",
+     "en": "Growing by 1 is not allowed in C"
+    }
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "Birer birer büyütmek 1000 eklemede 1000 kez taşınmak demektir. İki katı yapınca yaklaşık 10 taşınma yeter. Karşılığında biraz yer boş bekler.",
+    "en": "Growing by one means moving house 1000 times for 1000 items. Doubling needs about 10 moves, at the price of some idle space."
+   }
+  },
+  {
+   "id": "e-mem-free-list",
+   "topic": "memory",
+   "kind": "fill",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node { struct Node *next; };\n\nint main() {\n    struct Node *head = NULL;\n    for (int i = 0; i < 3; i++) {\n        struct Node *n = malloc(sizeof *n);\n        n->next = head;\n        head = n;\n    }\n    int freed = 0;\n    while (head) {\n        struct Node *next = ___;\n        free(head);\n        head = next;\n        freed++;\n    }\n    printf(\"%d\", freed);\n    return 0;\n}",
+   "question": {
+    "tr": "Bütün düğümleri güvenle geri verip 3 yazdırmak için boşluğa ne gelmeli?",
+    "en": "What goes in the blank to free every node safely and print 3?"
+   },
+   "options": [
+    "NULL",
+    "head->next",
+    "head",
+    "&head[1]"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "Sonraki düğümün adresi, düğüm geri verilmeden önce alınmalı. Geri verilen kutunun içine bakılmaz.",
+    "en": "The address of the next node must be taken before the node is freed. You do not look inside a box you gave back."
+   }
+  },
+  {
+   "id": "e-struct-tree",
+   "topic": "structs",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nstruct T { int v; struct T *left, *right; };\n\nvoid walk(struct T *t) {\n    if (t == NULL) return;\n    walk(t->left);\n    printf(\"%d\", t->v);\n    walk(t->right);\n}\n\nint main() {\n    struct T l = {3, NULL, NULL}, r = {8, NULL, NULL}, root = {5, &l, &r};\n    walk(&root);\n    return 0;\n}",
+   "options": [
+    "385",
+    "538",
+    "853",
+    "358"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "Önce sol, sonra kendisi, sonra sağ. İkili arama ağacını böyle gezince sayılar kendiliğinden sıralı çıkar.",
+    "en": "Left first, then the node, then right. Walking a binary search tree like this gives the numbers in sorted order."
+   }
+  },
+  {
+   "id": "e-struct-depth",
+   "topic": "structs",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nstruct T { struct T *left, *right; };\n\nint depth(struct T *t) {\n    if (!t) return 0;\n    int l = depth(t->left), r = depth(t->right);\n    return 1 + (l > r ? l : r);\n}\n\nint main() {\n    struct T d = {NULL, NULL}, b = {&d, NULL}, c = {NULL, NULL}, a = {&b, &c};\n    printf(\"%d\", depth(&a));\n    return 0;\n}",
+   "options": [
+    "2",
+    "3",
+    "1",
+    "4"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "Her düğüm \"derin olan kolum + 1\" der. En uzun yol a, b, d olduğu için sonuç 3.",
+    "en": "Each node says \"my deeper side plus 1\". The longest path is a, b, d, so the answer is 3."
+   }
+  },
+  {
+   "id": "e-struct-event",
+   "topic": "structs",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nstruct Task { char *name; int urgency; };\n\nint main() {\n    struct Task q[] = {{\"mail\", 2}, {\"fire\", 9}, {\"lunch\", 5}};\n    for (int k = 0; k < 2; k++) {\n        int m = 0;\n        for (int i = 1; i < 3; i++)\n            if (q[i].urgency > q[m].urgency) m = i;\n        printf(\"%s \", q[m].name);\n        q[m].urgency = -1;\n    }\n    return 0;\n}",
+   "options": [
+    "fire fire",
+    "mail fire",
+    "fire lunch",
+    "lunch mail"
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "Her turda en acil iş seçilir ve -1 verilerek listeden düşürülür. Acil servis sırası gibi, gelen değil acil olan önce.",
+    "en": "Each round picks the most urgent task and retires it with -1. Like an emergency room, urgency beats arrival order."
+   }
+  },
+  {
+   "id": "e-rle",
+   "topic": "strings",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    char s[] = \"aaabcc\";\n    for (int i = 0; s[i]; ) {\n        int n = 1;\n        while (s[i + n] == s[i]) n++;\n        printf(\"%c%d\", s[i], n);\n        i += n;\n    }\n    return 0;\n}",
+   "options": [
+    "abc",
+    "a3b1c2",
+    "a3bc2",
+    "3a1b2c"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "Yan yana aynı harfler sayılıp tek seferde yazılır. Basit bir sıkıştırma yöntemidir.",
+    "en": "Runs of the same letter are counted and written once. It is a simple way to compress data."
+   }
+  },
+  {
+   "id": "e-caesar-wrap",
+   "topic": "strings",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    char s[] = \"xyz\";\n    for (int i = 0; s[i]; i++) {\n        s[i] = 'a' + (s[i] - 'a' + 3) % 26;\n    }\n    printf(\"%s\", s);\n    return 0;\n}",
+   "options": [
+    "xyz",
+    "abc",
+    "bcd",
+    "zab"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "z'yi geçince % 26 başa döndürür. x 23. harf, 23 + 3 = 26 ve 26 % 26 = 0, yani a.",
+    "en": "% 26 wraps back to the start after z. x is letter 23, 23 + 3 = 26 and 26 % 26 = 0, which is a."
+   }
+  },
+  {
+   "id": "e-check-digit",
+   "topic": "strings",
+   "kind": "reason",
+   "code": "int sum = 0;\nfor (int i = 0; code[i]; i++) {\n    sum += (code[i] - '0') * (i + 1);\n}\nint valid = (sum % 11 == 0);",
+   "question": {
+    "tr": "Son satır neyi yakalamaya yarar?",
+    "en": "What does the last line help catch?"
+   },
+   "options": [
+    {
+     "tr": "Kodun gizli olup olmadığını",
+     "en": "Whether the code is secret"
+    },
+    {
+     "tr": "Kodun kaç kez kullanıldığını",
+     "en": "How many times it was used"
+    },
+    {
+     "tr": "Yanlış ya da yer değiştirmiş rakamları",
+     "en": "Wrong or swapped digits"
+    },
+    {
+     "tr": "Kodun kime ait olduğunu",
+     "en": "Who the code belongs to"
+    }
+   ],
+   "answer": 2,
+   "explanation": {
+    "tr": "Her rakam sırasıyla çarpılır, bu yüzden iki rakamın yeri değişse toplam da değişir. Eski ISBN numaraları benzer bir hesapla korunur.",
+    "en": "Each digit is multiplied by its position, so swapping two digits changes the sum. Older ISBN numbers are protected by a similar calculation."
+   }
+  },
+  {
+   "id": "e-safe-copy",
+   "topic": "strings",
+   "kind": "fill",
+   "code": "#include <stdio.h>\n\nint main() {\n    char src[] = \"merhaba dunya\";\n    char dst[8];\n    int i;\n    for (i = 0; ___; i++) {\n        dst[i] = src[i];\n    }\n    dst[i] = '\\0';\n    printf(\"%s\", dst);\n    return 0;\n}",
+   "question": {
+    "tr": "8 baytlık kutuya taşmadan kopyalayıp \"merhaba\" yazdırmak için boşluğa ne gelmeli?",
+    "en": "What goes in the blank to copy into 8 bytes without overflow and print \"merhaba\"?"
+   },
+   "options": [
+    "src[i] != 'h'",
+    "i < 5 || !src[i]",
+    "i < 6 && src[i]",
+    "i < 7 && src[i]"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "8 baytın sonuncusu '\\0' için ayrılır, yani en çok 7 harf sığar. Bu sınırı unutmak, güvenlik açıklarının en eski türü olan tampon taşmasına yol açar.",
+    "en": "The last of the 8 bytes is reserved for '\\0', so at most 7 letters fit. Forgetting this limit leads to buffer overflows, one of the oldest kinds of security holes."
+   }
+  },
+  {
+   "id": "e-timing-safe",
+   "topic": "strings",
+   "kind": "reason",
+   "code": "int same(const char *a, const char *b, int n) {\n    int diff = 0;\n    for (int i = 0; i < n; i++) {\n        diff |= a[i] ^ b[i];\n    }\n    return diff == 0;\n}",
+   "question": {
+    "tr": "Bu fonksiyon neden fark bulunca hemen çıkmaz?",
+    "en": "Why does this function not stop at the first difference?"
+   },
+   "options": [
+    {
+     "tr": "break bu döngüde yasak olduğu için",
+     "en": "Because break is not allowed here"
+    },
+    {
+     "tr": "Süreden ipucu sızmasın diye",
+     "en": "So timing leaks no hint"
+    },
+    {
+     "tr": "Daha hızlı çalıştığı için",
+     "en": "Because it runs faster"
+    },
+    {
+     "tr": "Farkların yerini saklamak için",
+     "en": "To store where they differ"
+    }
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "Hemen çıksaydı, doğru başlayan bir parola tahmini biraz daha uzun sürerdi ve saldırgan süreyi ölçerek harfleri tek tek bulabilirdi.",
+    "en": "If it stopped early, a guess that starts correctly would take slightly longer, and an attacker could time it to find the letters one by one."
+   }
+  },
+  {
+   "id": "e-overflow-check",
+   "topic": "variables",
+   "kind": "reason",
+   "code": "#include <limits.h>\n// a + b, INT_MAX'ı aşıyor mu?",
+   "question": {
+    "tr": "a + b'nin sığıp sığmadığını taşma olmadan nasıl anlarsın? (ikisi de 0 veya büyük)",
+    "en": "How do you tell whether a + b fits, without overflowing? (both are 0 or more)"
+   },
+   "options": [
+    "a + b > INT_MAX",
+    "a + b < 0",
+    "a * b > INT_MAX",
+    "a > INT_MAX - b"
+   ],
+   "answer": 3,
+   "explanation": {
+    "tr": "a + b'yi hesaplayıp sonra bakmak geç kalmaktır, çünkü taşma çoktan olmuştur. İşlemi öbür tarafa geçirince hiçbir ara sonuç taşmaz.",
+    "en": "Computing a + b and checking afterwards is too late because the overflow already happened. Moving the operation to the other side keeps every step in range."
+   }
+  },
+  {
+   "id": "e-short-circuit-count",
+   "topic": "operators",
+   "kind": "reason",
+   "code": "// check(x), x > 2 ise 1, değilse 0 verir\nint r = check(1) || check(3) || check(5);",
+   "question": {
+    "tr": "check() kaç kez çağrılır?",
+    "en": "How many times is check() called?"
+   },
+   "options": [
+    "1",
+    "2",
+    "3",
+    "0"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "check(1) yanlış, check(3) doğru. || için bir doğru yettiğinden check(5)'e sıra gelmez.",
+    "en": "check(1) is false and check(3) is true. One true is enough for ||, so check(5) is never called."
+   }
+  },
+  {
+   "id": "e-loop-spiral",
+   "topic": "loops",
+   "kind": "output",
+   "code": "#include <stdio.h>\n\nint main() {\n    int x = 0, y = 0, step = 1, dir = 1;\n    for (int k = 0; k < 3; k++) {\n        x += dir * step;\n        y += dir * step;\n        dir = -dir;\n        step++;\n    }\n    printf(\"%d %d\", x, y);\n    return 0;\n}",
+   "options": [
+    "-2 -2",
+    "2 2",
+    "6 6",
+    "3 3"
+   ],
+   "answer": 1,
+   "explanation": {
+    "tr": "Adımlar +1, -2, +3 diye büyür ve yön her turda döner. Toplam 1 - 2 + 3 = 2.",
+    "en": "The steps grow as +1, -2, +3 while the direction flips each round. The total is 1 - 2 + 3 = 2."
+   }
+  },
+  {
+   "id": "e-array-rotate",
+   "topic": "arrays",
+   "kind": "fill",
+   "code": "#include <stdio.h>\n\nint main() {\n    int a[] = {1, 2, 3, 4, 5};\n    int n = 5, k = 2;\n    for (int i = 0; i < n; i++) {\n        printf(\"%d\", a[___]);\n    }\n    return 0;\n}",
+   "question": {
+    "tr": "Diziyi 2 adım sola döndürüp 34512 yazdırmak için boşluğa ne gelmeli?",
+    "en": "What goes in the blank to rotate the array left by 2 and print 34512?"
+   },
+   "options": [
+    "(i + k) % n",
+    "(i + n) % n",
+    "(i * k) % n",
+    "(i - k + n) % n"
+   ],
+   "answer": 0,
+   "explanation": {
+    "tr": "Okumaya k kadar ileriden başlanır, sona gelince % n başa döndürür. Dizi hiç taşınmadan dönmüş gibi okunur.",
+    "en": "Reading starts k steps ahead and % n wraps it to the front. The array looks rotated without moving anything."
+   }
+  }
+ ]
 };
 
 if (typeof window !== "undefined") {
